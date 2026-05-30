@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Tri County Web Design">
+<meta property="og:url" content="https://tricountywebdesign.com/construction-trades">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Preview the Construction & Trades website template by Tri County Web Design. Rugged, professional design for contractors and builders in Southeastern Ohio.">
+<meta property="og:title" content="Construction & Trades Website Template | Tri County Web Design">
+<meta name="description" content="Preview the Construction & Trades website template by Tri County Web Design. Rugged, professional design for contractors and builders in Southeastern Ohio.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construction & Trades Website Template | Tri County Web Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+
+<style>
+/* ─── CSS CUSTOM PROPERTIES ─── */
+:root {
+  --clr-black:    #141005;
+  --clr-amber:    #c8a014;
+  --clr-amber-lt: #e8bc22;
+  --clr-amber-dk: #9a7a0a;
+  --clr-cream:    #f5f0e8;
+  --clr-steel:    #8a8a8a;
+  --clr-dark2:    #1e1808;
+  --clr-dark3:    #2a2210;
+  --clr-white:    #ffffff;
+
+  --ff-display: 'Bebas Neue', sans-serif;
+  --ff-body:    'DM Sans', sans-serif;
+
+  --radius: 4px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+  --section-pad: clamp(60px, 8vw, 120px);
+}
+
+/* ─── RESET ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:var(--ff-body);
+  background:var(--clr-black);
+  color:var(--clr-cream);
+  overflow-x:hidden;
+  cursor:none;
+}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button,input,select,textarea{font-family:inherit}
+img{max-width:100%;display:block}
+
+/* ─── NOISE OVERLAY ─── */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:999;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size:300px 300px;
+}
+
+/* ─── CUSTOM CURSOR ─── */
+.cursor-dot,.cursor-ring{
+  position:fixed;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:opacity .3s;
+}
+.cursor-dot{
+  width:6px;height:6px;
+  background:var(--clr-amber);
+  border-radius:50%;
+}
+.cursor-ring{
+  width:32px;height:32px;
+  border:1.5px solid rgba(200,160,20,.5);
+  border-radius:50%;
+  transition:transform .12s ease, width .2s, height .2s, border-color .2s;
+}
+.cursor-ring.expand{
+  width:48px;height:48px;
+  border-color:var(--clr-amber);
+}
+@media(max-width:768px){.cursor-dot,.cursor-ring{display:none}}
+
+/* ─── SCROLL PROGRESS BAR ─── */
+#progress-bar{
+  position:fixed;
+  top:0;left:0;
+  height:3px;
+  width:0%;
+  background:var(--clr-amber);
+  z-index:10000;
+  transition:width .1s linear;
+  box-shadow:0 0 10px var(--clr-amber);
+}
+
+/* ─── NAVBAR ─── */
+#navbar{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:1000;
+  padding:0 clamp(16px,4vw,60px);
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  transition:background .4s, backdrop-filter .4s, box-shadow .4s;
+}
+#navbar.scrolled{
+  background:rgba(20,16,5,.82);
+  backdrop-filter:blur(18px) saturate(1.3);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);
+  box-shadow:0 1px 0 rgba(200,160,20,.15);
+}
+.nav-logo{
+  font-family:var(--ff-display);
+  font-size:1.5rem;
+  letter-spacing:.05em;
+  color:var(--clr-cream);
+  line-height:1;
+}
+.nav-logo span{color:var(--clr-amber)}
+.nav-links{
+  display:flex;
+  gap:2rem;
+  align-items:center;
+}
+.nav-links a{
+  font-size:.85rem;
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--clr-steel);
+  transition:color var(--transition);
+  position:relative;
+}
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  bottom:-4px;left:0;right:0;
+  height:1px;
+  background:var(--clr-amber);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform var(--transition);
+}
+.nav-links a:hover{color:var(--clr-amber)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  background:var(--clr-amber);
+  color:var(--clr-black) !important;
+  padding:.5rem 1.25rem;
+  font-weight:600 !important;
+  letter-spacing:.08em;
+  transition:background var(--transition),transform var(--transition) !important;
+}
+.nav-cta::after{display:none !important}
+.nav-cta:hover{background:var(--clr-amber-lt) !important;transform:translateY(-1px)}
+
+/* ─── HAMBURGER ─── */
+.hamburger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  padding:8px;
+  z-index:1001;
+}
+.hamburger span{
+  width:26px;height:2px;
+  background:var(--clr-cream);
+  transition:var(--transition);
+  display:block;
+}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ─── MOBILE NAV DRAWER ─── */
+#mobile-nav{
+  position:fixed;
+  inset:0;
+  background:rgba(20,16,5,.97);
+  z-index:900;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2rem;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s;
+}
+#mobile-nav.open{opacity:1;pointer-events:all}
+#mobile-nav a{
+  font-family:var(--ff-display);
+  font-size:clamp(2rem,8vw,3.5rem);
+  letter-spacing:.05em;
+  color:var(--clr-cream);
+  transition:color var(--transition);
+}
+#mobile-nav a:hover{color:var(--clr-amber)}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+}
+
+/* ─── IMAGE PLACEHOLDERS ─── */
+.img-placeholder{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:.75rem;
+  color:rgba(255,255,255,.4);
+  border:1px dashed rgba(200,160,20,.2);
+  position:relative;
+  overflow:hidden;
+}
+.img-placeholder svg{opacity:.4}
+.img-placeholder span{
+  font-size:.75rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:500;
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{
+  opacity:0;
+  transform:translateY(32px);
+  transition:opacity .7s cubic-bezier(0.4,0,0.2,1), transform .7s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.delay-1{transition-delay:.1s}
+.delay-2{transition-delay:.2s}
+.delay-3{transition-delay:.3s}
+.delay-4{transition-delay:.4s}
+.delay-5{transition-delay:.5s}
+
+/* ─── BACK TO TOP ─── */
+#back-top{
+  position:fixed;
+  bottom:2rem;right:2rem;
+  width:48px;height:48px;
+  background:var(--clr-amber);
+  color:var(--clr-black);
+  border:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  z-index:800;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(12px);
+  transition:opacity .3s, transform .3s;
+}
+#back-top.show{opacity:1;pointer-events:all;transform:translateY(0)}
+#back-top:hover{background:var(--clr-amber-lt)}
+#back-top svg{transition:transform .2s}
+#back-top:hover svg{transform:translateY(-2px)}
+
+/* ─── UTILITY ─── */
+.section-eyebrow{
+  font-size:.75rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--clr-amber);
+  font-weight:600;
+  display:flex;align-items:center;gap:.75rem;
+}
+.section-eyebrow::before{
+  content:'';
+  display:inline-block;
+  width:28px;height:2px;
+  background:var(--clr-amber);
+}
+.section-title{
+  font-family:var(--ff-display);
+  font-size:clamp(2.5rem,5vw,4.5rem);
+  line-height:1;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  color:var(--clr-cream);
+}
+.amber{color:var(--clr-amber)}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.9rem 2rem;
+  font-size:.85rem;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  cursor:pointer;
+  border:none;
+  transition:var(--transition);
+  font-family:var(--ff-body);
+}
+.btn-primary{
+  background:var(--clr-amber);
+  color:var(--clr-black);
+}
+.btn-primary:hover{background:var(--clr-amber-lt);transform:translateY(-2px)}
+.btn-outline{
+  background:transparent;
+  color:var(--clr-cream);
+  border:1.5px solid rgba(245,240,232,.3);
+}
+.btn-outline:hover{border-color:var(--clr-amber);color:var(--clr-amber)}
+
+/* ════════════════════════════════
+   SECTION 1 — HERO
+════════════════════════════════ */
+#hero{
+  min-height:100svh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding-top:72px;
+  background:var(--clr-black);
+  position:relative;
+  overflow:hidden;
+}
+/* diagonal amber stripe behind hero image */
+#hero::after{
+  content:'';
+  position:absolute;
+  top:0;right:0;
+  width:50%;
+  height:100%;
+  background:linear-gradient(160deg, transparent 30%, rgba(200,160,20,.07) 30%);
+  pointer-events:none;
+}
+
+.hero-left{
+  padding:var(--section-pad) clamp(16px,5vw,80px);
+  padding-right:3rem;
+  position:relative;
+  z-index:2;
+}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:.6rem;
+  margin-bottom:1.5rem;
+}
+.hero-eyebrow-badge{
+  font-size:.7rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-weight:600;
+  color:var(--clr-amber);
+  background:rgba(200,160,20,.12);
+  border:1px solid rgba(200,160,20,.25);
+  padding:.35rem .9rem;
+}
+.hero-title{
+  font-family:var(--ff-display);
+  font-size:clamp(3.5rem,7.5vw,7rem);
+  line-height:.95;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  color:var(--clr-cream);
+  margin-bottom:1.5rem;
+}
+.hero-title em{
+  font-style:normal;
+  color:var(--clr-amber);
+  display:block;
+}
+.hero-desc{
+  font-size:1.05rem;
+  line-height:1.7;
+  color:var(--clr-steel);
+  max-width:480px;
+  margin-bottom:2.5rem;
+  font-weight:300;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+
+.hero-right{
+  position:relative;
+  height:100%;
+  min-height:500px;
+  z-index:2;
+}
+.hero-img-wrap{
+  position:absolute;
+  inset:0;
+  clip-path:polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+}
+.hero-img-wrap .img-placeholder{
+  height:100%;
+  background:linear-gradient(135deg, #1e1808 0%, #2e2515 40%, #1a1404 100%);
+  border:none;
+}
+/* amber diagonal accent bar */
+.hero-accent-bar{
+  position:absolute;
+  top:0;left:-4px;
+  width:6px;
+  height:100%;
+  background:var(--clr-amber);
+  clip-path:polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+  z-index:3;
+}
+
+/* trust badges */
+.hero-badges{
+  grid-column:1/-1;
+  background:var(--clr-dark2);
+  border-top:1px solid rgba(200,160,20,.15);
+  display:flex;
+  align-items:stretch;
+}
+.badge-item{
+  flex:1;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  padding:1.25rem clamp(16px,4vw,60px);
+  border-right:1px solid rgba(200,160,20,.1);
+}
+.badge-item:last-child{border-right:none}
+.badge-icon{
+  width:42px;height:42px;
+  background:rgba(200,160,20,.12);
+  border:1px solid rgba(200,160,20,.2);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.badge-text strong{
+  display:block;
+  font-size:.9rem;
+  font-weight:600;
+  color:var(--clr-cream);
+  letter-spacing:.05em;
+}
+.badge-text span{
+  font-size:.75rem;
+  color:var(--clr-steel);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  #hero::after{display:none}
+  .hero-left{padding:8rem 1.25rem 3rem}
+  .hero-btns .btn{flex:1;justify-content:center}
+  .hero-badges{flex-direction:column}
+  .badge-item{border-right:none;border-bottom:1px solid rgba(200,160,20,.1)}
+  .badge-item:last-child{border-bottom:none}
+}
+
+/* ════════════════════════════════
+   SECTION 2 — SERVICES
+════════════════════════════════ */
+#services{
+  padding:var(--section-pad) clamp(16px,5vw,80px);
+  background:var(--clr-dark2);
+}
+.services-header{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:2rem;
+  margin-bottom:3.5rem;
+  flex-wrap:wrap;
+}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:rgba(200,160,20,.08);
+  border:1px solid rgba(200,160,20,.08);
+}
+.service-card{
+  background:var(--clr-dark2);
+  padding:2.5rem 2rem;
+  position:relative;
+  overflow:hidden;
+  transition:background var(--transition);
+}
+.service-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:var(--clr-amber);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .4s cubic-bezier(0.4,0,0.2,1);
+}
+.service-card:hover{background:var(--clr-dark3)}
+.service-card:hover::before{transform:scaleX(1)}
+.svc-num{
+  font-family:var(--ff-display);
+  font-size:3.5rem;
+  line-height:1;
+  color:rgba(200,160,20,.18);
+  letter-spacing:.02em;
+  margin-bottom:1.25rem;
+  transition:color var(--transition);
+}
+.service-card:hover .svc-num{color:rgba(200,160,20,.35)}
+.svc-name{
+  font-family:var(--ff-display);
+  font-size:1.6rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--clr-cream);
+  margin-bottom:.75rem;
+  line-height:1.1;
+}
+.svc-desc{
+  font-size:.9rem;
+  line-height:1.7;
+  color:var(--clr-steel);
+  margin-bottom:1.5rem;
+  font-weight:300;
+}
+.svc-link{
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--clr-amber);
+  display:inline-flex;align-items:center;gap:.5rem;
+  transition:gap var(--transition);
+}
+.svc-link:hover{gap:.85rem}
+
+@media(max-width:900px){.services-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.services-grid{grid-template-columns:1fr}}
+
+/* ════════════════════════════════
+   SECTION 3 — PORTFOLIO
+════════════════════════════════ */
+#portfolio{
+  padding:var(--section-pad) clamp(16px,5vw,80px);
+  background:var(--clr-black);
+}
+.portfolio-header{margin-bottom:2.5rem}
+.filter-bar{
+  display:flex;gap:.5rem;
+  flex-wrap:wrap;
+  margin-bottom:2.5rem;
+}
+.filter-btn{
+  font-size:.75rem;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  padding:.5rem 1.25rem;
+  border:1.5px solid rgba(245,240,232,.12);
+  background:transparent;
+  color:var(--clr-steel);
+  cursor:pointer;
+  transition:var(--transition);
+}
+.filter-btn:hover,.filter-btn.active{
+  border-color:var(--clr-amber);
+  color:var(--clr-amber);
+  background:rgba(200,160,20,.06);
+}
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  background:rgba(200,160,20,.06);
+}
+.portfolio-item{
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:4/3;
+  cursor:pointer;
+}
+.portfolio-item .img-placeholder{
+  height:100%;
+  transition:transform .5s cubic-bezier(0.4,0,0.2,1);
+}
+.portfolio-item:hover .img-placeholder{transform:scale(1.04)}
+.portfolio-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(20,16,5,.82);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:.75rem;
+  opacity:0;
+  transition:opacity .35s;
+}
+.portfolio-item:hover .portfolio-overlay{opacity:1}
+.portfolio-overlay strong{
+  font-family:var(--ff-display);
+  font-size:1.6rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--clr-cream);
+}
+.portfolio-overlay span{
+  font-size:.72rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--clr-amber);
+  font-weight:600;
+}
+.portfolio-item[data-hidden]{display:none}
+
+@media(max-width:768px){.portfolio-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.portfolio-grid{grid-template-columns:1fr}}
+
+/* ════════════════════════════════
+   SECTION 4 — PROCESS
+════════════════════════════════ */
+#process{
+  padding:var(--section-pad) clamp(16px,5vw,80px);
+  background:var(--clr-dark2);
+  overflow:hidden;
+}
+.process-header{text-align:center;margin-bottom:4rem}
+.process-timeline{
+  position:relative;
+  display:flex;
+  gap:0;
+  align-items:flex-start;
+}
+/* connecting line background */
+.process-timeline::before{
+  content:'';
+  position:absolute;
+  top:28px;
+  left:calc(12.5% + 2px);
+  right:calc(12.5% + 2px);
+  height:2px;
+  background:rgba(200,160,20,.15);
+}
+/* animated progress line */
+.process-line{
+  position:absolute;
+  top:28px;
+  left:calc(12.5% + 2px);
+  width:0%;
+  height:2px;
+  background:var(--clr-amber);
+  transition:width 1.4s cubic-bezier(0.4,0,0.2,1);
+  z-index:1;
+  box-shadow:0 0 8px rgba(200,160,20,.4);
+}
+.process-line.animate{width:calc(75% - 4px)}
+.process-step{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:0 1rem;
+  position:relative;
+  z-index:2;
+}
+.step-circle{
+  width:58px;height:58px;
+  border-radius:50%;
+  background:var(--clr-dark2);
+  border:2px solid rgba(200,160,20,.2);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.75rem;
+  transition:border-color .5s, background .5s;
+  position:relative;
+}
+.step-circle::after{
+  content:'';
+  position:absolute;
+  inset:-4px;
+  border-radius:50%;
+  border:1px solid transparent;
+  transition:border-color .5s;
+}
+.process-step.lit .step-circle{
+  border-color:var(--clr-amber);
+  background:rgba(200,160,20,.1);
+}
+.process-step.lit .step-circle::after{border-color:rgba(200,160,20,.2)}
+.step-num{
+  font-family:var(--ff-display);
+  font-size:1.1rem;
+  color:var(--clr-amber);
+  letter-spacing:.05em;
+}
+.step-icon{color:var(--clr-amber)}
+.step-label{
+  font-family:var(--ff-display);
+  font-size:1.4rem;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--clr-cream);
+  margin-bottom:.6rem;
+}
+.step-desc{
+  font-size:.85rem;
+  line-height:1.6;
+  color:var(--clr-steel);
+  font-weight:300;
+  max-width:180px;
+}
+
+@media(max-width:700px){
+  .process-timeline{flex-direction:column;gap:0;align-items:stretch}
+  .process-timeline::before{
+    top:2px;bottom:2px;right:auto;
+    left:28px;width:2px;height:auto;
+  }
+  .process-line{
+    top:2px;left:28px;
+    width:2px;height:0%;
+    transition:height 1.4s ease;
+  }
+  .process-line.animate{width:2px;height:calc(100% - 4px)}
+  .process-step{flex-direction:row;text-align:left;padding:0 0 2.5rem 0;gap:1.5rem;align-items:flex-start}
+  .step-circle{flex-shrink:0;margin-bottom:0;margin-left:0}
+  .step-desc{max-width:none}
+}
+
+/* ════════════════════════════════
+   SECTION 5 — ESTIMATE FORM
+════════════════════════════════ */
+#estimate{
+  padding:var(--section-pad) clamp(16px,5vw,80px);
+  background:var(--clr-black);
+  position:relative;
+}
+#estimate::before{
+  content:'';
+  position:absolute;
+  top:0;right:0;
+  width:40%;height:100%;
+  background:radial-gradient(ellipse at 80% 50%, rgba(200,160,20,.04) 0%, transparent 70%);
+  pointer-events:none;
+}
+.estimate-grid{
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:5rem;
+  align-items:start;
+}
+.estimate-left h2{
+  font-family:var(--ff-display);
+  font-size:clamp(2.2rem,4vw,3.5rem);
+  text-transform:uppercase;
+  line-height:1;
+  letter-spacing:.02em;
+  color:var(--clr-cream);
+  margin-bottom:1rem;
+}
+.estimate-subtitle{
+  font-size:.95rem;
+  line-height:1.7;
+  color:var(--clr-steel);
+  margin-bottom:2.5rem;
+  font-weight:300;
+}
+.why-list{
+  display:flex;flex-direction:column;gap:1rem;
+  margin-bottom:3rem;
+}
+.why-item{
+  display:flex;align-items:flex-start;gap:1rem;
+}
+.why-check{
+  width:22px;height:22px;
+  background:rgba(200,160,20,.12);
+  border:1px solid rgba(200,160,20,.3);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  margin-top:2px;
+}
+.why-item p{
+  font-size:.92rem;
+  line-height:1.6;
+  color:var(--clr-cream);
+}
+.why-item p strong{color:var(--clr-cream)}
+.why-item p span{color:var(--clr-steel);font-weight:300}
+.estimate-phone{
+  display:flex;align-items:center;gap:1rem;
+  padding:1.5rem 2rem;
+  background:rgba(200,160,20,.06);
+  border:1px solid rgba(200,160,20,.18);
+  border-left:4px solid var(--clr-amber);
+}
+.phone-label{
+  font-size:.7rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--clr-steel);
+  display:block;
+  margin-bottom:.2rem;
+}
+.phone-num{
+  font-family:var(--ff-display);
+  font-size:clamp(1.8rem,3vw,2.6rem);
+  letter-spacing:.04em;
+  color:var(--clr-amber);
+  line-height:1;
+}
+
+/* form */
+.estimate-form-wrap{
+  background:var(--clr-dark2);
+  border:1px solid rgba(200,160,20,.1);
+  padding:2.5rem;
+}
+.form-title{
+  font-family:var(--ff-display);
+  font-size:1.8rem;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--clr-cream);
+  margin-bottom:1.75rem;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
+.form-group label{
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--clr-steel);
+  font-weight:500;
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(200,160,20,.15);
+  color:var(--clr-cream);
+  padding:.8rem 1rem;
+  font-size:.9rem;
+  font-family:var(--ff-body);
+  outline:none;
+  transition:border-color .25s;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:var(--clr-amber)}
+.form-group select option{background:var(--clr-dark2);color:var(--clr-cream)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-submit{
+  width:100%;
+  padding:1rem;
+  background:var(--clr-amber);
+  color:var(--clr-black);
+  font-size:.85rem;
+  font-weight:700;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  border:none;
+  cursor:pointer;
+  transition:background var(--transition), transform var(--transition);
+  margin-top:.5rem;
+}
+.form-submit:hover{background:var(--clr-amber-lt);transform:translateY(-1px)}
+.form-success{
+  display:none;
+  text-align:center;
+  padding:3rem 2rem;
+}
+.form-success svg{margin:0 auto 1rem}
+.form-success h3{
+  font-family:var(--ff-display);
+  font-size:2rem;
+  text-transform:uppercase;
+  color:var(--clr-amber);
+  margin-bottom:.75rem;
+}
+.form-success p{color:var(--clr-steel);line-height:1.7}
+
+@media(max-width:960px){
+  .estimate-grid{grid-template-columns:1fr;gap:3rem}
+}
+@media(max-width:540px){
+  .form-row{grid-template-columns:1fr}
+  .estimate-form-wrap{padding:1.5rem}
+}
+
+/* ════════════════════════════════
+   FOOTER
+════════════════════════════════ */
+footer{
+  background:rgba(10,8,2,1);
+  border-top:1px solid rgba(200,160,20,.1);
+  padding:4rem clamp(16px,5vw,80px) 2rem;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:3rem;
+  margin-bottom:3rem;
+}
+.footer-brand .nav-logo{font-size:1.8rem;margin-bottom:1rem;display:block}
+.footer-brand p{
+  font-size:.88rem;
+  line-height:1.7;
+  color:var(--clr-steel);
+  max-width:260px;
+  margin-bottom:1.5rem;
+  font-weight:300;
+}
+.social-links{display:flex;gap:.75rem}
+.social-btn{
+  width:38px;height:38px;
+  background:rgba(200,160,20,.08);
+  border:1px solid rgba(200,160,20,.15);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--clr-steel);
+  transition:var(--transition);
+}
+.social-btn:hover{
+  background:var(--clr-amber);
+  color:var(--clr-black);
+  border-color:var(--clr-amber);
+}
+.footer-col h4{
+  font-size:.72rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--clr-amber);
+  margin-bottom:1.25rem;
+  font-weight:600;
+}
+.footer-col ul li{margin-bottom:.65rem}
+.footer-col ul li a{
+  font-size:.88rem;
+  color:var(--clr-steel);
+  transition:color var(--transition);
+  font-weight:300;
+}
+.footer-col ul li a:hover{color:var(--clr-cream)}
+.footer-contact-item{
+  display:flex;align-items:flex-start;gap:.6rem;
+  font-size:.85rem;
+  color:var(--clr-steel);
+  margin-bottom:.75rem;
+  font-weight:300;
+}
+.footer-contact-item svg{flex-shrink:0;margin-top:2px;color:var(--clr-amber)}
+.footer-bottom{
+  border-top:1px solid rgba(200,160,20,.08);
+  padding-top:1.5rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+.footer-bottom p{
+  font-size:.78rem;
+  color:rgba(138,138,138,.6);
+  letter-spacing:.05em;
+}
+.footer-bottom .credit{
+  font-size:.78rem;
+  color:rgba(138,138,138,.4);
+}
+.footer-bottom .credit a{color:var(--clr-amber-dk);transition:color var(--transition)}
+.footer-bottom .credit a:hover{color:var(--clr-amber)}
+
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.footer-grid{grid-template-columns:1fr}}
+</style>
+<link rel="canonical" href="https://tricountywebdesign.com/construction-trades">
+<style>
+
+/* ═══════════════════════════════════════════════════════════════════
+   TCWD PREVIEW BANNER — added by Tri County Web Design build script
+   This thin bar sits above every template so visitors can navigate
+   back to the main site.
+═══════════════════════════════════════════════════════════════════ */
+#tcwd-preview-banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 2147483647;
+  height: 40px;
+  background: #1a2e1a;
+  border-bottom: 1px solid rgba(200,169,110,0.35);
+  display: flex;
+  align-items: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+}
+.tcwd-banner-inner {
+  width: 100%; max-width: 1400px; margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem;
+}
+.tcwd-back-link {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em;
+  color: rgba(245,240,232,0.8);
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  transition: color 0.2s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-back-link:hover { color: #c8a96e; }
+.tcwd-back-link svg { flex-shrink: 0; }
+.tcwd-banner-badge {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(200,169,110,0.75);
+  border: 1px solid rgba(200,169,110,0.3);
+  border-radius: 2px;
+  padding: 0.12rem 0.55rem;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-get-btn {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+  color: #1a2e1a !important;
+  background: #c8a96e;
+  padding: 0.25rem 0.9rem;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-get-btn:hover { background: #dfc089 !important; color: #1a2e1a !important; }
+/* Push the template's own nav below the banner */
+#navbar  { top: 40px !important; }
+#nav     { top: 40px !important; }
+nav#navbar { top: 40px !important; }
+/* Mobile: hide badge label, keep back+CTA */
+@media (max-width: 540px) { .tcwd-banner-badge { display: none; } }
+@media (max-width: 380px) { .tcwd-get-btn { display: none; } }
+
+</style>
+</head>
+<body>
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║  Tri County Web Design — Template Preview Banner    ║
+     ╚══════════════════════════════════════════════════════╝ -->
+<div id="tcwd-preview-banner" role="banner" aria-label="Tri County Web Design navigation">
+  <div class="tcwd-banner-inner">
+    <a href="/" class="tcwd-back-link" aria-label="Back to Tri County Web Design homepage">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M5 12l7-7M5 12l7 7"/>
+      </svg>
+      Tri County Web Design
+    </a>
+    <span class="tcwd-banner-badge">Template Preview</span>
+    <a href="/#contact" class="tcwd-get-btn">Get This Template</a>
+  </div>
+</div>
+
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar"></div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot"  id="cursorDot"></div>
+
+<!-- BACK TO TOP -->
+<button id="back-top" aria-label="Back to top" onclick="scrollToTop()">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" onclick="scrollToSection('hero'); return false;">
+    [CLIENT<span> NAME</span>]
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="scrollToSection('services'); return false;">Services</a></li>
+    <li><a href="#" onclick="scrollToSection('portfolio'); return false;">Our Work</a></li>
+    <li><a href="#" onclick="scrollToSection('process'); return false;">Process</a></li>
+    <li><a href="#" onclick="scrollToSection('estimate'); return false;" class="nav-cta">Free Estimate</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div id="mobile-nav">
+  <a href="#" onclick="scrollToSection('services'); closeMobile(); return false;">Services</a>
+  <a href="#" onclick="scrollToSection('portfolio'); closeMobile(); return false;">Our Work</a>
+  <a href="#" onclick="scrollToSection('process'); closeMobile(); return false;">Process</a>
+  <a href="#" onclick="scrollToSection('estimate'); closeMobile(); return false;">Get Estimate</a>
+</div>
+
+<!-- ════════════════════════════════
+     SECTION 1 — HERO
+════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow reveal">
+      <span class="hero-eyebrow-badge">Licensed &amp; Insured</span>
+      <span class="hero-eyebrow-badge" style="color:var(--clr-steel);background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)">Est. 2008</span>
+    </div>
+    <h1 class="hero-title reveal delay-1">
+      Built To<em>Last.</em>
+    </h1>
+    <p class="hero-desc reveal delay-2">
+      [CLIENT BUSINESS NAME] delivers expert craftsmanship across residential and commercial projects throughout Southeastern Ohio. From first nail to final inspection — we build it right.
+    </p>
+    <div class="hero-btns reveal delay-3">
+      <button class="btn btn-primary" onclick="scrollToSection('estimate')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Get a Free Estimate
+      </button>
+      <a href="tel:0000000000" class="btn btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.72 16z"/></svg>
+        Call Now
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right reveal-right">
+    <div class="hero-img-wrap">
+      <div class="img-placeholder" style="background:linear-gradient(145deg,#1e1808 0%,#2a2010 35%,#1a1404 100%);">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Hero Photo</span>
+      </div>
+    </div>
+    <div class="hero-accent-bar"></div>
+  </div>
+
+  <!-- TRUST BADGES -->
+  <div class="hero-badges">
+    <div class="badge-item reveal">
+      <div class="badge-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8a014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="badge-text">
+        <strong>Licensed</strong>
+        <span>State &amp; Local</span>
+      </div>
+    </div>
+    <div class="badge-item reveal delay-1">
+      <div class="badge-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8a014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="badge-text">
+        <strong>Bonded</strong>
+        <span>Fully Protected</span>
+      </div>
+    </div>
+    <div class="badge-item reveal delay-2">
+      <div class="badge-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8a014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="badge-text">
+        <strong>Insured</strong>
+        <span>Liability &amp; Workers' Comp</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     SECTION 2 — SERVICES
+════════════════════════════════ -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <p class="section-eyebrow reveal">What We Build</p>
+      <h2 class="section-title reveal delay-1">Our <span class="amber">Services</span></h2>
+    </div>
+    <p class="reveal delay-2" style="max-width:380px;color:var(--clr-steel);line-height:1.7;font-size:.95rem;font-weight:300">
+      From the ground up — no subcontractors, no middlemen. Every project is handled by our own experienced crew.
+    </p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="svc-num">01</div>
+      <div class="svc-name">New Construction</div>
+      <p class="svc-desc">Custom homes and commercial builds delivered on time and on budget. We handle permitting, framing, and every phase in between.</p>
+      <a href="#" class="svc-link">Learn More <span>→</span></a>
+    </div>
+    <div class="service-card reveal delay-1">
+      <div class="svc-num">02</div>
+      <div class="svc-name">Roofing</div>
+      <p class="svc-desc">Asphalt shingle, metal, and flat roofing installations and repairs. Storm damage assessments and insurance claim support.</p>
+      <a href="#" class="svc-link">Learn More <span>→</span></a>
+    </div>
+    <div class="service-card reveal delay-2">
+      <div class="svc-num">03</div>
+      <div class="svc-name">Remodeling</div>
+      <p class="svc-desc">Kitchens, baths, basements, and full-home renovations. Transform your existing space into something exceptional.</p>
+      <a href="#" class="svc-link">Learn More <span>→</span></a>
+    </div>
+    <div class="service-card reveal delay-1">
+      <div class="svc-num">04</div>
+      <div class="svc-name">Additions</div>
+      <p class="svc-desc">Need more space? We design and build seamless additions — garages, sunrooms, second stories, and more.</p>
+      <a href="#" class="svc-link">Learn More <span>→</span></a>
+    </div>
+    <div class="service-card reveal delay-2">
+      <div class="svc-num">05</div>
+      <div class="svc-name">Decks &amp; Outdoor</div>
+      <p class="svc-desc">Custom decks, porches, pergolas, and outdoor living spaces built to withstand Ohio's seasons and look great year-round.</p>
+      <a href="#" class="svc-link">Learn More <span>→</span></a>
+    </div>
+    <div class="service-card reveal delay-3">
+      <div class="svc-num">06</div>
+      <div class="svc-name">Commercial Work</div>
+      <p class="svc-desc">Tenant fit-outs, retail builds, and light industrial construction. Dependable scheduling for business-critical timelines.</p>
+      <a href="#" class="svc-link">Learn More <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     SECTION 3 — PORTFOLIO
+════════════════════════════════ -->
+<section id="portfolio">
+  <div class="portfolio-header">
+    <p class="section-eyebrow reveal">Project Gallery</p>
+    <h2 class="section-title reveal delay-1">Our <span class="amber">Work</span></h2>
+  </div>
+  <div class="filter-bar reveal">
+    <button class="filter-btn active" onclick="filterPortfolio('all', this)">All Projects</button>
+    <button class="filter-btn" onclick="filterPortfolio('residential', this)">Residential</button>
+    <button class="filter-btn" onclick="filterPortfolio('commercial', this)">Commercial</button>
+    <button class="filter-btn" onclick="filterPortfolio('roofing', this)">Roofing</button>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-item" data-cat="residential">
+      <div class="img-placeholder" style="background:linear-gradient(135deg,#1e2010 0%,#2a2a15 100%);">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Project Photo</span>
+      </div>
+      <div class="portfolio-overlay">
+        <strong>Custom Home Build</strong>
+        <span>Residential</span>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="roofing">
+      <div class="img-placeholder" style="background:linear-gradient(135deg,#201808 0%,#2a200a 100%);">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 12 2 2 12"/><rect x="7" y="12" width="10" height="10"/></svg>
+        <span>Project Photo</span>
+      </div>
+      <div class="portfolio-overlay">
+        <strong>Metal Roof Install</strong>
+        <span>Roofing</span>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="commercial">
+      <div class="img-placeholder" style="background:linear-gradient(135deg,#101820 0%,#0f1a22 100%);">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span>Project Photo</span>
+      </div>
+      <div class="portfolio-overlay">
+        <strong>Office Renovation</strong>
+        <span>Commercial</span>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="residential">
+      <div class="img-placeholder" style="background:linear-gradient(135deg,#181010 0%,#201212 100%);">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <span>Project Photo</span>
+      </div>
+      <div class="portfolio-overlay">
+        <strong>Full Home Remodel</strong>
+        <span>Residential</span>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="roofing">
+      <div class="img-placeholder" style="background:linear-gradient(135deg,#201508 0%,#281a08 100%);">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Project Photo</span>
+      </div>
+      <div class="portfolio-overlay">
+        <strong>Storm Damage Repair</strong>
+        <span>Roofing</span>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="commercial">
+      <div class="img-placeholder" style="background:linear-gradient(135deg,#0e1a10 0%,#121e14 100%);">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Project Photo</span>
+      </div>
+      <div class="portfolio-overlay">
+        <strong>Retail Build-Out</strong>
+        <span>Commercial</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     SECTION 4 — PROCESS
+════════════════════════════════ -->
+<section id="process">
+  <div class="process-header">
+    <p class="section-eyebrow reveal" style="justify-content:center;margin-bottom:.75rem">How It Works</p>
+    <h2 class="section-title reveal delay-1">How We <span class="amber">Work</span></h2>
+  </div>
+  <div class="process-timeline" id="processTimeline">
+    <div class="process-line" id="processLine"></div>
+    <div class="process-step reveal" id="step1">
+      <div class="step-circle">
+        <svg class="step-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <div>
+        <div class="step-label">01 — Estimate</div>
+        <p class="step-desc">We visit your site, discuss your vision, and deliver a clear, itemized estimate — no surprises.</p>
+      </div>
+    </div>
+    <div class="process-step reveal delay-1" id="step2">
+      <div class="step-circle">
+        <svg class="step-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div>
+        <div class="step-label">02 — Plan</div>
+        <p class="step-desc">Materials selected, permits pulled, schedules locked. We do the legwork so you don't have to.</p>
+      </div>
+    </div>
+    <div class="process-step reveal delay-2" id="step3">
+      <div class="step-circle">
+        <svg class="step-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </div>
+      <div>
+        <div class="step-label">03 — Build</div>
+        <p class="step-desc">Our crew gets to work. Regular updates keep you informed every step of the way.</p>
+      </div>
+    </div>
+    <div class="process-step reveal delay-3" id="step4">
+      <div class="step-circle">
+        <svg class="step-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div>
+        <div class="step-label">04 — Deliver</div>
+        <p class="step-desc">Final walkthrough, punch list complete. We don't leave until you're 100% satisfied.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     SECTION 5 — ESTIMATE FORM
+════════════════════════════════ -->
+<section id="estimate">
+  <div class="estimate-grid">
+    <!-- LEFT -->
+    <div class="estimate-left reveal-left">
+      <p class="section-eyebrow" style="margin-bottom:1rem">Start Your Project</p>
+      <h2>Why Choose<br><span class="amber">Us</span></h2>
+      <p class="estimate-subtitle">
+        Southeastern Ohio homeowners and business owners have trusted [CLIENT BUSINESS NAME] for years. Here's why they keep coming back.
+      </p>
+      <ul class="why-list">
+        <div class="why-item">
+          <div class="why-check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c8a014" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <p><strong>No Subcontractors</strong> <span>— your job, our crew, start to finish.</span></p>
+        </div>
+        <div class="why-item">
+          <div class="why-check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c8a014" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <p><strong>Transparent Pricing</strong> <span>— itemized quotes, no hidden fees.</span></p>
+        </div>
+        <div class="why-item">
+          <div class="why-check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c8a014" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <p><strong>On-Time Delivery</strong> <span>— we respect your schedule and your property.</span></p>
+        </div>
+        <div class="why-item">
+          <div class="why-check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c8a014" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <p><strong>Workmanship Warranty</strong> <span>— we stand behind everything we build.</span></p>
+        </div>
+      </ul>
+      <div class="estimate-phone">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c8a014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.72 16z"/></svg>
+        <div>
+          <span class="phone-label">Call Us Directly</span>
+          <a href="tel:0000000000" class="phone-num">(000) 000-0000</a>
+        </div>
+      </div>
+    </div>
+    <!-- RIGHT: FORM -->
+    <div class="estimate-form-wrap reveal-right">
+      <div id="estimate-form-inner">
+        <p class="form-title">Request a Free Estimate</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-name">Full Name</label>
+            <input type="text" id="f-name" placeholder="John Smith" required>
+          </div>
+          <div class="form-group">
+            <label for="f-phone">Phone Number</label>
+            <input type="tel" id="f-phone" placeholder="(000) 000-0000" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="f-email">Email Address</label>
+          <input type="email" id="f-email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-type">Project Type</label>
+            <select id="f-type" required>
+              <option value="" disabled selected>Select type...</option>
+              <option>New Construction</option>
+              <option>Roofing</option>
+              <option>Remodeling</option>
+              <option>Addition</option>
+              <option>Deck / Outdoor</option>
+              <option>Commercial</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-size">Project Size</label>
+            <select id="f-size">
+              <option value="" disabled selected>Approx. size...</option>
+              <option>Small (under $10K)</option>
+              <option>Medium ($10K – $50K)</option>
+              <option>Large ($50K – $150K)</option>
+              <option>Major ($150K+)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="f-timeline">Desired Start Timeline</label>
+          <select id="f-timeline">
+            <option value="" disabled selected>When do you want to start?</option>
+            <option>ASAP</option>
+            <option>1 – 3 Months</option>
+            <option>3 – 6 Months</option>
+            <option>6+ Months</option>
+            <option>Just Exploring</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-msg">Project Description</label>
+          <textarea id="f-msg" placeholder="Tell us about your project — what you need, any special requirements, etc."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitEstimate(event)">
+          Submit Estimate Request →
+        </button>
+      </div>
+      <div class="form-success" id="form-success">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#c8a014" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <h3>Request Sent!</h3>
+        <p>Thanks for reaching out. Our team will review your project details and contact you within one business day to schedule your free estimate.</p>
+        <br>
+        <a href="tel:0000000000" style="color:var(--clr-amber);font-weight:600;font-size:.9rem;letter-spacing:.08em">Need faster service? Call (000) 000-0000</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">[CLIENT<span> NAME</span>]</span>
+      <p>Quality construction services throughout Southeastern Ohio. Licensed, bonded, and insured — built on trust since day one.</p>
+      <div class="social-links">
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/tricountywebdesign" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/tricountywebdesign/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <!-- Website / Globe -->
+        <a href="https://tricountywebdesign.com" target="_blank" rel="noopener" class="social-btn" aria-label="Website">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">New Construction</a></li>
+        <li><a href="#">Roofing</a></li>
+        <li><a href="#">Remodeling</a></li>
+        <li><a href="#">Additions</a></li>
+        <li><a href="#">Decks &amp; Outdoor</a></li>
+        <li><a href="#">Commercial</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Portfolio</a></li>
+        <li><a href="#">Our Process</a></li>
+        <li><a href="#">Testimonials</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.72 16z"/></svg>
+        <span>(000) 000-0000</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>email@yourbusiness.com</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Your City, Ohio</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Tri County Web Design · Southeastern Ohio</p>
+    <p class="credit">Built by <a href="https://tricountywebdesign.com" target="_blank" rel="noopener">Tri County Web Design</a></p>
+  </div>
+</footer>
+
+<!-- ─── JAVASCRIPT ─── -->
+<script>
+/* ── CUSTOM CURSOR ── */
+const dot  = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function animCursor(){
+  rx += (mx - rx) * 0.15;
+  ry += (my - ry) * 0.15;
+  dot.style.left  = mx + 'px';
+  dot.style.top   = my + 'px';
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a,button,.filter-btn,.portfolio-item,.service-card').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.classList.add('expand'));
+  el.addEventListener('mouseleave', () => ring.classList.remove('expand'));
+});
+
+/* ── SCROLL PROGRESS ── */
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (window.scrollY / max * 100) + '%';
+});
+
+/* ── NAVBAR SCROLL ── */
+const navbar = document.getElementById('navbar');
+const backTop = document.getElementById('back-top');
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 50)  navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+  if(window.scrollY > 400) backTop.classList.add('show');
+  else backTop.classList.remove('show');
+});
+
+/* ── SMOOTH SCROLL UTILS ── */
+function scrollToSection(id){
+  const el = document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function scrollToTop(){
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── MOBILE NAV ── */
+const hamburger  = document.getElementById('hamburger');
+const mobileNav  = document.getElementById('mobile-nav');
+function toggleMobile(){
+  hamburger.classList.toggle('active');
+  mobileNav.classList.toggle('open');
+  document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+}
+function closeMobile(){
+  hamburger.classList.remove('active');
+  mobileNav.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => observer.observe(el));
+
+/* ── PROCESS LINE ANIMATION ── */
+const processSection = document.getElementById('process');
+const processLine    = document.getElementById('processLine');
+const processSteps   = document.querySelectorAll('.process-step');
+const lineObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      processLine.classList.add('animate');
+      // light up steps with delay
+      processSteps.forEach((step, i) => {
+        setTimeout(() => step.classList.add('lit'), i * 350 + 200);
+      });
+      lineObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+if(processSection) lineObs.observe(processSection);
+
+/* ── PORTFOLIO FILTER ── */
+function filterPortfolio(cat, btn){
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.portfolio-item').forEach(item => {
+    if(cat === 'all' || item.dataset.cat === cat){
+      delete item.dataset.hidden;
+      item.style.display = '';
+      item.style.animation = 'fadeIn .4s ease forwards';
+    } else {
+      item.style.display = 'none';
+      item.dataset.hidden = 'true';
+    }
+  });
+}
+
+/* ── ESTIMATE FORM SUBMIT ── */
+function submitEstimate(e){
+  e.preventDefault();
+  const name  = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const type  = document.getElementById('f-type').value;
+  if(!name || !phone || !email || !type){
+    alert('Please fill in all required fields.');
+    return;
+  }
+  document.getElementById('estimate-form-inner').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Tri County Web Design">
+<meta property="og:url" content="https://tricountywebdesign.com/gold-refined">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Preview the Gold Refined website template by Tri County Web Design. Luxury-feel design with gold accents for premium service businesses in Ohio.">
+<meta property="og:title" content="Gold Refined Website Template | Tri County Web Design">
+<meta name="description" content="Preview the Gold Refined website template by Tri County Web Design. Luxury-feel design with gold accents for premium service businesses in Ohio.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold Refined Website Template | Tri County Web Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+/* ─── CSS CUSTOM PROPERTIES ─── */
+:root {
+  --near-black:    #0a0805;
+  --deep-brown:    #120e09;
+  --dark-surface:  #16110c;
+  --card-bg:       #1a1410;
+  --gold:          #c8a96e;
+  --gold-light:    #d9bc88;
+  --gold-dim:      #9e7f4a;
+  --gold-glow:     rgba(200,169,110,0.15);
+  --cream:         #f5f0e8;
+  --champagne:     #e8d5a3;
+  --muted:         #7a6a55;
+  --subtle:        #3d3228;
+  --white:         #ffffff;
+
+  --font-display:  'Cormorant Garamond', Georgia, serif;
+  --font-body:     'Jost', sans-serif;
+  --font-mono:     'DM Mono', monospace;
+  --font-sans:     'DM Sans', sans-serif;
+
+  --ease-gold:     cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-reveal:   cubic-bezier(0.16, 1, 0.3, 1);
+
+  --nav-h:         72px;
+  --section-pad:   clamp(80px, 10vw, 140px);
+}
+
+/* ─── RESET & BASE ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--near-black);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button, input, select, textarea { font-family: inherit; }
+
+/* ─── PAGE LOAD FADE-IN ─── */
+#page-veil {
+  position: fixed; inset: 0;
+  background: var(--near-black);
+  z-index: 9999;
+  pointer-events: none;
+  animation: veilFade 0.9s var(--ease-reveal) 0.1s forwards;
+}
+@keyframes veilFade {
+  0%   { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* ─── NOISE TEXTURE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ─── SCROLL PROGRESS BAR ─── */
+#scroll-bar {
+  position: fixed; top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-light));
+  z-index: 10000;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 8px var(--gold);
+}
+
+/* ─── CUSTOM CURSOR ─── */
+#cursor-dot {
+  position: fixed;
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.05s, background 0.2s;
+}
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9997;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s var(--ease-gold), width 0.25s, height 0.25s, border-color 0.25s;
+}
+body.cursor-hover #cursor-ring {
+  width: 56px; height: 56px;
+  border-color: var(--gold);
+}
+@media (pointer: coarse) {
+  #cursor-dot, #cursor-ring { display: none; }
+  body { cursor: auto; }
+}
+
+/* ─── BACK TO TOP ─── */
+#back-top {
+  position: fixed; bottom: 36px; right: 36px;
+  width: 46px; height: 46px;
+  border: 1px solid var(--gold-dim);
+  background: rgba(10,8,5,0.85);
+  backdrop-filter: blur(12px);
+  color: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  z-index: 800;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s, border-color 0.3s, background 0.3s;
+}
+#back-top.visible { opacity: 1; pointer-events: auto; }
+#back-top:hover { background: var(--gold-glow); border-color: var(--gold); }
+#back-top svg { width: 18px; height: 18px; stroke: var(--gold); }
+
+/* ─── NAVBAR ─── */
+nav#navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(24px, 5vw, 72px);
+  z-index: 900;
+  transition: background 0.5s, backdrop-filter 0.5s, box-shadow 0.5s;
+}
+nav#navbar.scrolled {
+  background: rgba(10,8,5,0.82);
+  backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 1px 0 rgba(200,169,110,0.12);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--gold-light);
+}
+.nav-logo span { font-style: italic; font-weight: 300; }
+.nav-links {
+  display: flex; gap: 40px; align-items: center;
+}
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  opacity: 0.75;
+  transition: opacity 0.25s, color 0.25s;
+}
+.nav-links a:hover { opacity: 1; color: var(--gold-light); }
+.nav-cta {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  padding: 10px 22px;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.nav-cta:hover { background: var(--gold-glow); border-color: var(--gold); }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 6px;
+  background: none; border: none;
+  z-index: 901;
+}
+.hamburger span {
+  display: block;
+  width: 26px; height: 1px;
+  background: var(--gold-light);
+  transition: transform 0.35s, opacity 0.35s;
+  transform-origin: center;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* Mobile nav drawer */
+#mobile-menu {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(10,8,5,0.97);
+  backdrop-filter: blur(20px);
+  z-index: 899;
+  flex-direction: column; align-items: center; justify-content: center; gap: 40px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+}
+#mobile-menu.open { opacity: 1; pointer-events: auto; }
+#mobile-menu a {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 6vw, 44px);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  transition: color 0.25s;
+}
+#mobile-menu a:hover { color: var(--gold); }
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav-cta.desktop-only { display: none; }
+  .hamburger { display: flex; }
+  #mobile-menu { display: flex; }
+}
+
+/* ─── SECTION UTILITY ─── */
+section { position: relative; }
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 64px);
+}
+
+/* ─── GOLD RULE ─── */
+.gold-rule {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.1s var(--ease-reveal);
+}
+.gold-rule.animate { transform: scaleX(1); }
+
+/* Short gold rule for headings */
+.rule-short {
+  width: 60px; height: 1px;
+  background: var(--gold);
+  display: inline-block;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s var(--ease-reveal) 0.3s;
+}
+.rule-short.animate { transform: scaleX(1); }
+
+/* ─── SECTION LABEL ─── */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  display: block;
+  margin-bottom: 16px;
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s var(--ease-reveal), transform 0.9s var(--ease-reveal);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.35s; }
+.reveal-delay-4 { transition-delay: 0.5s; }
+
+/* ─── IMG PLACEHOLDER ─── */
+.img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px;
+  background: linear-gradient(145deg, #1e1710, #12100b);
+  border: 1px solid rgba(200,169,110,0.12);
+  color: var(--gold-dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: default;
+}
+.img-placeholder svg {
+  width: 36px; height: 36px;
+  stroke: var(--gold-dim); fill: none;
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION 1 — HERO
+═══════════════════════════════════════════ */
+#hero {
+  min-height: 100svh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: var(--nav-h) 24px 60px;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 20%, rgba(200,169,110,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 20% 80%, rgba(200,169,110,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, #16110c 0%, #0a0805 100%);
+}
+.hero-thin-line {
+  width: 80px; height: 1px;
+  background: var(--gold);
+  margin: 0 auto 40px;
+  animation: lineGrow 1.2s var(--ease-reveal) 0.6s both;
+}
+@keyframes lineGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 28px;
+  animation: fadeUp 1s var(--ease-reveal) 0.8s both;
+}
+.hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 8vw, 108px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin-bottom: 10px;
+  animation: fadeUp 1s var(--ease-reveal) 1s both;
+}
+.hero-h1 em {
+  font-style: italic;
+  color: var(--gold-light);
+  font-weight: 300;
+}
+.hero-sub {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 2.5vw, 26px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--muted);
+  margin-top: 24px;
+  letter-spacing: 0.02em;
+  animation: fadeUp 1s var(--ease-reveal) 1.2s both;
+}
+.hero-cta {
+  display: inline-block;
+  margin-top: 52px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  padding: 16px 42px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.4s, border-color 0.4s, letter-spacing 0.4s;
+  animation: fadeUp 1s var(--ease-reveal) 1.4s both;
+}
+.hero-cta:hover {
+  background: var(--gold-glow);
+  border-color: var(--gold);
+  letter-spacing: 0.38em;
+}
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.5;
+  animation: float 3s ease-in-out infinite, fadeUp 1s var(--ease-reveal) 1.8s both;
+}
+.hero-scroll-hint::after {
+  content: '';
+  display: block;
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold-dim), transparent);
+}
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(6px); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION 2 — ABOUT / STORY
+═══════════════════════════════════════════ */
+#about {
+  padding: var(--section-pad) 0;
+  background: var(--deep-brown);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(48px, 6vw, 100px);
+  align-items: start;
+}
+.about-left { padding-top: 12px; }
+.about-heading {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--cream);
+  margin: 20px 0 28px;
+}
+.about-heading em { font-style: italic; color: var(--gold-light); }
+.about-body {
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-weight: 300;
+  color: rgba(245,240,232,0.65);
+  line-height: 1.85;
+  margin-bottom: 22px;
+}
+.about-signature {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold-light);
+  margin-top: 36px;
+}
+.about-sig-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.about-right { position: relative; }
+.portrait-frame {
+  position: relative;
+  aspect-ratio: 3/4;
+  max-height: 620px;
+}
+.portrait-frame::before {
+  content: '';
+  position: absolute;
+  inset: -12px -12px 12px 12px;
+  border: 1px solid var(--gold-dim);
+  pointer-events: none;
+  z-index: 0;
+}
+.portrait-frame .img-placeholder {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .portrait-frame { max-height: 400px; aspect-ratio: 4/3; }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION 3 — SERVICES
+═══════════════════════════════════════════ */
+#services {
+  padding: var(--section-pad) 0;
+  background: var(--near-black);
+}
+.services-header {
+  text-align: center;
+  margin-bottom: clamp(48px, 6vw, 80px);
+}
+.services-heading {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 300;
+  color: var(--cream);
+  margin: 18px 0 10px;
+}
+.services-heading em { font-style: italic; color: var(--gold-light); }
+.services-sub {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  margin-top: 16px;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.service-card {
+  border: 1px solid rgba(200,169,110,0.2);
+  padding: clamp(32px, 4vw, 52px) clamp(24px, 3vw, 40px);
+  background: var(--dark-surface);
+  transition: border-color 0.4s, background 0.4s;
+}
+.service-card:hover {
+  border-color: var(--gold-dim);
+  background: var(--card-bg);
+}
+.service-number {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--gold-dim);
+  margin-bottom: 20px;
+  display: block;
+}
+.service-name {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+.service-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-dim), transparent);
+  margin-bottom: 28px;
+}
+.service-list {
+  margin-bottom: 36px;
+}
+.service-list li {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(245,240,232,0.6);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(200,169,110,0.07);
+  display: flex; align-items: center; gap: 12px;
+  letter-spacing: 0.04em;
+}
+.service-list li::before {
+  content: '';
+  display: block;
+  width: 18px; height: 1px;
+  background: var(--gold-dim);
+  flex-shrink: 0;
+}
+.service-inquire {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  padding: 12px 28px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+}
+.service-inquire:hover {
+  background: var(--gold-glow);
+  border-color: var(--gold);
+}
+
+@media (max-width: 900px) {
+  .services-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION 4 — GALLERY
+═══════════════════════════════════════════ */
+#gallery {
+  padding: var(--section-pad) 0;
+  background: var(--dark-surface);
+}
+.gallery-header {
+  text-align: center;
+  margin-bottom: clamp(40px, 5vw, 68px);
+}
+.gallery-heading {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 300;
+  color: var(--cream);
+  margin: 18px 0;
+}
+.gallery-heading em { font-style: italic; color: var(--gold-light); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 0 clamp(20px, 5vw, 64px);
+}
+.gallery-cell {
+  aspect-ratio: 4/5;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(200,169,110,0.08);
+  transition: border-color 0.4s;
+}
+.gallery-cell:nth-child(2) { aspect-ratio: 4/6; margin-top: 40px; }
+.gallery-cell:nth-child(5) { aspect-ratio: 4/6; margin-top: -40px; }
+.gallery-cell:hover { border-color: var(--gold-dim); }
+.gallery-cell:hover .img-placeholder {
+  filter: brightness(1.1);
+}
+.gallery-cell .img-placeholder { transition: filter 0.4s; }
+
+@media (max-width: 768px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-cell { aspect-ratio: 4/5 !important; margin-top: 0 !important; }
+}
+@media (max-width: 480px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION 5 — TESTIMONIALS
+═══════════════════════════════════════════ */
+#testimonials {
+  padding: var(--section-pad) 0;
+  background: var(--near-black);
+  text-align: center;
+}
+.testimonial-wrap { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+.testimonial-section-label { margin-bottom: 32px; }
+.testimonial-heading {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 60px;
+}
+.testimonial-heading em { font-style: italic; color: var(--gold-light); }
+
+.testimonial-carousel { position: relative; min-height: 280px; }
+.testimonial-slide {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.7s var(--ease-gold);
+}
+.testimonial-slide.active { opacity: 1; pointer-events: auto; position: relative; }
+
+.quote-mark {
+  font-family: var(--font-display);
+  font-size: 120px;
+  line-height: 0.6;
+  color: var(--gold);
+  opacity: 0.3;
+  font-weight: 300;
+  margin-bottom: 20px;
+  display: block;
+}
+.testimonial-text {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--cream);
+  margin-bottom: 36px;
+}
+.testimonial-name {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.testimonial-attr {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.testimonial-dots {
+  display: flex; gap: 12px; justify-content: center;
+  margin-top: 48px;
+}
+.t-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--subtle);
+  border: 1px solid var(--gold-dim);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.t-dot.active {
+  background: var(--gold);
+  transform: scale(1.3);
+}
+
+/* ═══════════════════════════════════════════
+   SECTION 6 — BOOKING / INQUIRY
+═══════════════════════════════════════════ */
+#booking {
+  padding: var(--section-pad) 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(200,169,110,0.06) 0%, transparent 70%),
+    var(--deep-brown);
+  text-align: center;
+}
+.booking-wrap { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+.booking-heading {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.5vw, 72px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--cream);
+  margin: 20px 0 12px;
+}
+.booking-heading em { font-style: italic; color: var(--gold-light); }
+.booking-sub {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 52px;
+}
+.booking-form { text-align: left; }
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.form-row .form-group { margin-bottom: 0; }
+.form-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+}
+.form-input, .form-select, .form-textarea {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(200,169,110,0.2);
+  padding: 14px 18px;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.3s, background 0.3s;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--muted); opacity: 0.5; }
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--gold-dim);
+  background: rgba(200,169,110,0.04);
+}
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c8a96e' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-color: rgba(255,255,255,0.03);
+  cursor: pointer;
+}
+.form-select option { background: var(--deep-brown); color: var(--cream); }
+.form-textarea { resize: vertical; min-height: 120px; }
+.form-submit {
+  display: block;
+  width: 100%;
+  margin-top: 32px;
+  padding: 18px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--near-black);
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.3s, letter-spacing 0.4s;
+}
+.form-submit:hover { opacity: 0.88; letter-spacing: 0.38em; }
+.form-success {
+  display: none;
+  padding: 52px 32px;
+  border: 1px solid rgba(200,169,110,0.2);
+  background: rgba(200,169,110,0.04);
+}
+.form-success-icon {
+  width: 48px; height: 48px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+}
+.form-success-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; }
+.form-success h3 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 12px;
+  font-style: italic;
+}
+.form-success p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION 7 — CONTACT + MAP
+═══════════════════════════════════════════ */
+#contact {
+  padding: var(--section-pad) 0;
+  background: var(--near-black);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 100px);
+  align-items: start;
+}
+.contact-heading {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.5vw, 58px);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.1;
+  margin: 18px 0 36px;
+}
+.contact-heading em { font-style: italic; color: var(--gold-light); }
+.contact-detail {
+  margin-bottom: 30px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(200,169,110,0.1);
+}
+.contact-detail:last-of-type { border-bottom: none; }
+.contact-detail-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  display: block;
+  margin-bottom: 8px;
+}
+.contact-detail-value {
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 2vw, 18px);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.5;
+}
+.contact-detail-value a { transition: color 0.25s; }
+.contact-detail-value a:hover { color: var(--gold-light); }
+.hours-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 24px;
+  margin-top: 8px;
+}
+.hours-day {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.hours-time {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--cream);
+}
+.map-placeholder-wrap {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+}
+.map-box {
+  aspect-ratio: 4/3;
+  border: 1px solid rgba(200,169,110,0.15);
+  overflow: hidden;
+  position: relative;
+}
+.map-box .img-placeholder {
+  background: linear-gradient(145deg, #151009, #0e0b07);
+}
+
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .map-placeholder-wrap { position: static; }
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  padding: clamp(48px, 6vw, 80px) 24px;
+  background: var(--near-black);
+  text-align: center;
+  border-top: 1px solid rgba(200,169,110,0.1);
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold-light);
+  margin-bottom: 28px;
+}
+.footer-line {
+  width: 240px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  margin: 0 auto 32px;
+}
+.footer-socials {
+  display: flex; gap: 20px; justify-content: center;
+  margin-bottom: 32px;
+}
+.footer-social-link {
+  width: 38px; height: 38px;
+  border: 1px solid rgba(200,169,110,0.2);
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.3s, background 0.3s;
+}
+.footer-social-link:hover {
+  border-color: var(--gold-dim);
+  background: var(--gold-glow);
+}
+.footer-social-link svg {
+  width: 15px; height: 15px;
+  stroke: var(--gold-dim); fill: none; stroke-width: 1.5;
+}
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 2;
+}
+.footer-credit {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: rgba(122,106,85,0.4);
+  margin-top: 8px;
+}
+.footer-credit a { color: var(--gold-dim); opacity: 0.7; transition: opacity 0.25s; }
+.footer-credit a:hover { opacity: 1; }
+
+/* Divider between footer and last section */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,169,110,0.15), transparent);
+  margin: 0 clamp(20px, 5vw, 64px);
+}
+</style>
+<link rel="canonical" href="https://tricountywebdesign.com/gold-refined">
+<style>
+
+/* ═══════════════════════════════════════════════════════════════════
+   TCWD PREVIEW BANNER — added by Tri County Web Design build script
+   This thin bar sits above every template so visitors can navigate
+   back to the main site.
+═══════════════════════════════════════════════════════════════════ */
+#tcwd-preview-banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 2147483647;
+  height: 40px;
+  background: #1a2e1a;
+  border-bottom: 1px solid rgba(200,169,110,0.35);
+  display: flex;
+  align-items: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+}
+.tcwd-banner-inner {
+  width: 100%; max-width: 1400px; margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem;
+}
+.tcwd-back-link {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em;
+  color: rgba(245,240,232,0.8);
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  transition: color 0.2s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-back-link:hover { color: #c8a96e; }
+.tcwd-back-link svg { flex-shrink: 0; }
+.tcwd-banner-badge {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(200,169,110,0.75);
+  border: 1px solid rgba(200,169,110,0.3);
+  border-radius: 2px;
+  padding: 0.12rem 0.55rem;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-get-btn {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+  color: #1a2e1a !important;
+  background: #c8a96e;
+  padding: 0.25rem 0.9rem;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-get-btn:hover { background: #dfc089 !important; color: #1a2e1a !important; }
+/* Push the template's own nav below the banner */
+#navbar  { top: 40px !important; }
+#nav     { top: 40px !important; }
+nav#navbar { top: 40px !important; }
+/* Mobile: hide badge label, keep back+CTA */
+@media (max-width: 540px) { .tcwd-banner-badge { display: none; } }
+@media (max-width: 380px) { .tcwd-get-btn { display: none; } }
+
+</style>
+</head>
+<body>
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║  Tri County Web Design — Template Preview Banner    ║
+     ╚══════════════════════════════════════════════════════╝ -->
+<div id="tcwd-preview-banner" role="banner" aria-label="Tri County Web Design navigation">
+  <div class="tcwd-banner-inner">
+    <a href="/" class="tcwd-back-link" aria-label="Back to Tri County Web Design homepage">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M5 12l7-7M5 12l7 7"/>
+      </svg>
+      Tri County Web Design
+    </a>
+    <span class="tcwd-banner-badge">Template Preview</span>
+    <a href="/#contact" class="tcwd-get-btn">Get This Template</a>
+  </div>
+</div>
+
+
+<!-- Page Veil -->
+<div id="page-veil"></div>
+
+<!-- Scroll Bar -->
+<div id="scroll-bar"></div>
+
+<!-- Custom Cursor -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- Back to Top -->
+<button id="back-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <div class="nav-logo">[CLIENT <span>Business</span>]</div>
+  <ul class="nav-links">
+    <li><a href="#" data-scroll="about">Story</a></li>
+    <li><a href="#" data-scroll="services">Services</a></li>
+    <li><a href="#" data-scroll="gallery">Gallery</a></li>
+    <li><a href="#" data-scroll="testimonials">Testimonials</a></li>
+    <li><a href="#" data-scroll="contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta desktop-only" data-scroll="booking">Reserve</button>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu">
+  <a href="#" data-scroll="about">Story</a>
+  <a href="#" data-scroll="services">Services</a>
+  <a href="#" data-scroll="gallery">Gallery</a>
+  <a href="#" data-scroll="testimonials">Testimonials</a>
+  <a href="#" data-scroll="booking">Reserve</a>
+  <a href="#" data-scroll="contact">Contact</a>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 1 — HERO
+═══════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-thin-line"></div>
+  <p class="hero-eyebrow">Est. · Southeastern Ohio · Est.</p>
+  <h1 class="hero-h1">
+    [CLIENT<br>
+    BUSINESS<br>
+    <em>NAME]</em>
+  </h1>
+  <p class="hero-sub">Where every detail becomes an experience.</p>
+  <button class="hero-cta" data-scroll="about">Discover More</button>
+  <div class="hero-scroll-hint">Scroll</div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 2 — ABOUT
+═══════════════════════════════════════ -->
+<section id="about">
+  <div class="gold-rule reveal" style="margin: 0 clamp(20px,5vw,64px) 80px;"></div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left">
+        <span class="section-label reveal">Our Story</span>
+        <h2 class="about-heading reveal reveal-delay-1">
+          A Legacy of<br><em>Refined Detail</em>
+        </h2>
+        <p class="about-body reveal reveal-delay-2">
+          For over a decade, [CLIENT BUSINESS NAME] has stood as a symbol of unwavering excellence in Southeastern Ohio. We believe that true luxury is not merely an aesthetic — it is an experience meticulously curated from the first moment of contact to the last lingering impression.
+        </p>
+        <p class="about-body reveal reveal-delay-2">
+          Our philosophy is rooted in precision, warmth, and an obsessive attention to the details that others overlook. Each client who walks through our doors is welcomed not as a transaction, but as a guest whose vision we are privileged to help bring to life.
+        </p>
+        <p class="about-body reveal reveal-delay-3">
+          From our carefully sourced materials to our personally trained staff, every element of the [CLIENT BUSINESS NAME] experience reflects a commitment to excellence that has defined us since our founding.
+        </p>
+        <div class="rule-short reveal reveal-delay-3" style="margin: 32px 0 16px;"></div>
+        <div class="about-signature reveal reveal-delay-4">[Founder Name]</div>
+        <div class="about-sig-title reveal reveal-delay-4">Founder &amp; Principal · [CLIENT BUSINESS NAME]</div>
+      </div>
+      <div class="about-right reveal reveal-delay-2">
+        <div class="portrait-frame">
+          <div class="img-placeholder">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>Portrait Photo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 3 — SERVICES
+═══════════════════════════════════════ -->
+<section id="services">
+  <div class="gold-rule reveal" style="margin: 0 clamp(20px,5vw,64px) 80px;"></div>
+  <div class="container">
+    <div class="services-header">
+      <span class="section-label reveal">What We Offer</span>
+      <h2 class="services-heading reveal reveal-delay-1">Our <em>Services</em></h2>
+      <p class="services-sub reveal reveal-delay-2">Each offering crafted to exceed expectation</p>
+    </div>
+    <div class="services-grid">
+
+      <!-- Card 1 -->
+      <div class="service-card reveal">
+        <span class="service-number">01 / 03</span>
+        <div class="service-name">Signature<br>Experience</div>
+        <div class="service-divider"></div>
+        <ul class="service-list">
+          <li>Personalized consultation</li>
+          <li>Premium materials &amp; finishes</li>
+          <li>Dedicated account manager</li>
+          <li>Priority scheduling</li>
+          <li>Follow-up care &amp; support</li>
+        </ul>
+        <button class="service-inquire" data-scroll="booking">Inquire</button>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="service-card reveal reveal-delay-1">
+        <span class="service-number">02 / 03</span>
+        <div class="service-name">Bespoke<br>Consultation</div>
+        <div class="service-divider"></div>
+        <ul class="service-list">
+          <li>In-depth discovery session</li>
+          <li>Custom strategy &amp; planning</li>
+          <li>Curated vendor partnerships</li>
+          <li>White-glove implementation</li>
+          <li>30-day post-service access</li>
+        </ul>
+        <button class="service-inquire" data-scroll="booking">Inquire</button>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="service-card reveal reveal-delay-2">
+        <span class="service-number">03 / 03</span>
+        <div class="service-name">Elite<br>Membership</div>
+        <div class="service-divider"></div>
+        <ul class="service-list">
+          <li>Unlimited annual sessions</li>
+          <li>Exclusive member pricing</li>
+          <li>Early access to new offerings</li>
+          <li>Complimentary enhancements</li>
+          <li>Annual review &amp; refinement</li>
+        </ul>
+        <button class="service-inquire" data-scroll="booking">Inquire</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 4 — GALLERY
+═══════════════════════════════════════ -->
+<section id="gallery">
+  <div class="gold-rule reveal" style="margin: 0 clamp(20px,5vw,64px) 80px;"></div>
+  <div class="container" style="padding: 0;">
+    <div class="gallery-header reveal" style="padding: 0 clamp(20px,5vw,64px);">
+      <span class="section-label">Our Work</span>
+      <h2 class="gallery-heading"><em>Gallery</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-cell reveal">
+        <div class="img-placeholder">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Gallery Photo 01</span>
+        </div>
+      </div>
+      <div class="gallery-cell reveal reveal-delay-1">
+        <div class="img-placeholder">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Gallery Photo 02</span>
+        </div>
+      </div>
+      <div class="gallery-cell reveal reveal-delay-2">
+        <div class="img-placeholder">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Gallery Photo 03</span>
+        </div>
+      </div>
+      <div class="gallery-cell reveal reveal-delay-1">
+        <div class="img-placeholder">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Gallery Photo 04</span>
+        </div>
+      </div>
+      <div class="gallery-cell reveal reveal-delay-2">
+        <div class="img-placeholder">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Gallery Photo 05</span>
+        </div>
+      </div>
+      <div class="gallery-cell reveal reveal-delay-3">
+        <div class="img-placeholder">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Gallery Photo 06</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 5 — TESTIMONIALS
+═══════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="gold-rule reveal" style="margin: 0 clamp(20px,5vw,64px) 80px;"></div>
+  <div class="testimonial-wrap">
+    <span class="section-label testimonial-section-label reveal">Client Words</span>
+    <h2 class="testimonial-heading reveal reveal-delay-1"><em>What They Say</em></h2>
+
+    <div class="testimonial-carousel reveal reveal-delay-2">
+
+      <div class="testimonial-slide active">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="testimonial-text">
+          The experience was nothing short of extraordinary. Every detail was considered, every moment felt effortless and refined. I cannot imagine trusting anyone else with something so important.
+        </p>
+        <div class="testimonial-name">Margaret A.</div>
+        <div class="testimonial-attr">Annual Member · Your City, Ohio</div>
+      </div>
+
+      <div class="testimonial-slide">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="testimonial-text">
+          [CLIENT BUSINESS NAME] redefined what I thought was possible. The team's dedication to excellence is visible in everything — the setting, the service, the stunning result. Truly world-class.
+        </p>
+        <div class="testimonial-name">James &amp; Claire T.</div>
+        <div class="testimonial-attr">Signature Experience · Southeastern Ohio</div>
+      </div>
+
+      <div class="testimonial-slide">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="testimonial-text">
+          A masterclass in luxury. From the first consultation to the final moment, I felt seen, valued, and genuinely cared for. This is what refinement truly means.
+        </p>
+        <div class="testimonial-name">Dominique L.</div>
+        <div class="testimonial-attr">Bespoke Consultation · Returning Client</div>
+      </div>
+
+    </div>
+
+    <div class="testimonial-dots">
+      <div class="t-dot active" data-index="0"></div>
+      <div class="t-dot" data-index="1"></div>
+      <div class="t-dot" data-index="2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 6 — BOOKING
+═══════════════════════════════════════ -->
+<section id="booking">
+  <div class="gold-rule reveal" style="margin: 0 clamp(20px,5vw,64px) 80px;"></div>
+  <div class="booking-wrap">
+    <span class="section-label reveal">Reserve</span>
+    <h2 class="booking-heading reveal reveal-delay-1">
+      Reserve Your<br><em>Experience</em>
+    </h2>
+    <p class="booking-sub reveal reveal-delay-2">
+      We look forward to welcoming you. Complete the form below and our team will be in touch within 24 hours.
+    </p>
+
+    <div id="booking-form" class="booking-form reveal reveal-delay-2">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="f-name">Full Name</label>
+          <input class="form-input" type="text" id="f-name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-email">Email Address</label>
+          <input class="form-input" type="email" id="f-email" placeholder="your@email.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="f-phone">Phone Number</label>
+          <input class="form-input" type="tel" id="f-phone" placeholder="(000) 000-0000">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-date">Date of Interest</label>
+          <input class="form-input" type="date" id="f-date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="f-type">Type of Service / Event</label>
+        <select class="form-select" id="f-type">
+          <option value="" disabled selected>Select a service…</option>
+          <option>Signature Experience</option>
+          <option>Bespoke Consultation</option>
+          <option>Elite Membership</option>
+          <option>Private Event</option>
+          <option>Other Inquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="f-notes">Additional Notes</label>
+        <textarea class="form-textarea" id="f-notes" placeholder="Share any details, questions, or special requests…"></textarea>
+      </div>
+      <button class="form-submit" id="form-submit-btn">Reserve Your Experience</button>
+    </div>
+
+    <div class="form-success" id="form-success">
+      <div class="form-success-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h3>Thank You</h3>
+      <p>Your inquiry has been received. A member of our team will reach out within 24 hours to confirm your reservation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 7 — CONTACT + MAP
+═══════════════════════════════════════ -->
+<section id="contact">
+  <div class="gold-rule reveal" style="margin: 0 clamp(20px,5vw,64px) 80px;"></div>
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <span class="section-label reveal">Get In Touch</span>
+        <h2 class="contact-heading reveal reveal-delay-1">Find <em>Us</em></h2>
+
+        <div class="contact-detail reveal reveal-delay-2">
+          <span class="contact-detail-label">Location</span>
+          <div class="contact-detail-value">
+            [CLIENT BUSINESS NAME]<br>
+            Your City, Ohio<br>
+            Southeastern Ohio
+          </div>
+        </div>
+        <div class="contact-detail reveal reveal-delay-2">
+          <span class="contact-detail-label">Telephone</span>
+          <div class="contact-detail-value">
+            <a href="tel:0000000000">(000) 000-0000</a>
+          </div>
+        </div>
+        <div class="contact-detail reveal reveal-delay-2">
+          <span class="contact-detail-label">Electronic Mail</span>
+          <div class="contact-detail-value">
+            <a href="mailto:email@yourbusiness.com">email@yourbusiness.com</a>
+          </div>
+        </div>
+
+        <div class="contact-detail reveal reveal-delay-3">
+          <span class="contact-detail-label">Hours of Operation</span>
+          <div class="hours-grid">
+            <span class="hours-day">Mon – Fri</span>
+            <span class="hours-time">9:00 AM – 6:00 PM</span>
+            <span class="hours-day">Saturday</span>
+            <span class="hours-time">10:00 AM – 4:00 PM</span>
+            <span class="hours-day">Sunday</span>
+            <span class="hours-time">By Appointment</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-placeholder-wrap reveal reveal-delay-2">
+        <div class="map-box">
+          <div class="img-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <span>Map Placeholder</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-logo">[CLIENT Business]</div>
+  <div class="footer-line"></div>
+  <div class="footer-socials">
+    <!-- Instagram -->
+    <a href="#" class="footer-social-link" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <!-- Facebook -->
+    <a href="#" class="footer-social-link" aria-label="Facebook">
+      <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+    </a>
+    <!-- LinkedIn -->
+    <a href="#" class="footer-social-link" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <!-- Pinterest -->
+    <a href="#" class="footer-social-link" aria-label="Pinterest">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.853 0 1.267.641 1.267 1.408 0 .858-.546 2.14-.828 3.33-.236.995.499 1.806 1.476 1.806 1.771 0 3.132-1.867 3.132-4.563 0-2.387-1.715-4.056-4.163-4.056-2.836 0-4.498 2.127-4.498 4.324 0 .856.33 1.773.741 2.274a.3.3 0 01.069.286c-.076.313-.244.995-.277 1.134-.044.183-.145.222-.334.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.967-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+    </a>
+  </div>
+  <p class="footer-copy">
+    © 2025 [CLIENT BUSINESS NAME] · Your City, Ohio
+    <span class="footer-credit">Built by <a href="#">Tri County Web Design</a> · Southeastern Ohio</span>
+  </p>
+</footer>
+
+<!-- ═══════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════ -->
+<script>
+/* ── SCROLL PROGRESS ── */
+const scrollBar = document.getElementById('scroll-bar');
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  scrollBar.style.width = (window.scrollY / max * 100) + '%';
+}, { passive: true });
+
+/* ── NAVBAR ON SCROLL ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ── BACK TO TOP ── */
+const backTop = document.getElementById('back-top');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('visible', window.scrollY > 400);
+}, { passive: true });
+backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ── CUSTOM CURSOR ── */
+const dot  = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function animCursor() {
+  rx += (mx - rx) * 0.18;
+  ry += (my - ry) * 0.18;
+  dot.style.left  = mx + 'px'; dot.style.top  = my + 'px';
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a, button, .service-card, .gallery-cell, .t-dot').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+});
+
+/* ── HAMBURGER MENU ── */
+const hamburger  = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  const open = hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+/* ── SMOOTH SCROLL (no hash) ── */
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
+  const top  = el.getBoundingClientRect().top + window.scrollY - navH;
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+document.querySelectorAll('[data-scroll]').forEach(el => {
+  el.addEventListener('click', e => {
+    e.preventDefault();
+    scrollTo(el.dataset.scroll);
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => revealObs.observe(el));
+
+/* ── GOLD RULES ── */
+const ruleEls = document.querySelectorAll('.gold-rule, .rule-short');
+const ruleObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('animate'); ruleObs.unobserve(e.target); } });
+}, { threshold: 0.4 });
+ruleEls.forEach(el => ruleObs.observe(el));
+
+/* ── TESTIMONIAL CAROUSEL ── */
+const slides = document.querySelectorAll('.testimonial-slide');
+const dots   = document.querySelectorAll('.t-dot');
+let current  = 0;
+let timer;
+
+function goTo(n) {
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = (n + slides.length) % slides.length;
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+}
+function startTimer() { timer = setInterval(() => goTo(current + 1), 5500); }
+function resetTimer()  { clearInterval(timer); startTimer(); }
+
+dots.forEach(d => {
+  d.addEventListener('click', () => { goTo(+d.dataset.index); resetTimer(); });
+});
+startTimer();
+
+/* ── CONTACT FORM ── */
+document.getElementById('form-submit-btn').addEventListener('click', () => {
+  const name  = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  if (!name || !email) {
+    document.getElementById('f-name').style.borderColor  = name  ? '' : 'rgba(200,100,80,0.6)';
+    document.getElementById('f-email').style.borderColor = email ? '' : 'rgba(200,100,80,0.6)';
+    return;
+  }
+  document.getElementById('booking-form').style.display  = 'none';
+  document.getElementById('form-success').style.display  = 'block';
+  document.getElementById('form-success').style.animation = 'fadeUp 0.6s ease both';
+});
+
+/* ── SERVICE INQUIRE BUTTONS → SCROLL TO FORM ── */
+document.querySelectorAll('.service-inquire').forEach(btn => {
+  btn.addEventListener('click', () => scrollTo('booking'));
+});
+</script>
+</body>
+</html>

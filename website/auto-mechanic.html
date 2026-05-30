@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Tri County Web Design">
+<meta property="og:url" content="https://tricountywebdesign.com/auto-mechanic">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Preview the Auto & Mechanic website template by Tri County Web Design. Professional automotive service website for repair shops and mechanics in Ohio.">
+<meta property="og:title" content="Auto & Mechanic Website Template | Tri County Web Design">
+<meta name="description" content="Preview the Auto & Mechanic website template by Tri County Web Design. Professional automotive service website for repair shops and mechanics in Ohio.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto & Mechanic Website Template | Tri County Web Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════
+   CSS CUSTOM PROPERTIES
+═══════════════════════════════════════════ */
+:root {
+  --navy:        #0f0f14;
+  --navy-mid:    #16161f;
+  --navy-light:  #1e1e2e;
+  --navy-card:   #1a1a27;
+  --steel:       #4a6fa5;
+  --steel-light: #6b8fc7;
+  --white:       #f5f5f5;
+  --white-dim:   rgba(245,245,245,0.65);
+  --accent:      #f5a623;
+  --accent-dark: #d4891a;
+  --accent-glow: rgba(245,166,35,0.25);
+  --border:      rgba(245,245,245,0.07);
+  --border-accent: rgba(245,166,35,0.35);
+  --text-muted:  rgba(245,245,245,0.45);
+  --shadow-card: 0 8px 40px rgba(0,0,0,0.5);
+  --shadow-glow: 0 0 40px rgba(245,166,35,0.15);
+  --radius:      6px;
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --nav-h:       72px;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: auto; font-size: 16px; }
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { cursor: none; font-family: var(--font-body); }
+input, textarea, select { font-family: var(--font-body); }
+
+/* ═══════════════════════════════════════════
+   NOISE TEXTURE OVERLAY
+═══════════════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.6;
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL PROGRESS BAR
+═══════════════════════════════════════════ */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--steel-light));
+  z-index: 10000;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 12px var(--accent);
+}
+
+/* ═══════════════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════════════ */
+#cursor-dot,
+#cursor-ring {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+}
+#cursor-dot {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  top: 0; left: 0;
+}
+#cursor-ring {
+  width: 32px; height: 32px;
+  border: 1.5px solid rgba(245,166,35,0.55);
+  top: 0; left: 0;
+  transition: width 0.2s, height 0.2s, border-color 0.2s, opacity 0.3s;
+}
+#cursor-ring.hovering {
+  width: 48px; height: 48px;
+  border-color: var(--accent);
+}
+@media (hover: none) {
+  #cursor-dot, #cursor-ring { display: none; }
+  body { cursor: auto; }
+  button { cursor: pointer; }
+}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+  transition: background 0.35s, backdrop-filter 0.35s, box-shadow 0.35s;
+}
+#navbar.scrolled {
+  background: rgba(15,15,20,0.88);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 1px 0 var(--border), 0 8px 32px rgba(0,0,0,0.4);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  flex: 1;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+}
+.nav-links a {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 2px;
+  background: var(--accent);
+  transition: width 0.25s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  margin-left: 1rem;
+  padding: 0.5rem 1.4rem;
+  background: var(--accent);
+  color: var(--navy) !important;
+  font-weight: 700 !important;
+  border-radius: var(--radius);
+  transition: background 0.2s, transform 0.15s !important;
+}
+.nav-cta:hover { background: var(--accent-dark) !important; transform: translateY(-1px); }
+.nav-cta::after { display: none !important; }
+
+/* Hamburger */
+#hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: none;
+}
+#hamburger span {
+  display: block;
+  width: 26px; height: 2px;
+  background: var(--white);
+  transition: transform 0.3s, opacity 0.3s;
+  transform-origin: center;
+}
+#hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+#hamburger.open span:nth-child(2) { opacity: 0; }
+#hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile nav drawer */
+#mobile-nav {
+  position: fixed;
+  top: var(--nav-h); left: 0; right: 0;
+  background: rgba(15,15,20,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 2rem clamp(1.5rem, 5vw, 4rem) 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transform: translateY(-110%);
+  transition: transform 0.38s cubic-bezier(0.4,0,0.2,1);
+  z-index: 999;
+  border-bottom: 1px solid var(--border-accent);
+}
+#mobile-nav.open { transform: translateY(0); }
+#mobile-nav a {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--white-dim);
+  transition: color 0.2s, padding-left 0.2s;
+}
+#mobile-nav a:hover { color: var(--accent); padding-left: 0.5rem; }
+#mobile-nav a:last-child { border-bottom: none; color: var(--accent); }
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL ANIMATIONS
+═══════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.65s cubic-bezier(0.4,0,0.2,1), transform 0.65s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal-scale.visible { opacity: 1; transform: scale(1); }
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+
+/* ═══════════════════════════════════════════
+   IMAGE PLACEHOLDERS
+═══════════════════════════════════════════ */
+.img-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-radius: var(--radius);
+  color: rgba(245,245,245,0.45);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.img-placeholder svg { opacity: 0.4; }
+.img-placeholder span { opacity: 0.5; }
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  border: none;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  cursor: none;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary {
+  background: var(--accent);
+  color: var(--navy);
+  box-shadow: 0 4px 24px rgba(245,166,35,0.35);
+}
+.btn-primary:hover {
+  background: var(--accent-dark);
+  box-shadow: 0 8px 32px rgba(245,166,35,0.5);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1.5px solid rgba(245,245,245,0.3);
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+.btn-phone {
+  background: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  font-size: 1.2rem;
+  padding: 1rem 2.5rem;
+}
+.btn-phone:hover {
+  background: var(--accent);
+  color: var(--navy);
+  box-shadow: 0 8px 32px rgba(245,166,35,0.4);
+}
+
+/* ═══════════════════════════════════════════
+   SECTION COMMON
+═══════════════════════════════════════════ */
+section { position: relative; overflow: hidden; }
+.section-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+}
+.section-label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 28px; height: 2px;
+  background: var(--accent);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+}
+.accent-word { color: var(--accent); }
+
+/* ═══════════════════════════════════════════
+   SECTION 1 — HERO
+═══════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-h);
+  background: var(--navy);
+  position: relative;
+}
+
+/* Diagonal grid lines background */
+#hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(74,111,165,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,111,165,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 5rem clamp(1.5rem, 5vw, 4rem);
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content { padding-right: 1rem; }
+
+.hero-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 36px; height: 2px;
+  background: var(--accent);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  margin-bottom: 1.5rem;
+}
+.hero-title .line-accent { color: var(--accent); }
+.hero-title .line-stroke {
+  -webkit-text-stroke: 2px var(--white);
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--white-dim);
+  max-width: 420px;
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Floating badge */
+.hero-badge {
+  position: absolute;
+  top: -1.5rem;
+  left: -1rem;
+  background: var(--accent);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius);
+  z-index: 5;
+  box-shadow: 0 4px 20px rgba(245,166,35,0.5);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  animation: badgePulse 2.5s ease-in-out infinite;
+}
+@keyframes badgePulse {
+  0%,100% { transform: scale(1); box-shadow: 0 4px 20px rgba(245,166,35,0.5); }
+  50% { transform: scale(1.04); box-shadow: 0 6px 28px rgba(245,166,35,0.7); }
+}
+
+/* Hero image panel with diagonal clip */
+.hero-visual {
+  position: relative;
+  height: clamp(380px, 55vh, 560px);
+}
+.hero-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  overflow: hidden;
+}
+.hero-img-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a1a2e 0%, #2a2a40 40%, #1e2a40 100%);
+  position: relative;
+}
+.hero-img-placeholder .img-placeholder {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+.hero-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--navy) 0%, transparent 25%);
+  pointer-events: none;
+}
+.hero-accent-bar {
+  position: absolute;
+  bottom: 0; left: 8%;
+  right: 0;
+  height: 4px;
+  background: var(--accent);
+  box-shadow: 0 0 20px var(--accent);
+}
+
+/* ═══════════════════════════════════════════
+   SECTION 2 — SERVICES
+═══════════════════════════════════════════ */
+#services {
+  padding: 7rem 0;
+  background: var(--navy-mid);
+  position: relative;
+}
+#services::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-accent), transparent);
+}
+
+.services-header {
+  margin-bottom: 3.5rem;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.service-card {
+  background: var(--navy-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 1.75rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: transparent;
+  transition: background 0.3s;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--border-accent);
+}
+.service-card:hover::before {
+  background: linear-gradient(90deg, var(--accent), var(--steel-light));
+}
+.service-icon {
+  width: 52px; height: 52px;
+  background: rgba(245,166,35,0.1);
+  border: 1px solid rgba(245,166,35,0.2);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  transition: background 0.25s;
+}
+.service-card:hover .service-icon {
+  background: rgba(245,166,35,0.18);
+}
+.service-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.6rem;
+}
+.service-desc {
+  font-size: 0.88rem;
+  color: var(--white-dim);
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+.service-price {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION 3 — WHY CHOOSE US / STATS
+═══════════════════════════════════════════ */
+#stats {
+  padding: 6rem 0;
+  background: var(--navy);
+  position: relative;
+}
+#stats::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(74,111,165,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.stats-top {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.stats-top .section-label {
+  justify-content: center;
+}
+.stats-top .section-label::before { display: none; }
+.stats-top .section-label::after {
+  content: '';
+  display: block;
+  width: 28px; height: 2px;
+  background: var(--accent);
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.stat-item {
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  background: var(--navy-card);
+  border-right: 1px solid var(--border);
+  transition: background 0.3s;
+}
+.stat-item:last-child { border-right: none; }
+.stat-item:hover { background: rgba(245,166,35,0.04); }
+.stat-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 3px;
+  background: var(--accent);
+  transition: width 0.35s;
+}
+.stat-item:hover::after { width: 60%; }
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.1em;
+  letter-spacing: -0.02em;
+}
+.stat-number .suffix {
+  font-size: 0.5em;
+  margin-top: 0.15em;
+  color: var(--steel-light);
+}
+.stat-label {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  margin-top: 0.5rem;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION 4 — HOURS & LOCATION
+═══════════════════════════════════════════ */
+#location {
+  padding: 7rem 0;
+  background: var(--navy-mid);
+  position: relative;
+}
+#location::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-accent), transparent);
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.location-info { }
+.hours-table {
+  width: 100%;
+  margin: 1.75rem 0 2rem;
+  border-collapse: collapse;
+}
+.hours-table tr {
+  border-bottom: 1px solid var(--border);
+}
+.hours-table tr:last-child { border-bottom: none; }
+.hours-table td {
+  padding: 0.85rem 0;
+  font-size: 0.92rem;
+  color: var(--white-dim);
+}
+.hours-table td:first-child {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--white);
+  width: 45%;
+}
+.hours-table .today td {
+  color: var(--accent);
+}
+.hours-table .today td:first-child {
+  color: var(--accent);
+}
+.hours-closed { color: var(--text-muted) !important; font-style: italic; }
+
+.contact-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.95rem;
+  color: var(--white-dim);
+}
+.contact-item svg { flex-shrink: 0; color: var(--accent); }
+.contact-item a { color: var(--white); transition: color 0.2s; }
+.contact-item a:hover { color: var(--accent); }
+
+/* Map placeholder */
+.map-wrap {
+  position: relative;
+}
+.map-placeholder {
+  width: 100%;
+  height: 320px;
+  background: linear-gradient(135deg, #131320 0%, #1a1a2e 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+}
+.map-placeholder .img-placeholder { border-radius: var(--radius); }
+.map-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(74,111,165,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,111,165,0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.map-pin {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(245,166,35,0.25), 0 0 0 8px rgba(245,166,35,0.1);
+  animation: pinPulse 2s ease-in-out infinite;
+}
+@keyframes pinPulse {
+  0%,100% { box-shadow: 0 0 0 4px rgba(245,166,35,0.25), 0 0 0 8px rgba(245,166,35,0.1); }
+  50% { box-shadow: 0 0 0 8px rgba(245,166,35,0.2), 0 0 0 16px rgba(245,166,35,0.06); }
+}
+.map-cta { margin-top: 1.5rem; }
+.map-address {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION 5 — CONTACT / ESTIMATE FORM
+═══════════════════════════════════════════ */
+#contact {
+  padding: 7rem 0;
+  background: var(--navy);
+  position: relative;
+}
+#contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 60% at 100% 50%, rgba(245,166,35,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 0% 50%, rgba(74,111,165,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contact-left { }
+.contact-left .section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1.5rem;
+}
+.estimate-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.estimate-bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  font-size: 0.92rem;
+  color: var(--white-dim);
+  line-height: 1.55;
+}
+.bullet-icon {
+  width: 22px; height: 22px;
+  flex-shrink: 0;
+  background: rgba(245,166,35,0.12);
+  border: 1px solid rgba(245,166,35,0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.1em;
+}
+
+.trust-badges {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+.trust-badge {
+  text-align: center;
+  font-family: var(--font-display);
+}
+.trust-badge-num {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+}
+.trust-badge-text {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* Form */
+.form-wrap {
+  background: var(--navy-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  position: relative;
+}
+.form-wrap::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--steel-light));
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.form-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.75rem;
+  color: var(--white);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.form-group:last-of-type { margin-bottom: 0; }
+
+.form-label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  color: var(--white);
+  font-size: 0.92rem;
+  font-family: var(--font-body);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245,166,35,0.12);
+}
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-muted);
+}
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f5a623' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+  cursor: none;
+}
+.form-select option {
+  background: var(--navy-card);
+  color: var(--white);
+}
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-submit {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  font-size: 1.05rem;
+}
+
+/* Success message */
+#form-success {
+  display: none;
+  text-align: center;
+  padding: 3rem 2rem;
+}
+.success-icon {
+  width: 64px; height: 64px;
+  background: rgba(245,166,35,0.12);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+}
+.success-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+.success-text {
+  font-size: 0.95rem;
+  color: var(--white-dim);
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+#footer {
+  background: var(--navy);
+  border-top: 1px solid var(--border);
+  padding: 4rem 0 2rem;
+  position: relative;
+}
+#footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--steel-light), transparent);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border);
+}
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.75rem;
+}
+.footer-brand-name span { color: var(--accent); }
+.footer-tagline {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+.social-links {
+  display: flex;
+  gap: 0.75rem;
+}
+.social-link {
+  width: 38px; height: 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white-dim);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.social-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(245,166,35,0.07);
+}
+.footer-col-title {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 1.25rem;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.footer-links a {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  transition: color 0.2s, padding-left 0.2s;
+}
+.footer-links a:hover { color: var(--accent); padding-left: 4px; }
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+}
+.footer-contact-item svg { flex-shrink: 0; margin-top: 2px; color: var(--accent); }
+.footer-contact-item a { color: var(--text-muted); transition: color 0.2s; }
+.footer-contact-item a:hover { color: var(--accent); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.footer-bottom a { color: var(--accent); transition: color 0.2s; }
+.footer-bottom a:hover { color: var(--accent-dark); }
+.built-by { font-size: 0.78rem; }
+
+/* ═══════════════════════════════════════════
+   BACK TO TOP
+═══════════════════════════════════════════ */
+#back-top {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  width: 46px; height: 46px;
+  background: var(--accent);
+  color: var(--navy);
+  border: none;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s, transform 0.3s, background 0.2s;
+  pointer-events: none;
+  z-index: 500;
+  box-shadow: 0 4px 20px rgba(245,166,35,0.4);
+  cursor: none;
+}
+#back-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+#back-top:hover {
+  background: var(--accent-dark);
+  box-shadow: 0 8px 28px rgba(245,166,35,0.55);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .stat-item:nth-child(2) { border-right: none; }
+  .stat-item:nth-child(3) { border-top: 1px solid var(--border); }
+  .stat-item:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+  :root { --nav-h: 64px; }
+  .nav-links { display: none; }
+  #hamburger { display: flex; }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    padding: 3rem clamp(1.5rem, 5vw, 4rem);
+  }
+  .hero-visual { display: none; }
+  .hero-title { font-size: clamp(3rem, 12vw, 5rem); }
+  .hero-cta { flex-direction: column; }
+  .hero-cta .btn { width: 100%; justify-content: center; }
+
+  .services-grid { grid-template-columns: 1fr; }
+
+  .stats-row { grid-template-columns: 1fr 1fr; border-radius: var(--radius); }
+
+  .location-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .form-row { grid-template-columns: 1fr; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .trust-badges { gap: 1rem; }
+  .stat-item { padding: 2rem 1rem; }
+}
+</style>
+<link rel="canonical" href="https://tricountywebdesign.com/auto-mechanic">
+<style>
+
+/* ═══════════════════════════════════════════════════════════════════
+   TCWD PREVIEW BANNER — added by Tri County Web Design build script
+   This thin bar sits above every template so visitors can navigate
+   back to the main site.
+═══════════════════════════════════════════════════════════════════ */
+#tcwd-preview-banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 2147483647;
+  height: 40px;
+  background: #1a2e1a;
+  border-bottom: 1px solid rgba(200,169,110,0.35);
+  display: flex;
+  align-items: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+}
+.tcwd-banner-inner {
+  width: 100%; max-width: 1400px; margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem;
+}
+.tcwd-back-link {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em;
+  color: rgba(245,240,232,0.8);
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  transition: color 0.2s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-back-link:hover { color: #c8a96e; }
+.tcwd-back-link svg { flex-shrink: 0; }
+.tcwd-banner-badge {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(200,169,110,0.75);
+  border: 1px solid rgba(200,169,110,0.3);
+  border-radius: 2px;
+  padding: 0.12rem 0.55rem;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-get-btn {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+  color: #1a2e1a !important;
+  background: #c8a96e;
+  padding: 0.25rem 0.9rem;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-get-btn:hover { background: #dfc089 !important; color: #1a2e1a !important; }
+/* Push the template's own nav below the banner */
+#navbar  { top: 40px !important; }
+#nav     { top: 40px !important; }
+nav#navbar { top: 40px !important; }
+/* Mobile: hide badge label, keep back+CTA */
+@media (max-width: 540px) { .tcwd-banner-badge { display: none; } }
+@media (max-width: 380px) { .tcwd-get-btn { display: none; } }
+
+</style>
+</head>
+<body>
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║  Tri County Web Design — Template Preview Banner    ║
+     ╚══════════════════════════════════════════════════════╝ -->
+<div id="tcwd-preview-banner" role="banner" aria-label="Tri County Web Design navigation">
+  <div class="tcwd-banner-inner">
+    <a href="/" class="tcwd-back-link" aria-label="Back to Tri County Web Design homepage">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M5 12l7-7M5 12l7 7"/>
+      </svg>
+      Tri County Web Design
+    </a>
+    <span class="tcwd-banner-badge">Template Preview</span>
+    <a href="/#contact" class="tcwd-get-btn">Get This Template</a>
+  </div>
+</div>
+
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Custom Cursor -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- Back To Top -->
+<button id="back-top" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-logo"><span>[CLIENT]</span>&nbsp;AUTO</div>
+  <ul class="nav-links">
+    <li><a href="#services" class="nav-anchor">Services</a></li>
+    <li><a href="#stats" class="nav-anchor">About</a></li>
+    <li><a href="#location" class="nav-anchor">Hours</a></li>
+    <li><a href="#contact" class="nav-anchor nav-cta">Free Estimate</a></li>
+  </ul>
+  <button id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav -->
+<nav id="mobile-nav" aria-hidden="true">
+  <a href="#services" class="nav-anchor">Services</a>
+  <a href="#stats" class="nav-anchor">About Us</a>
+  <a href="#location" class="nav-anchor">Hours & Location</a>
+  <a href="#contact" class="nav-anchor">Free Estimate →</a>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     SECTION 1 — HERO
+═══════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-inner">
+    <!-- Left: Content -->
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal">Trusted Local Shop · Your City, Ohio</div>
+      <h1 class="hero-title reveal delay-1">
+        <span class="line-accent">Your Car</span><br>
+        <span>Deserves</span><br>
+        <span class="line-stroke">The Best</span>
+      </h1>
+      <p class="hero-sub reveal delay-2">
+        Expert diagnostics, quality repairs, and honest pricing from a team you can trust. Serving Southeastern Ohio with pride since day one.
+      </p>
+      <div class="hero-cta reveal delay-3">
+        <a href="#contact" class="btn btn-primary nav-anchor">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          Get an Estimate
+        </a>
+        <a href="tel:0000000000" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          Call Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Image -->
+    <div class="hero-visual reveal-right">
+      <div style="position:relative;">
+        <div class="hero-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Fast Turnaround
+        </div>
+        <div class="hero-img-wrap">
+          <div class="hero-img-placeholder">
+            <div class="img-placeholder" style="height:100%;">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              <span>Vehicle / Shop Photo</span>
+            </div>
+          </div>
+          <div class="hero-img-overlay"></div>
+          <div class="hero-accent-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 2 — SERVICES
+═══════════════════════════════════════ -->
+<section id="services">
+  <div class="section-inner">
+    <header class="services-header">
+      <div class="section-label reveal">Our Services</div>
+      <h2 class="section-title reveal delay-1">What We <span class="accent-word">Fix</span></h2>
+    </header>
+
+    <div class="services-grid">
+
+      <!-- Card 1: Oil Change -->
+      <div class="service-card reveal delay-1">
+        <div class="service-icon">
+          <!-- Oil drop SVG -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C6 8 4 12 4 15a8 8 0 0016 0c0-3-2-7-8-13z"/>
+          </svg>
+        </div>
+        <div class="service-name">Oil Change &amp; Fluids</div>
+        <div class="service-desc">Full-service oil changes using synthetic or conventional oil. Includes filter swap and multi-point fluid inspection.</div>
+        <div class="service-price">From $49 · Quick 30-Min Service</div>
+      </div>
+
+      <!-- Card 2: Tires -->
+      <div class="service-card reveal delay-2">
+        <div class="service-icon">
+          <!-- Tire SVG -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="8"/>
+            <line x1="12" y1="16" x2="12" y2="22"/>
+            <line x1="2" y1="12" x2="8" y2="12"/>
+            <line x1="16" y1="12" x2="22" y2="12"/>
+          </svg>
+        </div>
+        <div class="service-name">Tires &amp; Alignment</div>
+        <div class="service-desc">Tire mounting, balancing, rotation, and computerized wheel alignment for a smooth, safe ride.</div>
+        <div class="service-price">From $89 · Alignment Included</div>
+      </div>
+
+      <!-- Card 3: Brakes -->
+      <div class="service-card reveal delay-3">
+        <div class="service-icon">
+          <!-- Wrench SVG -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <div class="service-name">Brake Service</div>
+        <div class="service-desc">Brake pad and rotor replacement, caliper inspection, and hydraulic system checks for reliable stopping power.</div>
+        <div class="service-price">From $120 · Per Axle</div>
+      </div>
+
+      <!-- Card 4: Diagnostics -->
+      <div class="service-card reveal delay-1">
+        <div class="service-icon">
+          <!-- Diagnostics / CPU SVG -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <rect x="9" y="9" width="6" height="6"/>
+            <line x1="9" y1="1" x2="9" y2="4"/>
+            <line x1="15" y1="1" x2="15" y2="4"/>
+            <line x1="9" y1="20" x2="9" y2="23"/>
+            <line x1="15" y1="20" x2="15" y2="23"/>
+            <line x1="20" y1="9" x2="23" y2="9"/>
+            <line x1="20" y1="14" x2="23" y2="14"/>
+            <line x1="1" y1="9" x2="4" y2="9"/>
+            <line x1="1" y1="14" x2="4" y2="14"/>
+          </svg>
+        </div>
+        <div class="service-name">Engine Diagnostics</div>
+        <div class="service-desc">OBD-II scanning and comprehensive engine diagnostics to get to the root of check-engine lights fast.</div>
+        <div class="service-price">From $75 · Same-Day Results</div>
+      </div>
+
+      <!-- Card 5: AC -->
+      <div class="service-card reveal delay-2">
+        <div class="service-icon">
+          <!-- Snowflake / AC SVG -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="2" x2="12" y2="22"/>
+            <path d="M17 7l-5-5-5 5"/>
+            <path d="M17 17l-5 5-5-5"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M7 7l-5 5 5 5"/>
+            <path d="M17 7l5 5-5 5"/>
+          </svg>
+        </div>
+        <div class="service-name">A/C &amp; Heating</div>
+        <div class="service-desc">Refrigerant recharge, compressor checks, and heating system repairs to keep your cabin comfortable year-round.</div>
+        <div class="service-price">From $95 · A/C Recharge</div>
+      </div>
+
+      <!-- Card 6: Detailing -->
+      <div class="service-card reveal delay-3">
+        <div class="service-icon">
+          <!-- Star / Shine SVG -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <div class="service-name">Auto Detailing</div>
+        <div class="service-desc">Full interior and exterior detail. Hand wash, clay bar, polish, wax, and interior deep clean for showroom shine.</div>
+        <div class="service-price">From $150 · Full Detail</div>
+      </div>
+
+    </div><!-- /.services-grid -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 3 — STATS / WHY CHOOSE US
+═══════════════════════════════════════ -->
+<section id="stats">
+  <div class="section-inner">
+    <div class="stats-top">
+      <div class="section-label reveal">Why Choose Us</div>
+      <h2 class="section-title reveal delay-1">By The <span class="accent-word">Numbers</span></h2>
+      <p style="color:var(--white-dim); font-size:0.95rem; max-width:460px; margin:1rem auto 0;" class="reveal delay-2">Locally owned, community trusted. Here's what we've built one repair at a time.</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item reveal delay-1">
+        <div class="stat-number">
+          <span class="count-up" data-target="18">0</span>
+          <span class="suffix">+</span>
+        </div>
+        <div class="stat-label">Years in Business</div>
+      </div>
+      <div class="stat-item reveal delay-2">
+        <div class="stat-number">
+          <span class="count-up" data-target="6200">0</span>
+          <span class="suffix">+</span>
+        </div>
+        <div class="stat-label">Cars Serviced</div>
+      </div>
+      <div class="stat-item reveal delay-3">
+        <div class="stat-number">
+          <span class="count-up" data-target="470">0</span>
+          <span class="suffix">+</span>
+        </div>
+        <div class="stat-label">5-Star Reviews</div>
+      </div>
+      <div class="stat-item reveal delay-4">
+        <div class="stat-number">
+          <span class="count-up" data-target="100">0</span>
+          <span class="suffix">%</span>
+        </div>
+        <div class="stat-label">Warranties Honored</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 4 — HOURS & LOCATION
+═══════════════════════════════════════ -->
+<section id="location">
+  <div class="section-inner">
+    <div class="location-grid">
+
+      <!-- Left: Hours + Contact -->
+      <div class="reveal-left">
+        <div class="section-label">Find Us</div>
+        <h2 class="section-title" style="margin-bottom:0.25rem;">Hours &amp; <span class="accent-word">Location</span></h2>
+        <p style="color:var(--white-dim); font-size:0.9rem; margin-bottom:1.5rem;">Walk-ins welcome. Same-day appointments usually available.</p>
+
+        <table class="hours-table">
+          <tr>
+            <td>Monday – Friday</td>
+            <td>8:00 AM – 6:00 PM</td>
+          </tr>
+          <tr class="today">
+            <td>Saturday</td>
+            <td>9:00 AM – 4:00 PM</td>
+          </tr>
+          <tr>
+            <td>Sunday</td>
+            <td class="hours-closed">Closed</td>
+          </tr>
+        </table>
+
+        <div class="contact-block" style="margin-top:1.75rem;">
+          <div class="contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+            <a href="tel:0000000000" style="font-size:1.25rem; font-weight:600; color:var(--white);">(000) 000-0000</a>
+          </div>
+          <div class="contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:email@yourbusiness.com">email@yourbusiness.com</a>
+          </div>
+          <div class="contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>123 Main Street, Your City, Ohio 45601</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Map Placeholder + Directions -->
+      <div class="reveal-right">
+        <div class="map-wrap">
+          <div class="map-placeholder" style="padding:0; overflow:hidden; border-radius:var(--radius);">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d49232.88234089798!2d-82.41104849999999!3d39.535809949999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8847ee572ed9f4c5%3A0x3214c3a091fe24c4!2sLogan%2C%20OH%2043138!5e0!3m2!1sen!2sus!4v1779937020075!5m2!1sen!2sus"
+              width="100%" height="320" style="border:0; display:block; filter:grayscale(30%) contrast(1.05);"
+              allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              title="Shop Location Map">
+            </iframe>
+          </div>
+          <div class="map-cta">
+            <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%; justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              Get Directions
+            </a>
+          </div>
+          <p class="map-address">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            123 Main Street, Your City, Ohio 45601
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 5 — CONTACT / ESTIMATE
+═══════════════════════════════════════ -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+
+      <!-- Left: Info -->
+      <div class="reveal-left">
+        <div class="section-label">Get in Touch</div>
+        <h2 class="section-title contact-left" style="">Get a Free <span class="accent-word">Estimate</span></h2>
+        <p style="color:var(--white-dim); font-size:0.92rem; margin:1.2rem 0 1.75rem; line-height:1.7;">Tell us about your vehicle and what it needs. We'll get back to you fast with a straight, no-surprise quote.</p>
+
+        <div class="estimate-bullets">
+          <div class="estimate-bullet">
+            <div class="bullet-icon">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>No hidden fees — we tell you the full price upfront before any work begins</span>
+          </div>
+          <div class="estimate-bullet">
+            <div class="bullet-icon">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>Same-day and next-day appointments available for most services</span>
+          </div>
+          <div class="estimate-bullet">
+            <div class="bullet-icon">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>All repairs backed by our parts and labor warranty guarantee</span>
+          </div>
+          <div class="estimate-bullet">
+            <div class="bullet-icon">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>Certified technicians with 18+ years of combined experience</span>
+          </div>
+        </div>
+
+        <div class="trust-badges">
+          <div class="trust-badge">
+            <div class="trust-badge-num">A+</div>
+            <div class="trust-badge-text">BBB Rated</div>
+          </div>
+          <div class="trust-badge" style="border-left:1px solid var(--border); padding-left:1.5rem;">
+            <div class="trust-badge-num">ASE</div>
+            <div class="trust-badge-text">Certified</div>
+          </div>
+          <div class="trust-badge" style="border-left:1px solid var(--border); padding-left:1.5rem;">
+            <div class="trust-badge-num">★ 4.9</div>
+            <div class="trust-badge-text">Google Rating</div>
+          </div>
+        </div>
+
+        <div style="margin-top:2.5rem;">
+          <a href="tel:0000000000" class="btn btn-phone" style="display:inline-flex;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+            (000) 000-0000
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="reveal-right">
+        <div class="form-wrap">
+          <div class="form-title">Request an Estimate</div>
+
+          <form id="estimate-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="f-name">Full Name</label>
+                <input type="text" id="f-name" class="form-input" placeholder="John Smith" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-phone">Phone</label>
+                <input type="tel" id="f-phone" class="form-input" placeholder="(000) 000-0000" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-email">Email Address</label>
+              <input type="email" id="f-email" class="form-input" placeholder="email@yourbusiness.com" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="f-year">Vehicle Year</label>
+                <input type="text" id="f-year" class="form-input" placeholder="e.g. 2019" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-make">Make &amp; Model</label>
+                <input type="text" id="f-make" class="form-input" placeholder="e.g. Honda Accord" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-service">Service Needed</label>
+              <select id="f-service" class="form-select" required>
+                <option value="" disabled selected>Select a service...</option>
+                <option>Oil Change &amp; Fluids</option>
+                <option>Tires &amp; Alignment</option>
+                <option>Brake Service</option>
+                <option>Engine Diagnostics</option>
+                <option>A/C &amp; Heating</option>
+                <option>Auto Detailing</option>
+                <option>Transmission Service</option>
+                <option>Suspension &amp; Steering</option>
+                <option>Exhaust &amp; Muffler</option>
+                <option>Other / Not Sure</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-message">Message (Optional)</label>
+              <textarea id="f-message" class="form-textarea" placeholder="Describe the issue or any other details..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Send Estimate Request
+            </button>
+          </form>
+
+          <div id="form-success">
+            <div class="success-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="success-title">Estimate Sent!</div>
+            <p class="success-text">Thanks for reaching out. We'll review your request and get back to you within one business day.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer id="footer">
+  <div class="section-inner">
+    <div class="footer-grid">
+
+      <!-- Brand col -->
+      <div>
+        <div class="footer-brand-name"><span>[CLIENT]</span>&nbsp;AUTO</div>
+        <p class="footer-tagline">Your trusted local auto shop serving Southeastern Ohio. Quality repairs, honest prices, and a team that treats your car like their own.</p>
+        <div class="social-links">
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/tricountywebdesign" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/tricountywebdesign/" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <!-- Globe / Website -->
+          <a href="https://tricountywebdesign.com" target="_blank" rel="noopener" class="social-link" aria-label="Website">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services col -->
+      <div>
+        <div class="footer-col-title">Services</div>
+        <div class="footer-links">
+          <a href="#services" class="nav-anchor">Oil Change &amp; Fluids</a>
+          <a href="#services" class="nav-anchor">Tires &amp; Alignment</a>
+          <a href="#services" class="nav-anchor">Brake Service</a>
+          <a href="#services" class="nav-anchor">Engine Diagnostics</a>
+          <a href="#services" class="nav-anchor">A/C &amp; Heating</a>
+          <a href="#services" class="nav-anchor">Auto Detailing</a>
+        </div>
+      </div>
+
+      <!-- Links col -->
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="#hero" class="nav-anchor">Home</a>
+          <a href="#stats" class="nav-anchor">About Us</a>
+          <a href="#location" class="nav-anchor">Hours &amp; Location</a>
+          <a href="#contact" class="nav-anchor">Free Estimate</a>
+          <a href="mailto:email@yourbusiness.com">Email Us</a>
+        </div>
+      </div>
+
+      <!-- Contact col -->
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          <a href="tel:0000000000">(000) 000-0000</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:email@yourbusiness.com">email@yourbusiness.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>123 Main Street<br>Your City, Ohio 45601</span>
+        </div>
+        <div class="footer-contact-item" style="margin-top:0.5rem;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Mon–Fri 8AM–6PM<br>Sat 9AM–4PM</span>
+        </div>
+      </div>
+
+    </div><!-- /.footer-grid -->
+
+    <div class="footer-bottom">
+      <span>© 2025 Tri County Web Design · Southeastern Ohio</span>
+      <span class="built-by">Built by <a href="https://tricountywebdesign.com" target="_blank" rel="noopener">Tri County Web Design</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+(function() {
+'use strict';
+
+/* ── Scroll Progress Bar ── */
+const progressBar = document.getElementById('progress-bar');
+function updateProgress() {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+}
+
+/* ── Navbar on Scroll ── */
+const navbar = document.getElementById('navbar');
+function updateNavbar() {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}
+
+/* ── Back to Top ── */
+const backTop = document.getElementById('back-top');
+function updateBackTop() {
+  backTop.classList.toggle('visible', window.scrollY > 400);
+}
+backTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ── Scroll Events ── */
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      updateProgress();
+      updateNavbar();
+      updateBackTop();
+      ticking = false;
+    });
+    ticking = true;
+  }
+}, { passive: true });
+
+/* ── Smooth Anchor Scrolling (no hash change) ── */
+document.addEventListener('click', e => {
+  const anchor = e.target.closest('.nav-anchor');
+  if (!anchor) return;
+  const href = anchor.getAttribute('href');
+  if (!href || !href.startsWith('#')) return;
+  e.preventDefault();
+  const target = document.querySelector(href);
+  if (!target) return;
+  const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
+  const top = target.getBoundingClientRect().top + window.scrollY - navH;
+  window.scrollTo({ top, behavior: 'smooth' });
+  // close mobile nav if open
+  mobileNav.classList.remove('open');
+  hamburger.classList.remove('open');
+  mobileNav.setAttribute('aria-hidden', 'true');
+});
+
+/* ── Hamburger / Mobile Nav ── */
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobile-nav');
+hamburger.addEventListener('click', () => {
+  const open = hamburger.classList.toggle('open');
+  mobileNav.classList.toggle('open', open);
+  mobileNav.setAttribute('aria-hidden', String(!open));
+});
+
+/* ── Custom Cursor ── */
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+const interactables = ['A','BUTTON','INPUT','SELECT','TEXTAREA'];
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  dot.style.left = mouseX + 'px';
+  dot.style.top  = mouseY + 'px';
+  const el = e.target;
+  const isHover = interactables.includes(el.tagName) || el.closest('a, button');
+  ring.classList.toggle('hovering', !!isHover);
+});
+
+document.addEventListener('mouseleave', () => {
+  dot.style.opacity = '0';
+  ring.style.opacity = '0';
+});
+document.addEventListener('mouseenter', () => {
+  dot.style.opacity = '1';
+  ring.style.opacity = '1';
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  ring.style.left = ringX + 'px';
+  ring.style.top  = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+/* ── Scroll Reveal (IntersectionObserver) ── */
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ── Count-Up Animation ── */
+function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
+
+function animateCount(el) {
+  const target = parseInt(el.dataset.target, 10);
+  const duration = 1800;
+  const start = performance.now();
+  function step(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const value = Math.floor(easeOutQuart(progress) * target);
+    el.textContent = value.toLocaleString();
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = target.toLocaleString();
+  }
+  requestAnimationFrame(step);
+}
+
+const statSection = document.getElementById('stats');
+let countStarted = false;
+const statObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting && !countStarted) {
+    countStarted = true;
+    document.querySelectorAll('.count-up').forEach(el => animateCount(el));
+    statObserver.disconnect();
+  }
+}, { threshold: 0.3 });
+statObserver.observe(statSection);
+
+/* ── Contact Form Submit ── */
+const form = document.getElementById('estimate-form');
+const formSuccess = document.getElementById('form-success');
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  // Basic validation
+  const required = form.querySelectorAll('[required]');
+  let valid = true;
+  required.forEach(field => {
+    if (!field.value.trim()) {
+      valid = false;
+      field.style.borderColor = 'rgba(255,80,80,0.6)';
+      field.addEventListener('input', () => { field.style.borderColor = ''; }, { once: true });
+    }
+  });
+  if (!valid) return;
+  // Show success
+  form.style.opacity = '0';
+  form.style.transform = 'translateY(10px)';
+  setTimeout(() => {
+    form.style.display = 'none';
+    formSuccess.style.display = 'block';
+    formSuccess.style.animation = 'fadeIn 0.5s ease forwards';
+  }, 350);
+});
+
+// inject fadeIn keyframe
+const style = document.createElement('style');
+style.textContent = '@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }';
+document.head.appendChild(style);
+
+/* ── Init ── */
+updateNavbar();
+updateBackTop();
+updateProgress();
+
+})();
+</script>
+</body>
+</html>

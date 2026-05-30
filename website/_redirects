@@ -1,0 +1,30 @@
+# _redirects — Cloudflare Pages
+# https://developers.cloudflare.com/pages/configuration/redirects/
+#
+# NOTE: Do NOT add 200-rewrite rules for .html files here.
+# Cloudflare Pages automatically serves /page → page.html via its
+# built-in "Pretty URLs" feature. Adding 200 rewrites for the same
+# paths creates an infinite redirect loop.
+
+# ── Short-alias 301 redirects (convenience URLs) ──────────────────
+/photography    /photography-portfolio   301
+/auto           /auto-mechanic           301
+/restaurant     /restaurant-food         301
+/healthcare     /healthcare-wellness     301
+/construction   /construction-trades     301
+
+# ── Trailing-slash canonical redirects ────────────────────────────
+# Point /page/ → /page  (the canonical clean URL, NOT the .html file)
+/clean-minimal/         /clean-minimal          301
+/dark-animated/         /dark-animated          301
+/bold-warm/             /bold-warm              301
+/light-airy/            /light-airy             301
+/earthy-rugged/         /earthy-rugged          301
+/gold-refined/          /gold-refined           301
+/photography-portfolio/ /photography-portfolio  301
+/photography/           /photography-portfolio  301
+/auto-mechanic/         /auto-mechanic          301
+/real-estate/           /real-estate            301
+/restaurant-food/       /restaurant-food        301
+/healthcare-wellness/   /healthcare-wellness    301
+/construction-trades/   /construction-trades    301

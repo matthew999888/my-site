@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Tri County Web Design">
+<meta property="og:url" content="https://tricountywebdesign.com/light-airy">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Preview the Light & Airy website template by Tri County Web Design. Soft, elegant design ideal for wellness, lifestyle, and boutique businesses in Ohio.">
+<meta property="og:title" content="Light & Airy Website Template | Tri County Web Design">
+<meta name="description" content="Preview the Light & Airy website template by Tri County Web Design. Soft, elegant design ideal for wellness, lifestyle, and boutique businesses in Ohio.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Light & Airy Website Template | Tri County Web Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── CSS Custom Properties ─── */
+:root {
+  --warm-white: #faf8f5;
+  --cream: #f3efe8;
+  --sage: #6b8f71;
+  --sage-light: #8aad90;
+  --sage-pale: #e8f0e9;
+  --gold: #c8a96e;
+  --gold-light: #dfc08e;
+  --charcoal: #2a2a2a;
+  --charcoal-light: #555;
+  --charcoal-muted: #888;
+  --white: #fff;
+  --shadow-soft: 0 4px 24px rgba(42,42,42,0.08);
+  --shadow-med: 0 8px 40px rgba(42,42,42,0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ─── Reset & Base ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto;font-size:16px}
+body{font-family:'Jost',sans-serif;background:var(--warm-white);color:var(--charcoal);line-height:1.7;overflow-x:hidden;cursor:none}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+input,textarea,select{font-family:'Jost',sans-serif}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ─── Noise Texture ─── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.6}
+
+/* ─── Scroll Progress Bar ─── */
+#progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--sage),var(--gold));z-index:10001;transition:width 0.1s linear}
+
+/* ─── Custom Cursor ─── */
+.cursor-dot,.cursor-ring{position:fixed;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:opacity 0.3s}
+.cursor-dot{width:8px;height:8px;background:var(--sage);border-radius:50%}
+.cursor-ring{width:36px;height:36px;border:1.5px solid var(--sage);border-radius:50%;opacity:0.5;transition:transform 0.12s ease,width 0.2s,height 0.2s,opacity 0.3s}
+.cursor-ring.hovering{width:52px;height:52px;opacity:0.3;border-color:var(--gold)}
+@media(pointer:coarse){.cursor-dot,.cursor-ring{display:none}body{cursor:auto}}
+
+/* ─── Navbar ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;height:72px;display:flex;align-items:center;justify-content:space-between;transition:background var(--transition),box-shadow var(--transition),backdrop-filter var(--transition)}
+nav.scrolled{background:rgba(250,248,245,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 2px 20px rgba(42,42,42,0.07)}
+.nav-logo-img{height:40px;width:auto;object-fit:contain;display:block}
+.nav-links{display:flex;gap:2.5rem;align-items:center}
+.nav-links a{font-size:0.82rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--charcoal-light);transition:color var(--transition);position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform var(--transition);transform-origin:left}
+.nav-links a:hover{color:var(--charcoal)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-book-btn{background:var(--sage)!important;color:var(--white)!important;padding:0.55rem 1.3rem!important;border-radius:50px;font-size:0.78rem!important;letter-spacing:0.1em;transition:background var(--transition),transform var(--transition)!important}
+.nav-book-btn:hover{background:var(--sage-light)!important;transform:translateY(-1px)}
+.nav-book-btn::after{display:none!important}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--charcoal);transition:var(--transition);transform-origin:center}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(250,248,245,0.97);backdrop-filter:blur(20px);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;opacity:0;transition:opacity var(--transition)}
+.mobile-menu.open{display:flex;opacity:1}
+.mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:400;color:var(--charcoal);letter-spacing:0.04em;transition:color var(--transition)}
+.mobile-menu a:hover{color:var(--sage)}
+.mobile-menu .mobile-book{font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;background:var(--sage);color:var(--white);padding:0.9rem 2.5rem;border-radius:50px;margin-top:1rem}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}}
+
+/* ─── Botanical Divider ─── */
+.botanical-divider{width:100%;display:flex;align-items:center;justify-content:center;padding:1.5rem 0;overflow:hidden}
+.botanical-divider svg{max-width:700px;width:90%;opacity:0.45}
+
+/* ─── Image Wrappers ─── */
+.img-wrap{overflow:hidden;border-radius:var(--radius)}
+.img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.img-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.6rem;color:rgba(255,255,255,0.85);font-family:'Jost',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;border-radius:var(--radius);overflow:hidden}
+
+/* ─── Hero ─── */
+#hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 5% 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 20%,rgba(107,143,113,0.08) 0%,transparent 70%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(200,169,110,0.06) 0%,transparent 60%),var(--warm-white);z-index:0}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.hero-logo{height:56px;width:auto;max-width:220px;object-fit:contain;margin:0 auto 2.5rem;display:block}
+.hero-tag{display:inline-block;font-size:0.72rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;position:relative}
+.hero-tag::before,.hero-tag::after{content:'—';margin:0 0.6rem;opacity:0.5}
+h1.hero-headline{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:300;line-height:1.12;color:var(--charcoal);margin-bottom:1.2rem;letter-spacing:-0.01em}
+h1.hero-headline em{font-style:italic;color:var(--sage)}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.1rem,2.5vw,1.45rem);color:var(--charcoal-muted);margin-bottom:2.8rem;font-weight:300;letter-spacing:0.02em}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:4rem}
+.btn-sage{background:var(--sage);color:var(--white);padding:0.9rem 2.2rem;border-radius:50px;font-size:0.8rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;transition:background var(--transition),transform var(--transition),box-shadow var(--transition);box-shadow:0 4px 20px rgba(107,143,113,0.3);cursor:pointer;border:none}
+.btn-sage:hover{background:var(--sage-light);transform:translateY(-2px);box-shadow:0 8px 28px rgba(107,143,113,0.35)}
+.btn-outline{background:transparent;color:var(--charcoal);padding:0.9rem 2.2rem;border-radius:50px;border:1.5px solid var(--charcoal);font-size:0.8rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;transition:border-color var(--transition),color var(--transition),transform var(--transition);cursor:pointer}
+.btn-outline:hover{border-color:var(--sage);color:var(--sage);transform:translateY(-2px)}
+.hero-badges{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap}
+.badge{display:flex;flex-direction:column;align-items:center;gap:0.45rem}
+.badge-icon{width:48px;height:48px;background:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-soft);border:1px solid rgba(107,143,113,0.15)}
+.badge-icon svg{color:var(--sage)}
+.badge span{font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--charcoal-muted)}
+
+/* ─── Section Base ─── */
+section{padding:6rem 5%}
+.section-label{font-size:0.72rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:0.75rem}
+.section-heading{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:400;color:var(--charcoal);line-height:1.2;margin-bottom:1rem}
+.section-sub{font-size:1rem;color:var(--charcoal-muted);font-weight:300;max-width:520px}
+.section-header{margin-bottom:3.5rem}
+.section-header.centered{text-align:center;display:flex;flex-direction:column;align-items:center}
+.section-header.centered .section-sub{text-align:center}
+
+/* ─── Services ─── */
+#services{background:var(--white)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1100px;margin:0 auto}
+.service-card{background:var(--warm-white);border-radius:var(--radius);padding:2.2rem 1.8rem;border-top:3px solid var(--sage);box-shadow:var(--shadow-soft);transition:transform var(--transition),box-shadow var(--transition);position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(107,143,113,0.03) 0%,transparent 60%);pointer-events:none}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-med)}
+.service-icon{width:52px;height:52px;background:var(--sage-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:1.3rem}
+.service-icon svg{color:var(--sage)}
+.service-name{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:500;color:var(--charcoal);margin-bottom:0.6rem}
+.service-desc{font-size:0.88rem;color:var(--charcoal-muted);line-height:1.65;margin-bottom:1.4rem}
+.service-price{font-size:1.1rem;font-weight:600;color:var(--gold);font-family:'Cormorant Garamond',serif;margin-bottom:1.2rem;display:block}
+.btn-sm-sage{display:inline-block;background:var(--sage);color:var(--white);padding:0.55rem 1.4rem;border-radius:50px;font-size:0.74rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;transition:background var(--transition),transform var(--transition);cursor:pointer;border:none}
+.btn-sm-sage:hover{background:var(--sage-light);transform:translateY(-1px)}
+@media(max-width:900px){.services-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.services-grid{grid-template-columns:1fr}}
+
+/* ─── Gallery ─── */
+#gallery{background:var(--cream)}
+.gallery-strip{display:flex;gap:1.2rem;overflow-x:scroll;padding-bottom:1.5rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--sage-light) transparent}
+.gallery-strip::-webkit-scrollbar{height:4px}
+.gallery-strip::-webkit-scrollbar-track{background:transparent}
+.gallery-strip::-webkit-scrollbar-thumb{background:var(--sage-light);border-radius:2px}
+.gallery-item{flex:0 0 auto;scroll-snap-align:start;width:300px;display:flex;flex-direction:column;gap:0.75rem}
+.gallery-img-wrap{width:300px;height:380px;border-radius:var(--radius);overflow:hidden;transition:transform var(--transition)}
+.gallery-img-wrap:hover{transform:scale(1.02)}
+.gallery-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery-caption{font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--charcoal-muted);padding-left:0.25rem}
+
+/* ─── Team ─── */
+#team{background:var(--white)}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1000px;margin:0 auto}
+.team-card{text-align:center;padding:2rem 1.5rem;border-radius:var(--radius);background:var(--warm-white);box-shadow:var(--shadow-soft);transition:transform var(--transition)}
+.team-card:hover{transform:translateY(-4px)}
+.team-avatar{width:110px;height:110px;border-radius:50%;margin:0 auto 1.3rem;overflow:hidden;border:3px solid rgba(107,143,113,0.2);box-shadow:0 0 0 6px rgba(107,143,113,0.06)}
+.team-avatar img{width:100%;height:100%;object-fit:cover}
+.team-avatar .img-placeholder{width:100%;height:100%;background:linear-gradient(135deg,#7fa086,#5a7a60)}
+.team-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;color:var(--charcoal);margin-bottom:0.3rem}
+.team-title{font-size:0.72rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--sage);margin-bottom:0.75rem}
+.team-bio{font-size:0.87rem;color:var(--charcoal-muted);line-height:1.65}
+@media(max-width:768px){
+  .team-grid{display:flex;overflow-x:scroll;gap:1.2rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:1.2rem;scrollbar-width:thin;scrollbar-color:var(--sage-light) transparent}
+  .team-grid::-webkit-scrollbar{height:4px}
+  .team-grid::-webkit-scrollbar-thumb{background:var(--sage-light);border-radius:2px}
+  .team-card{flex:0 0 260px;scroll-snap-align:start}
+}
+
+/* ─── Contact ─── */
+#contact{background:var(--sage-pale);position:relative;overflow:hidden}
+#contact::before{content:'';position:absolute;top:-60%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(200,169,110,0.08),transparent 65%);pointer-events:none}
+.contact-inner{max-width:680px;margin:0 auto}
+.contact-form{background:var(--white);border-radius:16px;padding:3rem;box-shadow:var(--shadow-med);margin-bottom:2.5rem}
+.field-group{position:relative;margin-bottom:1.6rem}
+.field-group label{position:absolute;top:50%;left:1.1rem;transform:translateY(-50%);font-size:0.85rem;color:var(--charcoal-muted);pointer-events:none;transition:all 0.22s ease;background:transparent;padding:0 0.25rem;font-weight:400}
+.field-group.textarea-group label{top:1rem;transform:none}
+.field-group.select-group label{top:50%;transform:translateY(-50%)}
+.field-group input,.field-group select,.field-group textarea{width:100%;padding:1rem 1.2rem 0.5rem;border:1.5px solid rgba(107,143,113,0.2);border-radius:var(--radius-sm);background:var(--warm-white);font-size:0.92rem;color:var(--charcoal);outline:none;transition:border-color var(--transition),background var(--transition);appearance:none}
+.field-group textarea{min-height:130px;resize:vertical;padding-top:1.5rem}
+.field-group select{cursor:pointer}
+.field-group input:focus,.field-group textarea:focus,.field-group select:focus{border-color:var(--sage);background:var(--white)}
+.field-group input:focus+label,.field-group input:not(:placeholder-shown)+label,.field-group textarea:focus+label,.field-group textarea:not(:placeholder-shown)+label,.field-group select:focus+label,.field-group select.has-value+label{top:0.35rem;transform:none;font-size:0.68rem;color:var(--sage);font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+.field-group input{padding:1.2rem 1.2rem 0.4rem}
+.field-group select{padding:1.1rem 1.2rem 0.4rem}
+.field-group input::placeholder,.field-group textarea::placeholder{color:transparent}
+.select-arrow{position:absolute;right:1rem;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--charcoal-muted)}
+.btn-submit{width:100%;background:var(--sage);color:var(--white);padding:1rem 2rem;border-radius:50px;font-size:0.85rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;border:none;cursor:pointer;transition:background var(--transition),transform var(--transition),box-shadow var(--transition);box-shadow:0 4px 20px rgba(107,143,113,0.28)}
+.btn-submit:hover{background:var(--sage-light);transform:translateY(-2px);box-shadow:0 8px 28px rgba(107,143,113,0.35)}
+.form-success{display:none;text-align:center;padding:3rem 2rem}
+.form-success.active{display:block}
+.success-icon{width:64px;height:64px;background:var(--sage-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem}
+.success-icon svg{color:var(--sage)}
+.form-success h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--charcoal);margin-bottom:0.5rem}
+.form-success p{font-size:0.9rem;color:var(--charcoal-muted)}
+.contact-info{display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;text-align:center}
+.contact-info-item{display:flex;flex-direction:column;gap:0.3rem}
+.ci-label{font-size:0.68rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--sage)}
+.ci-value{font-size:0.9rem;color:var(--charcoal);font-weight:400}
+
+/* ─── Footer ─── */
+footer{background:var(--charcoal);color:rgba(255,255,255,0.6);padding:3rem 5%;text-align:center}
+.footer-inner{max-width:800px;margin:0 auto}
+.footer-logo{height:44px;width:auto;max-width:180px;object-fit:contain;margin:0 auto 1.2rem;display:block;filter:brightness(0) invert(1)}
+.footer-tagline{font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(255,255,255,0.45);margin-bottom:1.5rem;font-style:italic}
+.footer-links{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.footer-links a{font-size:0.8rem;letter-spacing:0.08em;transition:color var(--transition)}
+.footer-links a:hover{color:var(--gold)}
+.footer-social{display:flex;gap:1rem;justify-content:center;margin-bottom:1.5rem}
+.footer-social a{width:38px;height:38px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:border-color var(--transition),background var(--transition)}
+.footer-social a:hover{border-color:var(--gold);background:rgba(200,169,110,0.1)}
+.footer-social svg{color:rgba(255,255,255,0.6)}
+.footer-copy{font-size:0.75rem;opacity:0.45;margin-top:1rem}
+.footer-credit{margin-top:0.5rem;font-size:0.75rem;opacity:0.5}
+.footer-credit a{color:var(--gold);opacity:0.8}
+.footer-credit a:hover{opacity:1}
+
+/* ─── Back to Top ─── */
+#back-top{position:fixed;bottom:2rem;right:2rem;width:46px;height:46px;background:var(--sage);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-med);cursor:pointer;opacity:0;transform:translateY(12px);transition:opacity var(--transition),transform var(--transition),background var(--transition);z-index:500;border:none}
+#back-top.visible{opacity:1;transform:translateY(0)}
+#back-top:hover{background:var(--sage-light)}
+
+/* ─── Scroll Reveal ─── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s cubic-bezier(0.4,0,0.2,1),transform 0.7s cubic-bezier(0.4,0,0.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+.reveal-delay-5{transition-delay:0.5s}
+
+.max-w{max-width:1200px;margin-left:auto;margin-right:auto}
+
+@media(max-width:600px){
+  .contact-form{padding:2rem 1.5rem}
+  #hero{padding:100px 5% 60px}
+  .hero-btns{flex-direction:column;align-items:center}
+}
+</style>
+<link rel="canonical" href="https://tricountywebdesign.com/light-airy">
+<style>
+
+/* ═══════════════════════════════════════════════════════════════════
+   TCWD PREVIEW BANNER — added by Tri County Web Design build script
+   This thin bar sits above every template so visitors can navigate
+   back to the main site.
+═══════════════════════════════════════════════════════════════════ */
+#tcwd-preview-banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 2147483647;
+  height: 40px;
+  background: #1a2e1a;
+  border-bottom: 1px solid rgba(200,169,110,0.35);
+  display: flex;
+  align-items: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+}
+.tcwd-banner-inner {
+  width: 100%; max-width: 1400px; margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem;
+}
+.tcwd-back-link {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em;
+  color: rgba(245,240,232,0.8);
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  transition: color 0.2s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-back-link:hover { color: #c8a96e; }
+.tcwd-back-link svg { flex-shrink: 0; }
+.tcwd-banner-badge {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(200,169,110,0.75);
+  border: 1px solid rgba(200,169,110,0.3);
+  border-radius: 2px;
+  padding: 0.12rem 0.55rem;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-get-btn {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+  color: #1a2e1a !important;
+  background: #c8a96e;
+  padding: 0.25rem 0.9rem;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-get-btn:hover { background: #dfc089 !important; color: #1a2e1a !important; }
+/* Push the template's own nav below the banner */
+#navbar  { top: 40px !important; }
+#nav     { top: 40px !important; }
+nav#navbar { top: 40px !important; }
+/* Mobile: hide badge label, keep back+CTA */
+@media (max-width: 540px) { .tcwd-banner-badge { display: none; } }
+@media (max-width: 380px) { .tcwd-get-btn { display: none; } }
+
+</style>
+</head>
+<body>
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║  Tri County Web Design — Template Preview Banner    ║
+     ╚══════════════════════════════════════════════════════╝ -->
+<div id="tcwd-preview-banner" role="banner" aria-label="Tri County Web Design navigation">
+  <div class="tcwd-banner-inner">
+    <a href="/" class="tcwd-back-link" aria-label="Back to Tri County Web Design homepage">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M5 12l7-7M5 12l7 7"/>
+      </svg>
+      Tri County Web Design
+    </a>
+    <span class="tcwd-banner-badge">Template Preview</span>
+    <a href="/#contact" class="tcwd-get-btn">Get This Template</a>
+  </div>
+</div>
+
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-link">
+    <img src="https://drive.google.com/thumbnail?id=1byq-eoDgV1XKoetjTnccSF0-IWuVBhzV&sz=w400" alt="Business Logo" class="nav-logo-img">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services" class="nav-link">Services</a></li>
+    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+    <li><a href="#team" class="nav-link">Team</a></li>
+    <li><a href="#contact" class="nav-book-btn nav-link">Book Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" class="nav-link mobile-nav-link">Services</a>
+  <a href="#gallery" class="nav-link mobile-nav-link">Gallery</a>
+  <a href="#team" class="nav-link mobile-nav-link">Team</a>
+  <a href="#contact" class="mobile-book mobile-nav-link">Book Now</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+
+    <img
+      src="https://drive.google.com/thumbnail?id=1byq-eoDgV1XKoetjTnccSF0-IWuVBhzV&sz=w400"
+      alt="Business Logo"
+      class="hero-logo reveal"
+    >
+
+    <span class="hero-tag">Your Tagline Here</span>
+
+    <h1 class="hero-headline reveal reveal-delay-1">
+      Your Business<br><em>Headline Here</em>
+    </h1>
+
+    <p class="hero-sub reveal reveal-delay-2">
+      A short, welcoming description of your business and what makes you special. One or two sentences goes here.
+    </p>
+
+    <div class="hero-btns reveal reveal-delay-3">
+      <button class="btn-sage nav-link" data-target="contact">Book an Appointment</button>
+      <button class="btn-outline nav-link" data-target="services">Explore Services</button>
+    </div>
+
+    <div class="hero-badges reveal reveal-delay-4">
+      <div class="badge">
+        <div class="badge-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+        </div>
+        <span>Licensed</span>
+      </div>
+      <div class="badge">
+        <div class="badge-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <span>5★ Rated</span>
+      </div>
+      <div class="badge">
+        <div class="badge-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <span>Locally Owned</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Botanical Divider -->
+<div class="botanical-divider">
+  <svg viewBox="0 0 700 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 30 Q80 10 140 30 Q200 50 260 30 Q320 10 380 30 Q440 50 500 30 Q560 10 620 30 Q660 42 680 30" stroke="#6b8f71" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    <circle cx="175" cy="18" r="3" fill="#c8a96e" opacity="0.6"/>
+    <circle cx="350" cy="38" r="3" fill="#6b8f71" opacity="0.5"/>
+    <circle cx="525" cy="18" r="3" fill="#c8a96e" opacity="0.6"/>
+    <line x1="175" y1="15" x2="165" y2="5" stroke="#6b8f71" stroke-width="0.8" opacity="0.5"/>
+    <line x1="175" y1="15" x2="185" y2="5" stroke="#6b8f71" stroke-width="0.8" opacity="0.5"/>
+    <line x1="350" y1="41" x2="340" y2="52" stroke="#6b8f71" stroke-width="0.8" opacity="0.5"/>
+    <line x1="350" y1="41" x2="360" y2="52" stroke="#6b8f71" stroke-width="0.8" opacity="0.5"/>
+    <line x1="525" y1="15" x2="515" y2="5" stroke="#6b8f71" stroke-width="0.8" opacity="0.5"/>
+    <line x1="525" y1="15" x2="535" y2="5" stroke="#6b8f71" stroke-width="0.8" opacity="0.5"/>
+  </svg>
+</div>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="max-w">
+    <div class="section-header centered">
+      <span class="section-label reveal">What We Offer</span>
+      <h2 class="section-heading reveal reveal-delay-1">Our Services</h2>
+      <p class="section-sub reveal reveal-delay-2">A brief description of your services section goes here. Let clients know what to expect.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="service-name">Service Name One</div>
+        <p class="service-desc">A brief description of this service. What's included, how long it takes, and why clients love it.</p>
+        <span class="service-price">From $00+</span>
+        <button class="btn-sm-sage nav-link" data-target="contact">Book Now</button>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <div class="service-name">Service Name Two</div>
+        <p class="service-desc">A brief description of this service. What's included, how long it takes, and why clients love it.</p>
+        <span class="service-price">From $00+</span>
+        <button class="btn-sm-sage nav-link" data-target="contact">Book Now</button>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="service-name">Service Name Three</div>
+        <p class="service-desc">A brief description of this service. What's included, how long it takes, and why clients love it.</p>
+        <span class="service-price">From $00+</span>
+        <button class="btn-sm-sage nav-link" data-target="contact">Book Now</button>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <div class="service-name">Service Name Four</div>
+        <p class="service-desc">A brief description of this service. What's included, how long it takes, and why clients love it.</p>
+        <span class="service-price">From $00+</span>
+        <button class="btn-sm-sage nav-link" data-target="contact">Book Now</button>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14z"/><path d="M7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/></svg>
+        </div>
+        <div class="service-name">Service Name Five</div>
+        <p class="service-desc">A brief description of this service. What's included, how long it takes, and why clients love it.</p>
+        <span class="service-price">From $00+</span>
+        <button class="btn-sm-sage nav-link" data-target="contact">Book Now</button>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>
+        </div>
+        <div class="service-name">Service Name Six</div>
+        <p class="service-desc">A brief description of this service. What's included, how long it takes, and why clients love it.</p>
+        <span class="service-price">From $00+</span>
+        <button class="btn-sm-sage nav-link" data-target="contact">Book Now</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Botanical Divider -->
+<div class="botanical-divider" style="background:var(--white);">
+  <svg viewBox="0 0 700 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 30 Q60 50 100 30 Q180 -5 260 30 Q340 65 420 30 Q500 -5 580 30 Q620 48 680 30" stroke="#c8a96e" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.6"/>
+    <path d="M20 34 Q60 54 100 34 Q180 -1 260 34 Q340 69 420 34 Q500 -1 580 34 Q620 52 680 34" stroke="#6b8f71" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.3"/>
+  </svg>
+</div>
+
+<!-- ═══ GALLERY ═══ -->
+<section id="gallery">
+  <div class="section-header centered" style="margin-bottom:2.5rem;">
+    <span class="section-label reveal">Portfolio</span>
+    <h2 class="section-heading reveal reveal-delay-1">Our Work &amp; Space</h2>
+    <p class="section-sub reveal reveal-delay-2">A look at what we do and the environment we've created for our clients.</p>
+  </div>
+
+  <div class="gallery-strip reveal">
+
+    <div class="gallery-item">
+      <div class="gallery-img-wrap">
+        <img src="https://drive.google.com/thumbnail?id=1RNsuh_czKaHiLR5m_VwsA9cSYJ4kasj3&sz=w600" alt="Portfolio Image 1" loading="lazy">
+      </div>
+      <div class="gallery-caption">Caption / Project Name</div>
+    </div>
+
+    <div class="gallery-item">
+      <div class="gallery-img-wrap">
+        <img src="https://drive.google.com/thumbnail?id=1RNsuh_czKaHiLR5m_VwsA9cSYJ4kasj3&sz=w600" alt="Portfolio Image 2" loading="lazy">
+      </div>
+      <div class="gallery-caption">Caption / Project Name</div>
+    </div>
+
+    <div class="gallery-item">
+      <div class="gallery-img-wrap">
+        <img src="https://drive.google.com/thumbnail?id=1RNsuh_czKaHiLR5m_VwsA9cSYJ4kasj3&sz=w600" alt="Portfolio Image 3" loading="lazy">
+      </div>
+      <div class="gallery-caption">Caption / Project Name</div>
+    </div>
+
+    <div class="gallery-item">
+      <div class="gallery-img-wrap">
+        <img src="https://drive.google.com/thumbnail?id=1RNsuh_czKaHiLR5m_VwsA9cSYJ4kasj3&sz=w600" alt="Portfolio Image 4" loading="lazy">
+      </div>
+      <div class="gallery-caption">Caption / Project Name</div>
+    </div>
+
+    <div class="gallery-item">
+      <div class="gallery-img-wrap">
+        <img src="https://drive.google.com/thumbnail?id=1RNsuh_czKaHiLR5m_VwsA9cSYJ4kasj3&sz=w600" alt="Portfolio Image 5" loading="lazy">
+      </div>
+      <div class="gallery-caption">Caption / Project Name</div>
+    </div>
+
+    <div class="gallery-item">
+      <div class="gallery-img-wrap">
+        <img src="https://drive.google.com/thumbnail?id=1RNsuh_czKaHiLR5m_VwsA9cSYJ4kasj3&sz=w600" alt="Portfolio Image 6" loading="lazy">
+      </div>
+      <div class="gallery-caption">Caption / Project Name</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Botanical Divider -->
+<div class="botanical-divider" style="background:var(--cream);">
+  <svg viewBox="0 0 700 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 30 Q80 10 140 30 Q200 50 260 30 Q320 10 380 30 Q440 50 500 30 Q560 10 620 30 Q660 42 680 30" stroke="#6b8f71" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    <circle cx="260" cy="30" r="4" fill="none" stroke="#6b8f71" stroke-width="0.8" opacity="0.4"/>
+    <circle cx="440" cy="30" r="4" fill="none" stroke="#6b8f71" stroke-width="0.8" opacity="0.4"/>
+    <circle cx="350" cy="10" r="3" fill="#c8a96e" opacity="0.4"/>
+  </svg>
+</div>
+
+<!-- ═══ TEAM ═══ -->
+<section id="team" style="background:var(--white);">
+  <div class="max-w">
+    <div class="section-header centered">
+      <span class="section-label reveal">The People</span>
+      <h2 class="section-heading reveal reveal-delay-1">Meet the Team</h2>
+      <p class="section-sub reveal reveal-delay-2">The dedicated professionals behind every great experience.</p>
+    </div>
+
+    <div class="team-grid">
+
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar">
+          <div class="img-placeholder" style="background:linear-gradient(135deg,#7fa086,#5a7a60);border-radius:50%;width:100%;height:100%;flex-direction:column;">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span style="font-size:0.6rem;color:rgba(255,255,255,0.7);">Team Photo</span>
+          </div>
+        </div>
+        <div class="team-name">Team Member Name</div>
+        <div class="team-title">Title / Role</div>
+        <p class="team-bio">A short bio about this team member — their experience, specialty, and what they love about the work.</p>
+      </div>
+
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar">
+          <div class="img-placeholder" style="background:linear-gradient(135deg,#b89560,#9a7840);border-radius:50%;width:100%;height:100%;flex-direction:column;">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span style="font-size:0.6rem;color:rgba(255,255,255,0.7);">Team Photo</span>
+          </div>
+        </div>
+        <div class="team-name">Team Member Name</div>
+        <div class="team-title">Title / Role</div>
+        <p class="team-bio">A short bio about this team member — their experience, specialty, and what they love about the work.</p>
+      </div>
+
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-avatar">
+          <div class="img-placeholder" style="background:linear-gradient(135deg,#8aa89e,#6a8880);border-radius:50%;width:100%;height:100%;flex-direction:column;">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span style="font-size:0.6rem;color:rgba(255,255,255,0.7);">Team Photo</span>
+          </div>
+        </div>
+        <div class="team-name">Team Member Name</div>
+        <div class="team-title">Title / Role</div>
+        <p class="team-bio">A short bio about this team member — their experience, specialty, and what they love about the work.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Botanical Divider -->
+<div class="botanical-divider" style="background:var(--white);">
+  <svg viewBox="0 0 700 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 30 Q60 50 100 30 Q180 -5 260 30 Q340 65 420 30 Q500 -5 580 30 Q620 48 680 30" stroke="#c8a96e" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.7"/>
+    <line x1="350" y1="0" x2="350" y2="60" stroke="#6b8f71" stroke-width="0.5" opacity="0.2"/>
+    <circle cx="350" cy="10" r="3" fill="#6b8f71" opacity="0.3"/>
+    <circle cx="350" cy="50" r="3" fill="#6b8f71" opacity="0.3"/>
+  </svg>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-header centered">
+      <span class="section-label reveal">Get In Touch</span>
+      <h2 class="section-heading reveal reveal-delay-1">Book Your Visit</h2>
+      <p class="section-sub reveal reveal-delay-2">Ready to get started? Fill out the form below and we'll be in touch shortly.</p>
+    </div>
+
+    <div class="contact-form reveal reveal-delay-1">
+      <form id="contactForm" novalidate>
+
+        <div class="field-group">
+          <input type="text" id="fname" placeholder="Full Name" autocomplete="off">
+          <label for="fname">Full Name</label>
+        </div>
+
+        <div class="field-group">
+          <input type="email" id="femail" placeholder="Email Address" autocomplete="off">
+          <label for="femail">Email Address</label>
+        </div>
+
+        <div class="field-group">
+          <input type="tel" id="fphone" placeholder="Phone Number" autocomplete="off">
+          <label for="fphone">Phone Number</label>
+        </div>
+
+        <div class="field-group select-group">
+          <select id="fservice">
+            <option value="" disabled selected></option>
+            <option>Service One</option>
+            <option>Service Two</option>
+            <option>Service Three</option>
+            <option>Service Four</option>
+            <option>Service Five</option>
+            <option>Service Six</option>
+            <option>Other / General Inquiry</option>
+          </select>
+          <label for="fservice">Select a Service</label>
+          <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+
+        <div class="field-group textarea-group">
+          <textarea id="fmessage" placeholder="Your message..." rows="4"></textarea>
+          <label for="fmessage">Message (optional)</label>
+        </div>
+
+        <button type="submit" class="btn-submit">Send My Request</button>
+
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>We'll be in touch soon!</h3>
+        <p>Thank you for reaching out. A member of our team will respond within 24 hours to confirm your appointment.</p>
+      </div>
+    </div>
+
+    <div class="contact-info reveal reveal-delay-2">
+      <div class="contact-info-item">
+        <span class="ci-label">Call Us</span>
+        <span class="ci-value">(000) 000-0000</span>
+      </div>
+      <div class="contact-info-item">
+        <span class="ci-label">Email</span>
+        <span class="ci-value">hello@yourbusiness.com</span>
+      </div>
+      <div class="contact-info-item">
+        <span class="ci-label">Hours</span>
+        <span class="ci-value">Mon–Fri: 9am – 6pm</span>
+      </div>
+      <div class="contact-info-item">
+        <span class="ci-label">Location</span>
+        <span class="ci-value">Your City, Ohio</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <img
+      src="https://drive.google.com/thumbnail?id=1byq-eoDgV1XKoetjTnccSF0-IWuVBhzV&sz=w400"
+      alt="Business Logo"
+      class="footer-logo"
+    >
+    <p class="footer-tagline">Your short business tagline goes here</p>
+    <div class="footer-links">
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#team" class="nav-link">Team</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.facebook.com/tricountywebdesign" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/tricountywebdesign/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://tricountywebdesign.com" target="_blank" rel="noopener" aria-label="Website">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+      </a>
+      <a href="mailto:supporttcwd@gmail.com" aria-label="Email">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </a>
+    </div>
+    <p class="footer-copy">&copy; 2025 Your Business Name. All rights reserved.</p>
+    <p class="footer-credit">Designed &amp; built by <a href="https://tricountywebdesign.com" target="_blank">Tri County Web Design</a> — Serving Southeastern Ohio</p>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="back-top" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- ─── JavaScript ─── -->
+<script>
+(function(){
+  'use strict';
+
+  /* ── Progress Bar ── */
+  const bar = document.getElementById('progress-bar');
+  function updateProgress(){
+    const s = window.scrollY, t = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (t > 0 ? (s/t*100) : 0) + '%';
+  }
+
+  /* ── Navbar ── */
+  const nav = document.getElementById('navbar');
+  function updateNav(){ nav.classList.toggle('scrolled', window.scrollY > 40); }
+
+  /* ── Back to Top ── */
+  const btt = document.getElementById('back-top');
+  function updateBtt(){ btt.classList.toggle('visible', window.scrollY > 400); }
+  btt.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+  window.addEventListener('scroll', () => {
+    updateProgress(); updateNav(); updateBtt();
+  }, { passive: true });
+
+  /* ── Smooth Scroll ── */
+  function scrollTo(id){
+    const el = document.getElementById(id);
+    if(!el) return;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior:'smooth' });
+  }
+
+  document.querySelectorAll('.nav-link, [data-target]').forEach(el => {
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      const id = (this.getAttribute('href') || '').replace('#','') || this.getAttribute('data-target');
+      if(!id) return;
+      closeMobile();
+      scrollTo(id);
+    });
+  });
+
+  /* ── Mobile Menu ── */
+  const ham = document.getElementById('hamburger');
+  const mob = document.getElementById('mobileMenu');
+  function closeMobile(){ ham.classList.remove('open'); mob.classList.remove('open'); document.body.style.overflow=''; }
+  ham.addEventListener('click', () => {
+    const open = ham.classList.toggle('open');
+    mob.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  /* ── Reveal ── */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  /* ── Cursor ── */
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  if(window.matchMedia('(pointer: fine)').matches){
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove', e => {
+      mx=e.clientX; my=e.clientY;
+      dot.style.left=mx+'px'; dot.style.top=my+'px';
+    });
+    (function anim(){
+      rx+=(mx-rx)*0.18; ry+=(my-ry)*0.18;
+      ring.style.left=rx+'px'; ring.style.top=ry+'px';
+      requestAnimationFrame(anim);
+    })();
+    document.querySelectorAll('a,button,.service-card,.team-card,.gallery-img-wrap').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+    });
+  }
+
+  /* ── Select floating label ── */
+  document.querySelectorAll('select').forEach(sel => {
+    sel.addEventListener('change', function(){ this.classList.toggle('has-value', !!this.value); });
+  });
+
+  /* ── Contact Form ── */
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    this.style.display='none';
+    document.getElementById('formSuccess').classList.add('active');
+  });
+
+  updateProgress(); updateNav(); updateBtt();
+})();
+</script>
+</body>
+</html>

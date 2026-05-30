@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#1a2e1a" />
+
+<title>Tri County Web Design | Southeastern Ohio</title>
+
+<meta name="description" content="Affordable, professional websites for small businesses in Southeastern Ohio. Starting at $199. Mobile-friendly, locally crafted by Tri County Web Design — your Tri-County region digital partner." />
+<meta name="keywords" content="website design, web design Ohio, Southeastern Ohio websites, small business websites, affordable web design, Tri County Web Design, Logan Ohio web design" />
+<meta name="author" content="Tri County Web Design" />
+
+<link rel="canonical" href="https://tricountywebdesign.com/" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Tri County Web Design | Southeastern Ohio" />
+<meta property="og:description" content="Affordable, professional websites for small businesses in Southeastern Ohio and beyond." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://tricountywebdesign.com/" />
+<meta property="og:image" content="https://tricountywebdesign.com/og-image.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content="Tri County Web Design" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Tri County Web Design | Southeastern Ohio" />
+<meta name="twitter:description" content="Affordable, professional websites for small businesses in Southeastern Ohio and beyond." />
+<meta name="twitter:image" content="https://tricountywebdesign.com/og-image.jpg" />
+
+<!--
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  CLOUDFLARE PAGES — RECOMMENDED SECURITY HEADERS                ║
+  ║  Add these in your _headers file at the root of your project,   ║
+  ║  or via Cloudflare Dashboard → Rules → Transform Rules →        ║
+  ║  Modify Response Headers.                                        ║
+  ║                                                                  ║
+  ║  /*                                                              ║
+  ║    Content-Security-Policy: default-src 'self';                  ║
+  ║      script-src 'self' 'unsafe-inline';                          ║
+  ║      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+  ║      font-src 'self' https://fonts.gstatic.com;                  ║
+  ║      img-src 'self' data: https:;                                ║
+  ║      connect-src 'self' https://formspree.io;                    ║
+  ║    Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  ║    X-Frame-Options: DENY                                         ║
+  ║    X-Content-Type-Options: nosniff                               ║
+  ║    Referrer-Policy: strict-origin-when-cross-origin              ║
+  ║    Permissions-Policy: camera=(), microphone=(), geolocation=()  ║
+  ╚══════════════════════════════════════════════════════════════════╝
+-->
+
+<!-- Performance: early DNS/connection for Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --forest: #1a2e1a;
+    --bark: #2d1f0e;
+    --moss: #3d5a3e;
+    --sage: #6b8f71;
+    --cream: #f5f0e8;
+    --gold: #c8a96e;
+    --rust: #b85c38;
+    --fog: #e8e4dc;
+    --ink: #1a1a1a;
+    --mist: rgba(245,240,232,0.06);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--forest);
+    color: var(--cream);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ─── Custom Cursor ─── */
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, background 0.2s, width 0.2s, height 0.2s;
+  }
+  #cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.15s ease, opacity 0.2s;
+    opacity: 0.5;
+  }
+  body:has(a:hover) #cursor, body:has(button:hover) #cursor { width: 20px; height: 20px; background: var(--rust); }
+
+  /* ─── Noise Overlay ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1000; opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
+    padding: 1.4rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(26,46,26,0.95);
+    backdrop-filter: blur(18px);
+    padding: 0.9rem 4rem;
+    border-bottom: 1px solid rgba(200,169,110,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.6rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .nav-logo span { color: var(--cream); font-style: italic; }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s, color 0.2s;
+    position: relative;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--forest) !important;
+    padding: 0.5rem 1.4rem;
+    border-radius: 2px;
+    opacity: 1 !important;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--rust) !important; color: var(--cream) !important; transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 6rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(61,90,62,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(200,169,110,0.08) 0%, transparent 60%),
+      linear-gradient(160deg, #0f1e0f 0%, #1a2e1a 40%, #1e2a18 100%);
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(200,169,110,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,169,110,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridDrift 20s linear infinite;
+  }
+  @keyframes gridDrift { from { transform: translateY(0); } to { transform: translateY(60px); } }
+
+  .hero-content { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before { content: '◆'; font-size: 0.5rem; }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    line-height: 1.05;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+  h1 em { color: var(--gold); font-style: italic; }
+  h1 .line2 { display: block; color: var(--sage); }
+  .hero-sub {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.65);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s forwards;
+    font-weight: 300;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s forwards;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--forest);
+    padding: 0.9rem 2.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--rust); color: var(--cream); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(184,92,56,0.35); }
+  .btn-secondary {
+    border: 1px solid rgba(200,169,110,0.4);
+    color: var(--gold);
+    padding: 0.9rem 2.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    background: transparent;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); background: rgba(200,169,110,0.08); transform: translateY(-2px); }
+
+  /* ─── HERO VISUAL — Interactive Browser Window ─── */
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.6s forwards;
+  }
+
+  /* Floating stat badges */
+  .stat-badge {
+    position: absolute;
+    background: rgba(26,46,26,0.9);
+    border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    backdrop-filter: blur(10px);
+    animation: float 4s ease-in-out infinite;
+    z-index: 10;
+  }
+  .stat-badge:nth-child(1) { bottom: 5%; left: -12%; animation-delay: 0s; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); display: block; }
+  .stat-label { font-size: 0.7rem; color: rgba(245,240,232,0.5); font-family: 'DM Mono', monospace; letter-spacing: 0.08em; }
+  @keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+
+  /* ─── HERO BROWSER MOCKUP ─── */
+  .hero-browser {
+    width: 420px;
+    background: #0d150d;
+    border: 1px solid rgba(200,169,110,0.25);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(200,169,110,0.08);
+    transform: perspective(1000px) rotateY(-6deg) rotateX(3deg);
+    transition: transform 0.5s ease;
+    position: relative;
+  }
+  .hero-browser:hover { transform: perspective(1000px) rotateY(0deg) rotateX(0deg); }
+
+  .browser-chrome {
+    background: rgba(0,0,0,0.6);
+    border-bottom: 1px solid rgba(200,169,110,0.12);
+    padding: 0.65rem 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .b-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .b-dot:nth-child(1) { background: #ff5f57; }
+  .b-dot:nth-child(2) { background: #febc2e; }
+  .b-dot:nth-child(3) { background: #28c840; }
+  .browser-url {
+    flex: 1; margin-left: 0.5rem;
+    background: rgba(255,255,255,0.07);
+    border-radius: 4px;
+    padding: 0.2rem 0.7rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    color: rgba(200,169,110,0.5);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    border: 1px solid rgba(200,169,110,0.08);
+  }
+
+  .browser-screen {
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, #0f1e0f 0%, #1a2e1a 60%, #1e2a18 100%);
+  }
+
+  /* Animated site content inside the browser */
+  .bs-nav {
+    background: rgba(0,0,0,0.4);
+    border-bottom: 1px solid rgba(200,169,110,0.12);
+    padding: 0 14px;
+    height: 28px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .bs-logo { width: 60px; height: 6px; background: rgba(200,169,110,0.5); border-radius: 2px; }
+  .bs-nav-links { display: flex; gap: 8px; }
+  .bs-nav-link { width: 22px; height: 4px; background: rgba(245,240,232,0.2); border-radius: 1px; }
+  .bs-cta-sm { width: 32px; height: 14px; background: rgba(200,169,110,0.6); border-radius: 2px; }
+
+  .bs-hero { padding: 16px 14px 10px; position: relative; }
+  .bs-eyebrow { width: 80px; height: 4px; background: rgba(200,169,110,0.4); border-radius: 2px; margin-bottom: 8px; }
+  .bs-h1 { width: 85%; height: 12px; background: rgba(245,240,232,0.85); border-radius: 2px; margin-bottom: 5px; }
+  .bs-h1b { width: 70%; height: 12px; background: rgba(107,143,113,0.7); border-radius: 2px; margin-bottom: 10px; }
+  .bs-body-line { height: 4px; background: rgba(245,240,232,0.2); border-radius: 1px; margin-bottom: 4px; }
+  .bs-btns { display: flex; gap: 6px; margin-top: 10px; }
+  .bs-btn-p { width: 55px; height: 14px; background: rgba(200,169,110,0.8); border-radius: 2px; }
+  .bs-btn-s { width: 55px; height: 14px; border: 1px solid rgba(200,169,110,0.4); border-radius: 2px; }
+
+  .bs-cards { display: flex; gap: 6px; padding: 0 14px; margin-top: 14px; }
+  .bs-card {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,169,110,0.12);
+    border-radius: 4px;
+    padding: 6px;
+    transition: border-color 0.3s;
+  }
+  .bs-card:hover { border-color: rgba(200,169,110,0.4); }
+  .bs-card-price { height: 9px; width: 40px; background: rgba(200,169,110,0.6); border-radius: 1px; margin-bottom: 4px; }
+  .bs-card-line { height: 3px; background: rgba(245,240,232,0.15); border-radius: 1px; margin-bottom: 3px; }
+  .bs-card-line.short { width: 70%; }
+
+  .bs-cursor {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: absolute;
+    pointer-events: none;
+    transition: top 0.8s cubic-bezier(0.4,0,0.2,1), left 0.8s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 0 6px rgba(200,169,110,0.6);
+  }
+
+  /* Mobile preview strip below browser */
+  .hero-mobile-strip {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    position: absolute;
+    bottom: -18px;
+    right: -24px;
+  }
+  .mobile-phone {
+    width: 80px;
+    background: #0d150d;
+    border: 1px solid rgba(200,169,110,0.25);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  }
+  .mp-notch { background: rgba(0,0,0,0.5); padding: 4px 0 2px; display: flex; justify-content: center; border-bottom: 1px solid rgba(200,169,110,0.08); }
+  .mp-notch-pill { width: 20px; height: 3px; background: rgba(200,169,110,0.3); border-radius: 3px; }
+  .mp-screen { padding: 5px; display: flex; flex-direction: column; gap: 3px; }
+  .mp-bar { height: 4px; border-radius: 1px; background: rgba(245,240,232,0.1); }
+  .mp-bar.accent { background: rgba(200,169,110,0.4); width: 70%; }
+  .mp-bar.thin { height: 3px; background: rgba(245,240,232,0.07); }
+  .mp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 2px; }
+  .mp-cell { height: 18px; background: rgba(255,255,255,0.04); border: 1px solid rgba(200,169,110,0.08); border-radius: 2px; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 6rem 4rem; }
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: rgba(245,240,232,0.55);
+    max-width: 540px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200,169,110,0.25), transparent);
+    margin: 0;
+  }
+
+  /* ─── ABOUT — Interactive Browser Windows ─── */
+  #about {
+    background: linear-gradient(180deg, var(--forest) 0%, #162616 100%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-windows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1rem;
+  }
+
+  /* Browser window card */
+  .win-card {
+    background: #0a130a;
+    border: 1px solid rgba(200,169,110,0.18);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .win-card:hover { transform: translateY(-4px) scale(1.01); border-color: rgba(200,169,110,0.4); box-shadow: 0 16px 50px rgba(0,0,0,0.5); }
+  .win-card.tall { grid-row: span 2; }
+
+  .win-chrome {
+    background: rgba(0,0,0,0.5);
+    border-bottom: 1px solid rgba(200,169,110,0.1);
+    padding: 0.5rem 0.75rem;
+    display: flex; align-items: center; gap: 0.35rem;
+  }
+  .wc-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .wc-dot:nth-child(1) { background: rgba(255,95,87,0.7); }
+  .wc-dot:nth-child(2) { background: rgba(254,188,46,0.7); }
+  .wc-dot:nth-child(3) { background: rgba(40,200,64,0.7); }
+  .wc-url {
+    margin-left: 0.4rem; flex: 1;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200,169,110,0.08);
+    border-radius: 3px;
+    padding: 0.12rem 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.5rem;
+    color: rgba(200,169,110,0.4);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .win-screen { position: relative; overflow: hidden; }
+  .win-card.tall .win-screen { height: 260px; }
+  .win-card:not(.tall) .win-screen { height: 120px; }
+
+  /* Window 1 — Services site (tall) */
+  .ws-services { background: linear-gradient(160deg, #0f1e0f, #1a2e1a); width: 100%; height: 100%; padding: 10px; display: flex; flex-direction: column; gap: 5px; }
+  .ws-services .ws-nav { height: 8px; background: rgba(200,169,110,0.15); border-radius: 2px; margin-bottom: 4px; }
+  .ws-services .ws-hero-block { padding: 6px; background: rgba(200,169,110,0.04); border-radius: 3px; border: 1px solid rgba(200,169,110,0.08); margin-bottom: 4px; }
+  .ws-h { height: 8px; background: rgba(245,240,232,0.6); border-radius: 1px; margin-bottom: 4px; width: 80%; }
+  .ws-h.gold { background: rgba(200,169,110,0.5); width: 60%; }
+  .ws-l { height: 3px; background: rgba(245,240,232,0.15); border-radius: 1px; margin-bottom: 3px; }
+  .ws-l.short { width: 70%; }
+  .ws-btn-sm { height: 10px; width: 44px; background: rgba(200,169,110,0.7); border-radius: 2px; margin-top: 5px; }
+  .ws-cards-row { display: flex; gap: 5px; flex: 1; }
+  .ws-mini-card { flex: 1; background: rgba(255,255,255,0.03); border: 1px solid rgba(200,169,110,0.08); border-radius: 4px; padding: 6px; display: flex; flex-direction: column; gap: 3px; transition: border-color 0.3s; }
+  .ws-mini-card:hover { border-color: rgba(200,169,110,0.3); }
+  .ws-icon { width: 14px; height: 14px; background: rgba(200,169,110,0.1); border-radius: 3px; margin-bottom: 4px; }
+  .ws-label { height: 4px; background: rgba(245,240,232,0.3); border-radius: 1px; }
+  .ws-label.sm { height: 3px; background: rgba(245,240,232,0.12); border-radius: 1px; width: 70%; }
+
+  /* Window 2 — Mobile preview */
+  .ws-mobile { background: linear-gradient(135deg, #0a0f0a, #111d11); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .ws-phone { width: 36px; background: rgba(255,255,255,0.04); border: 1px solid rgba(200,169,110,0.2); border-radius: 6px; overflow: hidden; }
+  .ws-phone-head { height: 4px; background: rgba(200,169,110,0.15); border-bottom: 1px solid rgba(200,169,110,0.1); }
+  .ws-phone-body { padding: 3px; display: flex; flex-direction: column; gap: 2px; }
+  .ws-pb { height: 3px; background: rgba(245,240,232,0.15); border-radius: 1px; }
+  .ws-pb.gold { background: rgba(200,169,110,0.4); width: 80%; }
+  .ws-pb.sm { height: 2px; background: rgba(245,240,232,0.08); border-radius: 1px; }
+  .ws-pb-btn { height: 6px; width: 22px; background: rgba(200,169,110,0.5); border-radius: 1px; margin-top: 2px; }
+  .ws-tablet { width: 60px; background: rgba(255,255,255,0.04); border: 1px solid rgba(200,169,110,0.2); border-radius: 5px; overflow: hidden; }
+  .ws-tablet-head { height: 5px; background: rgba(200,169,110,0.1); border-bottom: 1px solid rgba(200,169,110,0.08); }
+  .ws-tablet-body { padding: 4px; display: flex; flex-direction: column; gap: 2px; }
+  .ws-label-txt { font-family: 'DM Mono', monospace; font-size: 0.55rem; color: var(--gold); letter-spacing: 0.08em; text-align: center; margin-top: 6px; opacity: 0.7; }
+
+  /* Window 3 — SEO / analytics */
+  .ws-analytics { background: linear-gradient(135deg, #080f08, #0f1a0f); width: 100%; height: 100%; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; }
+  .ws-an-title { height: 5px; width: 50px; background: rgba(200,169,110,0.4); border-radius: 1px; }
+  .ws-chart { flex: 1; display: flex; align-items: flex-end; gap: 3px; padding-top: 6px; }
+  .ws-bar { flex: 1; border-radius: 2px 2px 0 0; background: rgba(200,169,110,0.25); transition: height 0.6s ease; }
+  .ws-bar.hi { background: rgba(200,169,110,0.7); }
+  .ws-bar.mid { background: rgba(107,143,113,0.5); }
+  .ws-stats-row { display: flex; gap: 6px; }
+  .ws-stat { flex: 1; background: rgba(200,169,110,0.05); border: 1px solid rgba(200,169,110,0.1); border-radius: 3px; padding: 3px; }
+  .ws-stat-n { height: 7px; background: rgba(200,169,110,0.5); border-radius: 1px; width: 60%; margin-bottom: 2px; }
+  .ws-stat-l { height: 3px; background: rgba(245,240,232,0.15); border-radius: 1px; }
+
+  .about-features { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .feature-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .feature-icon {
+    width: 38px; height: 38px; min-width: 38px;
+    background: rgba(200,169,110,0.1);
+    border: 1px solid rgba(200,169,110,0.2);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .feature-text h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .feature-text p { font-size: 0.82rem; color: rgba(245,240,232,0.5); line-height: 1.5; }
+
+  /* ─── PACKAGES ─── */
+  #packages { background: #111d11; padding-bottom: 8rem; }
+  .packages-header { text-align: center; margin-bottom: 4rem; }
+  .packages-header .section-eyebrow { justify-content: center; }
+  .packages-header .section-eyebrow::before { display: none; }
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .packages-row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 1.5rem auto 0;
+  }
+  .pkg-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(200,169,110,0.12);
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+  }
+  .pkg-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--moss), var(--sage));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .pkg-card:hover::before { transform: scaleX(1); }
+  .pkg-card:hover { transform: translateY(-6px); border-color: rgba(200,169,110,0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .pkg-card.featured { background: rgba(200,169,110,0.06); border-color: rgba(200,169,110,0.35); }
+  .pkg-card.featured::before { transform: scaleX(1); background: linear-gradient(90deg, var(--gold), var(--rust)); }
+  .pkg-badge {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: var(--gold);
+    color: var(--forest);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+  .pkg-name { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.5rem; }
+  .pkg-price { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--cream); font-weight: 700; margin-bottom: 0.3rem; }
+  .pkg-price span { font-size: 1rem; color: var(--gold); font-family: 'DM Mono', monospace; }
+  .pkg-tagline { font-size: 0.82rem; color: rgba(245,240,232,0.45); margin-bottom: 1.4rem; line-height: 1.4; }
+  .pkg-divider { height: 1px; background: rgba(200,169,110,0.12); margin-bottom: 1.2rem; }
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1.5rem; }
+  .pkg-features li { font-size: 0.82rem; color: rgba(245,240,232,0.65); display: flex; gap: 0.6rem; align-items: flex-start; line-height: 1.4; }
+  .pkg-features li::before { content: '✓'; color: var(--sage); font-weight: 700; flex-shrink: 0; margin-top: 0.05rem; }
+  .pkg-features li.note::before { content: '✕'; color: rgba(245,240,232,0.25); }
+  .pkg-features li.note { color: rgba(245,240,232,0.3); }
+  .btn-pkg {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid rgba(200,169,110,0.3);
+    background: transparent;
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    letter-spacing: 0.04em;
+  }
+  .btn-pkg:hover { background: var(--gold); color: var(--forest); transform: translateY(-1px); }
+  .btn-pkg.primary-pkg { background: var(--gold); color: var(--forest); border-color: var(--gold); }
+  .btn-pkg.primary-pkg:hover { background: var(--rust); border-color: var(--rust); color: var(--cream); }
+
+  /* Add-ons */
+  .addons-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 700px; margin: 3rem auto 0; }
+  .addon-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(200,169,110,0.1); border-radius: 6px; padding: 1.2rem; text-align: center; transition: border-color 0.3s, transform 0.3s; }
+  .addon-item:hover { border-color: rgba(200,169,110,0.3); transform: translateY(-3px); }
+  .addon-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .addon-name { font-size: 0.82rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .addon-price { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--gold); }
+
+  /* ─── TEMPLATES SECTION — ACCORDION ─── */
+  #templates {
+    background: linear-gradient(180deg, #0d170d 0%, #111d11 100%);
+    padding-bottom: 8rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #templates::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse, rgba(200,169,110,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .templates-header { text-align: center; margin-bottom: 3.5rem; }
+  .templates-header .section-eyebrow { justify-content: center; }
+  .templates-header .section-eyebrow::before { display: none; }
+
+  .templates-accordion {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid rgba(200,169,110,0.12);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .tpl-accord-item { border-bottom: 1px solid rgba(200,169,110,0.1); background: rgba(255,255,255,0.02); transition: background 0.25s; }
+  .tpl-accord-item:last-child { border-bottom: none; }
+  .tpl-accord-item.open { background: rgba(200,169,110,0.04); }
+
+  .tpl-accord-header {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.3rem 1.8rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .tpl-accord-header:hover { background: rgba(200,169,110,0.05); }
+  .tpl-accord-header:focus { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+  .tpl-accord-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: rgba(200,169,110,0.2);
+    min-width: 38px;
+    transition: color 0.3s;
+    line-height: 1;
+  }
+  .tpl-accord-item.open .tpl-accord-num,
+  .tpl-accord-header:hover .tpl-accord-num { color: rgba(200,169,110,0.6); }
+
+  .tpl-accord-info { flex: 1; min-width: 0; }
+  .tpl-accord-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--cream); margin-bottom: 0.15rem; }
+  .tpl-accord-cat { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); }
+
+  .tpl-accord-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; flex-shrink: 0; }
+  .tpl-tag-sm {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.5rem;
+    border-radius: 2px;
+    background: rgba(200,169,110,0.07);
+    border: 1px solid rgba(200,169,110,0.14);
+    color: rgba(200,169,110,0.65);
+  }
+
+  .tpl-accord-toggle {
+    width: 28px; height: 28px; min-width: 28px;
+    border: 1px solid rgba(200,169,110,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    color: var(--gold);
+    transition: transform 0.3s, background 0.2s, border-color 0.2s;
+    font-family: 'DM Mono', monospace;
+    line-height: 1;
+  }
+  .tpl-accord-item.open .tpl-accord-toggle { transform: rotate(45deg); background: rgba(200,169,110,0.15); border-color: var(--gold); }
+
+  .tpl-accord-badge {
+    background: var(--gold);
+    color: var(--forest);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.55rem;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .tpl-accord-badge.premium { background: var(--rust); color: var(--cream); }
+
+  .tpl-accord-body { max-height: 0; overflow: hidden; transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1), padding 0.3s; }
+  .tpl-accord-item.open .tpl-accord-body { max-height: 500px; }
+  .tpl-accord-body-inner { display: grid; grid-template-columns: 340px 1fr; gap: 2rem; padding: 0 1.8rem 1.8rem; align-items: start; }
+
+  .tpl-mini-browser { border-radius: 6px; overflow: hidden; border: 1px solid rgba(200,169,110,0.15); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+  .tpl-mini-chrome { background: rgba(0,0,0,0.5); border-bottom: 1px solid rgba(200,169,110,0.1); padding: 0.5rem 0.8rem; display: flex; align-items: center; gap: 0.4rem; }
+  .tmb-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .tmb-dot:nth-child(1) { background: rgba(255,95,87,0.6); }
+  .tmb-dot:nth-child(2) { background: rgba(254,188,46,0.6); }
+  .tmb-dot:nth-child(3) { background: rgba(40,200,64,0.6); }
+  .tmb-url { margin-left: 0.5rem; flex: 1; background: rgba(255,255,255,0.06); border-radius: 2px; padding: 0.18rem 0.6rem; font-family: 'DM Mono', monospace; font-size: 0.55rem; color: rgba(245,240,232,0.3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tpl-mini-screen { height: 160px; position: relative; overflow: hidden; }
+
+  .tpl-mini-screen.style-minimal { background: linear-gradient(135deg, #f5f0e8 0%, #e8e4dc 100%); }
+  .tpl-mini-screen.style-dark { background: linear-gradient(145deg, #0a0f0a 0%, #1a2e1a 50%, #0f1e0f 100%); }
+  .tpl-mini-screen.style-bold { background: linear-gradient(135deg, #1c1c1c 0%, #2a1a0a 100%); }
+  .tpl-mini-screen.style-clean { background: linear-gradient(135deg, #f8f5f0 0%, #ede9e2 100%); }
+  .tpl-mini-screen.style-nature { background: linear-gradient(145deg, #1a2e1a 0%, #0d1f0d 100%); }
+  .tpl-mini-screen.style-luxury { background: linear-gradient(145deg, #0a0805 0%, #1a1205 50%, #0d0a06 100%); }
+  .tpl-mini-screen.style-photo { background: linear-gradient(145deg, #0a0a0a 0%, #1a1a1a 100%); }
+  .tpl-mini-screen.style-auto { background: linear-gradient(145deg, #0f0f14 0%, #1a1a24 100%); }
+  .tpl-mini-screen.style-realestate { background: linear-gradient(145deg, #0f1518 0%, #1a2830 100%); }
+  .tpl-mini-screen.style-food { background: linear-gradient(145deg, #180a05 0%, #2a1205 100%); }
+  .tpl-mini-screen.style-medical { background: linear-gradient(145deg, #050d14 0%, #0a1820 100%); }
+  .tpl-mini-screen.style-construction { background: linear-gradient(145deg, #141005 0%, #201a08 100%); }
+
+  .tpl-screen-fill { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 5px; padding: 12px; }
+  .tpl-sf-bar { height: 8px; border-radius: 2px; }
+  .tpl-sf-block { border-radius: 3px; }
+
+  .tpl-accord-detail { display: flex; flex-direction: column; gap: 1rem; padding-top: 0.2rem; }
+  .tpl-accord-desc { font-size: 0.88rem; color: rgba(245,240,232,0.55); line-height: 1.65; font-weight: 300; }
+  .tpl-accord-tags-full { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tpl-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+    background: rgba(200,169,110,0.07);
+    border: 1px solid rgba(200,169,110,0.15);
+    color: rgba(200,169,110,0.7);
+  }
+  .btn-tpl-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.72rem 1.6rem;
+    background: var(--gold);
+    color: var(--forest);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    border: none;
+    cursor: pointer;
+    align-self: flex-start;
+  }
+  .btn-tpl-link:hover { background: var(--rust); color: var(--cream); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(184,92,56,0.3); }
+  .btn-tpl-link.outline { background: transparent; color: var(--gold); border: 1px solid rgba(200,169,110,0.3); }
+  .btn-tpl-link.outline:hover { background: var(--gold); color: var(--forest); }
+
+  .templates-note {
+    max-width: 1000px;
+    margin: 2rem auto 0;
+    background: rgba(200,169,110,0.05);
+    border: 1px solid rgba(200,169,110,0.12);
+    border-radius: 6px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.5);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+  .templates-note::before { content: '✦'; color: var(--gold); font-size: 0.8rem; flex-shrink: 0; }
+  .templates-note a { color: var(--gold); text-decoration: none; cursor: pointer; }
+  .templates-note a:hover { text-decoration: underline; }
+
+  /* ─── PROCESS ─── */
+  #process { background: #0f1a0f; padding-bottom: 7rem; }
+  .process-wrapper { display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start; }
+  .process-steps { display: flex; flex-direction: column; gap: 0; }
+  .step { display: flex; gap: 1.5rem; padding: 1.8rem 0; border-bottom: 1px solid rgba(200,169,110,0.08); position: relative; }
+  .step:last-child { border-bottom: none; }
+  .step-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: rgba(200,169,110,0.12); line-height: 1; min-width: 50px; transition: color 0.3s; }
+  .step:hover .step-num { color: rgba(200,169,110,0.4); }
+  .step-content h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .step-content p { font-size: 0.82rem; color: rgba(245,240,232,0.5); line-height: 1.6; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: #111d11; padding-bottom: 7rem; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-info p { font-size: 0.95rem; color: rgba(245,240,232,0.55); line-height: 1.7; margin-bottom: 2rem; font-weight: 300; }
+  .contact-details { display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: center; }
+  .contact-icon { width: 42px; height: 42px; min-width: 42px; background: rgba(200,169,110,0.08); border: 1px solid rgba(200,169,110,0.2); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .contact-item-text span { display: block; }
+  .contact-item-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.1rem; }
+  .contact-item-val { font-size: 0.9rem; font-weight: 500; }
+  .contact-item-val a { color: var(--cream); text-decoration: none; transition: color 0.2s; }
+  .contact-item-val a:hover { color: var(--gold); }
+  .social-links { display: flex; gap: 0.8rem; margin-top: 2rem; }
+  .social-btn {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(200,169,110,0.2);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+  .social-btn:hover { background: rgba(200,169,110,0.12); border-color: var(--gold); transform: translateY(-2px); }
+
+  /* Contact Form */
+  .form-group { margin-bottom: 1.2rem; position: relative; }
+  .form-group label { display: block; font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.4rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,169,110,0.15);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); background: rgba(200,169,110,0.05); }
+  .form-group select option { background: #1a2e1a; }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(245,240,232,0.25); }
+  .btn-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--forest);
+    border: none;
+    padding: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    margin-top: 0.5rem;
+    letter-spacing: 0.03em;
+  }
+  .btn-submit:hover { background: var(--rust); color: var(--cream); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(184,92,56,0.35); }
+  .form-note { font-size: 0.75rem; color: rgba(245,240,232,0.3); margin-top: 0.7rem; text-align: center; font-family: 'DM Mono', monospace; }
+
+  #form-success { display: none; text-align: center; padding: 3rem 2rem; background: rgba(61,90,62,0.15); border: 1px solid rgba(107,143,113,0.3); border-radius: 8px; }
+  #form-success.show { display: block; animation: fadeUp 0.6s forwards; }
+  #form-success h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); margin-bottom: 0.8rem; }
+  #form-success p { color: rgba(245,240,232,0.6); font-size: 0.9rem; }
+
+  /* ─── FOOTER ─── */
+  footer { background: #060e06; border-top: 1px solid rgba(200,169,110,0.2); padding: 3rem 4rem 2rem; position: relative; z-index: 2; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+  .footer-brand .nav-logo { font-size: 1.1rem; margin-bottom: 0.8rem; display: inline-flex; }
+  .footer-brand p { font-size: 0.82rem; color: rgba(245,240,232,0.55); line-height: 1.6; max-width: 280px; }
+  .footer-col h3 { font-size: 0.72rem; font-family: 'DM Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul a { font-size: 0.82rem; color: rgba(245,240,232,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--cream); }
+  .footer-bottom { border-top: 1px solid rgba(200,169,110,0.12); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+  .footer-copy { font-size: 0.75rem; color: rgba(245,240,232,0.5); font-family: 'DM Mono', monospace; }
+  .footer-made { font-size: 0.72rem; color: rgba(245,240,232,0.35); font-family: 'DM Mono', monospace; }
+
+  /* ─── MOBILE NAV ─── */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 6px; z-index: 960; position: relative; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--cream); transition: all 0.3s; transform-origin: center; }
+  .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .scroll-progress { position: fixed; top: 0; left: 0; height: 2px; background: linear-gradient(90deg, var(--gold), var(--rust)); z-index: 1002; width: 0%; transition: width 0.1s; }
+
+  #back-top {
+    position: fixed; bottom: 2rem; right: 2rem;
+    width: 44px; height: 44px;
+    background: rgba(200,169,110,0.15);
+    border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    opacity: 0; transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s, background 0.2s;
+    z-index: 800; text-decoration: none;
+    font-size: 0.9rem;
+    color: var(--cream);
+  }
+  #back-top.show { opacity: 1; transform: translateY(0); }
+  #back-top:hover { background: rgba(200,169,110,0.3); }
+
+  .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 940; opacity: 0; transition: opacity 0.3s; }
+  .mobile-overlay.open { display: block; opacity: 1; }
+
+  .mobile-menu {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: min(300px, 85vw);
+    background: rgba(8,14,8,0.99);
+    backdrop-filter: blur(24px);
+    z-index: 950;
+    border-left: 1px solid rgba(200,169,110,0.15);
+    transform: translateX(100%);
+    transition: transform 0.38s cubic-bezier(0.4,0,0.2,1);
+    display: flex;
+    flex-direction: column;
+  }
+  .mobile-menu.open { transform: translateX(0); }
+
+  .mobile-menu-header { padding: 1.5rem 1.8rem 1.2rem; border-bottom: 1px solid rgba(200,169,110,0.1); display: flex; align-items: center; justify-content: space-between; }
+  .mobile-menu-logo { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--gold); letter-spacing: 0.04em; }
+  .mobile-close { width: 34px; height: 34px; background: rgba(200,169,110,0.08); border: 1px solid rgba(200,169,110,0.2); border-radius: 50%; color: var(--cream); font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s, transform 0.2s; line-height: 1; }
+  .mobile-close:hover { background: rgba(200,169,110,0.2); transform: rotate(90deg); }
+
+  .mobile-menu-nav { flex: 1; padding: 1.5rem 1.8rem; display: flex; flex-direction: column; gap: 0.2rem; list-style: none; overflow-y: auto; }
+  .mobile-menu-nav li a { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 0; font-size: 1.05rem; font-weight: 500; color: rgba(245,240,232,0.8); text-decoration: none; border-bottom: 1px solid rgba(200,169,110,0.07); transition: color 0.2s, padding-left 0.2s; }
+  .mobile-menu-nav li:last-child a { border-bottom: none; }
+  .mobile-menu-nav li a:hover { color: var(--gold); padding-left: 0.4rem; }
+  .mobile-menu-nav li a .mob-arrow { font-size: 0.75rem; opacity: 0.4; transition: opacity 0.2s; }
+  .mobile-menu-nav li a:hover .mob-arrow { opacity: 1; }
+
+  .mobile-menu-cta { padding: 1.5rem 1.8rem; border-top: 1px solid rgba(200,169,110,0.1); }
+  .mobile-menu-cta a { display: block; background: var(--gold); color: var(--forest); text-align: center; padding: 0.9rem; border-radius: 4px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background 0.2s; }
+  .mobile-menu-cta a:hover { background: var(--rust); color: var(--cream); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    nav { padding: 1.2rem 2rem; }
+    nav.scrolled { padding: 0.9rem 2rem; }
+    .nav-links { gap: 1.6rem; }
+    .nav-links a { font-size: 0.68rem; }
+  }
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    nav {
+      padding: 1rem 1.5rem;
+      background: rgba(15,30,15,0.97) !important;
+      backdrop-filter: blur(18px) !important;
+      border-bottom: 1px solid rgba(200,169,110,0.18) !important;
+    }
+    nav.scrolled { padding: 0.8rem 1.5rem; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; }
+    .hero-visual { display: none; }
+    #about { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+    .about-windows { grid-template-rows: auto auto auto; }
+    .win-card.tall { grid-row: span 1; }
+    .win-card.tall .win-screen { height: 150px; }
+    .packages-grid { grid-template-columns: 1fr 1fr; }
+    .packages-row2 { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .process-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+    section { padding: 4rem 1.5rem; }
+    #packages { padding: 4rem 1.5rem 6rem; }
+    #templates { padding: 4rem 1.5rem 6rem; }
+    #process { padding: 4rem 1.5rem 5rem; }
+    #contact { padding: 4rem 1.5rem 5rem; }
+    footer { padding: 2.5rem 1.5rem 1.5rem; }
+    .tpl-accord-body-inner { grid-template-columns: 1fr; }
+    .tpl-accord-tags { display: none; }
+  }
+  @media (max-width: 640px) {
+    nav { padding: 0.9rem 1.2rem; }
+    nav.scrolled { padding: 0.7rem 1.2rem; }
+    .nav-logo { font-size: 1rem; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .packages-row2 { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .addons-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    body { cursor: auto; }
+    #cursor, #cursor-ring { display: none; }
+    .tpl-accord-header { padding: 1rem 1rem; gap: 0.7rem; }
+    .tpl-accord-body-inner { padding: 0 1rem 1.2rem; gap: 1rem; }
+    h1 { font-size: clamp(2.2rem, 9vw, 3.5rem); }
+    .hero-sub { font-size: 0.95rem; }
+    .about-windows { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .win-card.tall { grid-row: span 1; }
+    footer { padding: 2.5rem 1.2rem 2rem; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+    .footer-brand p { color: rgba(245,240,232,0.65); }
+    .footer-col ul a { color: rgba(245,240,232,0.7); }
+    .footer-copy { color: rgba(245,240,232,0.6); }
+  }
+</style>
+
+<!-- LocalBusiness Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Tri County Web Design",
+  "url": "https://tricountywebdesign.com",
+  "description": "Affordable, professional website design services for small businesses in Southeastern Ohio and beyond.",
+  "telephone": "+17402161697",
+  "email": "supporttcwd@gmail.com",
+  "areaServed": "Southeastern Ohio",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Southeastern Ohio",
+    "addressRegion": "OH",
+    "addressCountry": "US"
+  },
+  "sameAs": [
+    "https://www.facebook.com/people/Tri-County-Web-Design/61590182408773/",
+    "https://www.instagram.com/tricountywebdesign/"
+  ],
+  "priceRange": "$199–$2,500+"
+}
+</script>
+</head>
+<body>
+
+<div id="cursor" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Page scroll progress"></div>
+
+<!-- ═══ HEADER / NAV ═══ -->
+<header role="banner">
+  <nav id="navbar" aria-label="Main navigation">
+    <a class="nav-logo" href="/" aria-label="Tri County Web Design — Home">
+      <span>Tri County <span>Web Design</span></span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#about" data-scroll="about">About</a></li>
+      <li><a href="#packages" data-scroll="packages">Packages</a></li>
+      <li><a href="#templates" data-scroll="templates">Templates</a></li>
+      <li><a href="#process" data-scroll="process">Process</a></li>
+      <li><a href="#contact" data-scroll="contact">Contact</a></li>
+      <li><a href="#contact" data-scroll="contact" class="nav-cta">Get Started</a></li>
+    </ul>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- Mobile Overlay -->
+<div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+  <div class="mobile-menu-header">
+    <span class="mobile-menu-logo">Tri County Web Design</span>
+    <button class="mobile-close" id="mobileClose" aria-label="Close navigation menu">✕</button>
+  </div>
+  <ul class="mobile-menu-nav" role="list">
+    <li><a href="#about" data-scroll="about" class="mob-link">About <span class="mob-arrow" aria-hidden="true">→</span></a></li>
+    <li><a href="#packages" data-scroll="packages" class="mob-link">Packages <span class="mob-arrow" aria-hidden="true">→</span></a></li>
+    <li><a href="#templates" data-scroll="templates" class="mob-link">Templates <span class="mob-arrow" aria-hidden="true">→</span></a></li>
+    <li><a href="#process" data-scroll="process" class="mob-link">Process <span class="mob-arrow" aria-hidden="true">→</span></a></li>
+    <li><a href="#contact" data-scroll="contact" class="mob-link">Contact <span class="mob-arrow" aria-hidden="true">→</span></a></li>
+  </ul>
+  <div class="mobile-menu-cta">
+    <a href="#contact" data-scroll="contact" class="mob-link">Get a Free Consultation ✦</a>
+  </div>
+</div>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<main id="main-content">
+
+<!-- ── HERO ── -->
+<section id="hero" aria-label="Tri County Web Design — Affordable Websites for Southeastern Ohio">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid-lines" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Southeastern Ohio's Digital Partner</p>
+    <h1>
+      Websites That Work <em>As Hard</em>
+      <span class="line2">As You Do.</span>
+    </h1>
+    <p class="hero-sub">Tri County Web Design brings affordable, professional websites to local businesses across the Tri-County region and beyond — from simple starter pages to full custom builds.</p>
+    <div class="hero-btns">
+      <a href="#packages" class="btn-primary scroll-btn" data-scroll="packages">View Packages ↓</a>
+      <a href="#contact" class="btn-secondary scroll-btn" data-scroll="contact">Free Consultation</a>
+    </div>
+  </div>
+
+  <!-- Interactive Browser Visual — decorative -->
+  <div class="hero-visual" aria-hidden="true">
+    <div style="position:relative;">
+      <div class="hero-browser" id="heroBrowser">
+        <div class="browser-chrome">
+          <div class="b-dot"></div><div class="b-dot"></div><div class="b-dot"></div>
+          <div class="browser-url" id="browserUrl">yourclientsite.com</div>
+        </div>
+        <div class="browser-screen" id="browserScreen">
+          <div class="bs-nav">
+            <div class="bs-logo"></div>
+            <div class="bs-nav-links">
+              <div class="bs-nav-link"></div>
+              <div class="bs-nav-link"></div>
+              <div class="bs-nav-link"></div>
+            </div>
+            <div class="bs-cta-sm"></div>
+          </div>
+          <div class="bs-hero">
+            <div class="bs-eyebrow"></div>
+            <div class="bs-h1"></div>
+            <div class="bs-h1b"></div>
+            <div class="bs-body-line"></div>
+            <div class="bs-body-line short"></div>
+            <div class="bs-body-line" style="width:40%"></div>
+            <div class="bs-btns">
+              <div class="bs-btn-p"></div>
+              <div class="bs-btn-s"></div>
+            </div>
+          </div>
+          <div class="bs-cards">
+            <div class="bs-card">
+              <div class="bs-card-price"></div>
+              <div class="bs-card-line"></div>
+              <div class="bs-card-line short"></div>
+              <div class="bs-card-line" style="width:50%"></div>
+            </div>
+            <div class="bs-card">
+              <div class="bs-card-price"></div>
+              <div class="bs-card-line"></div>
+              <div class="bs-card-line short"></div>
+              <div class="bs-card-line" style="width:50%"></div>
+            </div>
+            <div class="bs-card">
+              <div class="bs-card-price"></div>
+              <div class="bs-card-line"></div>
+              <div class="bs-card-line short"></div>
+              <div class="bs-card-line" style="width:50%"></div>
+            </div>
+          </div>
+          <div class="bs-cursor" id="bsCursor" style="top:60px; left:80px;"></div>
+        </div>
+      </div>
+
+      <!-- Mobile phone beside the browser -->
+      <div class="hero-mobile-strip">
+        <div class="mobile-phone">
+          <div class="mp-notch"><div class="mp-notch-pill"></div></div>
+          <div class="mp-screen">
+            <div class="mp-bar accent"></div>
+            <div class="mp-bar"></div>
+            <div class="mp-bar thin"></div>
+            <div class="mp-bar thin" style="width:75%"></div>
+            <div class="mp-grid">
+              <div class="mp-cell"></div>
+              <div class="mp-cell"></div>
+              <div class="mp-cell"></div>
+              <div class="mp-cell"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-badge">
+      <span class="stat-num">$199</span>
+      <span class="stat-label">Starting Price</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"></div>
+
+<!-- ── ABOUT ── -->
+<section id="about" aria-labelledby="about-heading">
+  <div class="about-windows reveal-left">
+    <!-- Window 1: Full services site (tall left column) — decorative -->
+    <div class="win-card tall" aria-hidden="true">
+      <div class="win-chrome">
+        <div class="wc-dot"></div><div class="wc-dot"></div><div class="wc-dot"></div>
+        <div class="wc-url">servicessite.com</div>
+      </div>
+      <div class="win-screen">
+        <div class="ws-services">
+          <div class="ws-nav"></div>
+          <div class="ws-hero-block">
+            <div class="ws-h"></div>
+            <div class="ws-h gold"></div>
+            <div class="ws-l"></div>
+            <div class="ws-l short"></div>
+            <div class="ws-btn-sm"></div>
+          </div>
+          <div class="ws-cards-row">
+            <div class="ws-mini-card"><div class="ws-icon"></div><div class="ws-label"></div><div class="ws-label sm"></div><div class="ws-label sm"></div></div>
+            <div class="ws-mini-card"><div class="ws-icon"></div><div class="ws-label"></div><div class="ws-label sm"></div><div class="ws-label sm"></div></div>
+            <div class="ws-mini-card"><div class="ws-icon"></div><div class="ws-label"></div><div class="ws-label sm"></div><div class="ws-label sm"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Window 2: Mobile responsive preview — decorative -->
+    <div class="win-card" aria-hidden="true">
+      <div class="win-chrome">
+        <div class="wc-dot"></div><div class="wc-dot"></div><div class="wc-dot"></div>
+        <div class="wc-url">mobile-ready.com</div>
+      </div>
+      <div class="win-screen">
+        <div class="ws-mobile">
+          <div>
+            <div class="ws-phone">
+              <div class="ws-phone-head"></div>
+              <div class="ws-phone-body">
+                <div class="ws-pb gold"></div>
+                <div class="ws-pb"></div>
+                <div class="ws-pb sm"></div>
+                <div class="ws-pb-btn"></div>
+              </div>
+            </div>
+            <div class="ws-label-txt">Mobile</div>
+          </div>
+          <div>
+            <div class="ws-tablet">
+              <div class="ws-tablet-head"></div>
+              <div class="ws-tablet-body">
+                <div class="ws-pb gold" style="height:3px; width:90%"></div>
+                <div class="ws-pb" style="height:3px;"></div>
+                <div class="ws-pb sm" style="height:2px;"></div>
+                <div style="display:flex; gap:2px; margin-top:3px;">
+                  <div style="flex:1; height:12px; background:rgba(200,169,110,0.08); border:1px solid rgba(200,169,110,0.12); border-radius:1px;"></div>
+                  <div style="flex:1; height:12px; background:rgba(200,169,110,0.08); border:1px solid rgba(200,169,110,0.12); border-radius:1px;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="ws-label-txt">Tablet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Window 3: SEO & Analytics dashboard — decorative -->
+    <div class="win-card" aria-hidden="true">
+      <div class="win-chrome">
+        <div class="wc-dot"></div><div class="wc-dot"></div><div class="wc-dot"></div>
+        <div class="wc-url">analytics · traffic up 📈</div>
+      </div>
+      <div class="win-screen">
+        <div class="ws-analytics">
+          <div class="ws-an-title"></div>
+          <div class="ws-chart">
+            <div class="ws-bar" style="height:30%"></div>
+            <div class="ws-bar mid" style="height:45%"></div>
+            <div class="ws-bar" style="height:38%"></div>
+            <div class="ws-bar mid" style="height:55%"></div>
+            <div class="ws-bar hi" style="height:70%"></div>
+            <div class="ws-bar hi" style="height:85%"></div>
+            <div class="ws-bar hi" style="height:100%"></div>
+          </div>
+          <div class="ws-stats-row">
+            <div class="ws-stat"><div class="ws-stat-n"></div><div class="ws-stat-l"></div></div>
+            <div class="ws-stat"><div class="ws-stat-n"></div><div class="ws-stat-l"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-text-content reveal-right">
+    <p class="section-eyebrow">Who We Are</p>
+    <h2 class="section-title" id="about-heading">Built for the Businesses of Southeastern Ohio</h2>
+    <p class="section-sub">We believe every small business deserves a professional online presence — without the big-city price tag. Tri County Web Design brings real craftsmanship and personal service to every project, whether you're a solo operator or a growing local brand.</p>
+    <div class="about-features">
+      <div class="feature-item">
+        <div class="feature-icon" aria-hidden="true">🌿</div>
+        <div class="feature-text">
+          <h3>Local Roots, Broad Reach</h3>
+          <p>We're proud to serve businesses across the Tri-County region of Southeastern Ohio and beyond.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon" aria-hidden="true">💰</div>
+        <div class="feature-text">
+          <h3>Honest, Affordable Pricing</h3>
+          <p>Transparent packages starting at just $199 — no hidden fees, no surprises.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon" aria-hidden="true">📱</div>
+        <div class="feature-text">
+          <h3>Mobile-First by Default</h3>
+          <p>Every site we build looks and performs beautifully on any device.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon" aria-hidden="true">🤝</div>
+        <div class="feature-text">
+          <h3>Personal Service</h3>
+          <p>You work directly with us — no middlemen, no impersonal agencies.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"></div>
+
+<!-- ── PACKAGES ── -->
+<section id="packages" aria-labelledby="packages-heading">
+  <div class="packages-header reveal">
+    <p class="section-eyebrow">Pricing</p>
+    <h2 class="section-title" id="packages-heading">Packages for Every Business</h2>
+    <p class="section-sub" style="margin:0 auto;">From your first online presence to a fully custom luxury website — there's a plan built for where you are today.</p>
+  </div>
+
+  <div class="packages-grid">
+    <div class="pkg-card reveal" style="transition-delay:0.05s">
+      <div class="pkg-name">Basic Package</div>
+      <div class="pkg-price">$199</div>
+      <div class="pkg-tagline">Perfect for small businesses wanting a quick online presence.</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>Pre-made website template</li>
+        <li>Color &amp; text customization</li>
+        <li>Mobile-friendly layout</li>
+        <li>1–3 pages</li>
+        <li>Contact form</li>
+        <li class="note">No custom layouts or animations</li>
+      </ul>
+      <button class="btn-pkg" onclick="scrollToSection('contact')" aria-label="Get started with Basic Package">Get Started →</button>
+    </div>
+
+    <div class="pkg-card reveal" style="transition-delay:0.1s">
+      <div class="pkg-name">Animated Presets</div>
+      <div class="pkg-price">$399</div>
+      <div class="pkg-tagline">A modern, eye-catching version of our preset websites.</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>Professionally designed template</li>
+        <li>Scroll animations &amp; transitions</li>
+        <li>Color &amp; content customization</li>
+        <li>Mobile optimization</li>
+        <li>Up to 5 pages</li>
+        <li>Contact form + social links</li>
+      </ul>
+      <button class="btn-pkg" onclick="scrollToSection('contact')" aria-label="Get started with Animated Presets">Get Started →</button>
+    </div>
+
+    <div class="pkg-card featured reveal" style="transition-delay:0.15s">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-name">Business Growth</div>
+      <div class="pkg-price">$699</div>
+      <div class="pkg-tagline">A polished, branded look for growing businesses.</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>Semi-custom website design</li>
+        <li>Custom fonts &amp; branding colors</li>
+        <li>Advanced animations</li>
+        <li>Up to 7 pages</li>
+        <li>Image gallery / services section</li>
+        <li>Basic SEO setup</li>
+        <li>Mobile &amp; tablet optimization</li>
+        <li>Performance optimization</li>
+      </ul>
+      <button class="btn-pkg primary-pkg" onclick="scrollToSection('contact')" aria-label="Get started with Business Growth package">Get Started →</button>
+    </div>
+  </div>
+
+  <div class="packages-row2">
+    <div class="pkg-card reveal" style="transition-delay:0.2s">
+      <div class="pkg-name">Custom Website</div>
+      <div class="pkg-price">$1,200</div>
+      <div class="pkg-tagline">A completely custom website built for your brand.</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>Fully custom website design</li>
+        <li>Unique layout tailored to your brand</li>
+        <li>Custom pages &amp; graphics</li>
+        <li>Up to 10 pages</li>
+        <li>Interactive sections</li>
+        <li>SEO optimization</li>
+        <li>Performance optimization</li>
+        <li>Revisions included</li>
+      </ul>
+      <button class="btn-pkg" onclick="scrollToSection('contact')" aria-label="Get started with Custom Website">Get Started →</button>
+    </div>
+
+    <div class="pkg-card reveal" style="transition-delay:0.25s; background: linear-gradient(135deg, rgba(184,92,56,0.08), rgba(200,169,110,0.04)); border-color: rgba(184,92,56,0.3);">
+      <div class="pkg-badge" style="background: var(--rust);">Premium</div>
+      <div class="pkg-name" style="color:var(--rust)">Deluxe Premium</div>
+      <div class="pkg-price">$2,500<span style="font-size:0.8rem; color:rgba(245,240,232,0.4)"> +</span></div>
+      <div class="pkg-tagline">Our highest-end package for a truly premium online presence.</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>Fully custom luxury website</li>
+        <li>Advanced animations &amp; effects</li>
+        <li>Custom branding integration</li>
+        <li>Booking systems &amp; custom forms</li>
+        <li>E-commerce capabilities</li>
+        <li>Full SEO optimization</li>
+        <li>Unlimited revisions</li>
+        <li>Priority support &amp; consultation</li>
+      </ul>
+      <button class="btn-pkg" style="border-color:rgba(184,92,56,0.4); color:var(--rust)" onclick="scrollToSection('contact')" aria-label="Inquire about Deluxe Premium package">Inquire Now →</button>
+    </div>
+  </div>
+
+  <div class="reveal" style="text-align:center; margin-top:3.5rem;">
+    <p class="section-eyebrow" style="justify-content:center;"><span></span>Optional Add-Ons</p>
+    <div class="addons-grid">
+      <div class="addon-item">
+        <div class="addon-icon" aria-hidden="true">📄</div>
+        <div class="addon-name">Extra Pages</div>
+        <div class="addon-price">$40 / page</div>
+      </div>
+      <div class="addon-item">
+        <div class="addon-icon" aria-hidden="true">✏️</div>
+        <div class="addon-name">Logo Design</div>
+        <div class="addon-price">Starting at $100</div>
+      </div>
+      <div class="addon-item">
+        <div class="addon-icon" aria-hidden="true">🌐</div>
+        <div class="addon-name">Domain Setup</div>
+        <div class="addon-price">$25</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"></div>
+
+<!-- ── TEMPLATES ── -->
+<section id="templates" aria-labelledby="templates-heading">
+  <div class="templates-header reveal">
+    <p class="section-eyebrow">Browse Designs</p>
+    <h2 class="section-title" id="templates-heading">Template Gallery</h2>
+    <p class="section-sub" style="margin:0.5rem auto 0;">Tap any template to expand it and preview the design. Each one is mobile-optimized and fully customized to your brand before launch.</p>
+  </div>
+
+  <div class="templates-accordion reveal">
+
+    <div class="tpl-accord-item" id="tpl-1">
+      <div class="tpl-accord-header" onclick="toggleTemplate('tpl-1')" role="button" tabindex="0" aria-expanded="false" aria-controls="tpl-1-body">
+        <div class="tpl-accord-num" aria-hidden="true">01</div>
+        <div class="tpl-accord-info">
+          <div class="tpl-accord-name">Clean &amp; Minimal</div>
+          <div class="tpl-accord-cat">Service Business</div>
+        </div>
+        <div class="tpl-accord-tags" aria-hidden="true">
+          <span class="tpl-tag-sm">3 Pages</span>
+          <span class="tpl-tag-sm">Contact Form</span>
+          <span class="tpl-tag-sm">Mobile Ready</span>
+        </div>
+        <div class="tpl-accord-toggle" aria-hidden="true">+</div>
+      </div>
+      <div class="tpl-accord-body" id="tpl-1-body">
+        <div class="tpl-accord-body-inner">
+          <div class="tpl-mini-browser" aria-hidden="true">
+            <div class="tpl-mini-chrome"><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-url">template-1.tricountywebdesign.com</div></div>
+            <div class="tpl-mini-screen style-minimal">
+              <div class="tpl-screen-fill">
+                <div class="tpl-sf-bar" style="background:rgba(26,46,26,0.1); width:100%"></div>
+                <div style="display:flex; gap:8px; flex:1; margin-top:4px;">
+                  <div style="flex:1; display:flex; flex-direction:column; gap:5px; justify-content:center;">
+                    <div class="tpl-sf-bar" style="background:rgba(26,46,26,0.25); height:12px; width:80%"></div>
+                    <div class="tpl-sf-bar" style="background:rgba(26,46,26,0.12); width:60%"></div>
+                    <div class="tpl-sf-bar" style="background:rgba(26,46,26,0.08); width:45%"></div>
+                    <div style="height:14px; width:50px; background:#1a2e1a; border-radius:2px; margin-top:4px;"></div>
+                  </div>
+                  <div style="width:60px; background:rgba(26,46,26,0.1); border-radius:3px;"></div>
+                </div>
+                <div style="display:flex; gap:5px; margin-top:6px;">
+                  <div style="flex:1; height:22px; background:rgba(26,46,26,0.06); border-radius:2px;"></div>
+                  <div style="flex:1; height:22px; background:rgba(26,46,26,0.06); border-radius:2px;"></div>
+                  <div style="flex:1; height:22px; background:rgba(26,46,26,0.06); border-radius:2px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tpl-accord-detail">
+            <div class="tpl-accord-desc">A light, professional design perfect for service-based businesses, consultants, or anyone who wants a clean, trustworthy look. Simple layout with clear calls-to-action.</div>
+            <div class="tpl-accord-tags-full"><span class="tpl-tag">3 Pages</span><span class="tpl-tag">Contact Form</span><span class="tpl-tag">Mobile Ready</span><span class="tpl-tag">Light Theme</span></div>
+            <a href="/clean-minimal" target="_blank" rel="noopener" class="btn-tpl-link">Preview Template ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpl-accord-item" id="tpl-2">
+      <div class="tpl-accord-header" onclick="toggleTemplate('tpl-2')" role="button" tabindex="0" aria-expanded="false" aria-controls="tpl-2-body">
+        <div class="tpl-accord-num" aria-hidden="true">02</div>
+        <div class="tpl-accord-info"><div class="tpl-accord-name">Dark &amp; Animated</div><div class="tpl-accord-cat">Modern Business</div></div>
+        <div class="tpl-accord-tags" aria-hidden="true"><span class="tpl-tag-sm">5 Pages</span><span class="tpl-tag-sm">Animations</span><span class="tpl-tag-sm">Gallery</span></div>
+        <span class="tpl-accord-badge" aria-label="Popular template">Popular</span>
+        <div class="tpl-accord-toggle" aria-hidden="true">+</div>
+      </div>
+      <div class="tpl-accord-body" id="tpl-2-body">
+        <div class="tpl-accord-body-inner">
+          <div class="tpl-mini-browser" aria-hidden="true">
+            <div class="tpl-mini-chrome"><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-url">template-2.tricountywebdesign.com</div></div>
+            <div class="tpl-mini-screen style-dark">
+              <div class="tpl-screen-fill">
+                <div class="tpl-sf-bar" style="background:rgba(200,169,110,0.15); width:100%"></div>
+                <div style="display:flex; flex-direction:column; gap:5px; margin-top:8px; width:70%;">
+                  <div class="tpl-sf-bar" style="background:rgba(200,169,110,0.35); height:9px; width:90%"></div>
+                  <div class="tpl-sf-bar" style="background:rgba(245,240,232,0.1); height:6px; width:70%"></div>
+                </div>
+                <div style="display:flex; gap:5px; margin-top:6px;"><div style="height:13px; width:44px; background:rgba(200,169,110,0.55); border-radius:1px;"></div><div style="height:13px; width:44px; border:1px solid rgba(200,169,110,0.3); border-radius:1px;"></div></div>
+                <div style="display:flex; gap:5px; margin-top:8px; flex:1;"><div style="flex:1; background:rgba(255,255,255,0.03); border:1px solid rgba(200,169,110,0.08); border-radius:3px;"></div><div style="flex:1; background:rgba(255,255,255,0.03); border:1px solid rgba(200,169,110,0.08); border-radius:3px;"></div><div style="flex:1; background:rgba(255,255,255,0.03); border:1px solid rgba(200,169,110,0.08); border-radius:3px;"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tpl-accord-detail">
+            <div class="tpl-accord-desc">Bold dark theme with smooth scroll animations. Great for restaurants, contractors, or any brand that wants to stand out. Includes a featured card grid and gallery.</div>
+            <div class="tpl-accord-tags-full"><span class="tpl-tag">5 Pages</span><span class="tpl-tag">Animations</span><span class="tpl-tag">Gallery</span><span class="tpl-tag">SEO Ready</span><span class="tpl-tag">Dark Theme</span></div>
+            <a href="/dark-animated" target="_blank" rel="noopener" class="btn-tpl-link">Preview Template ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpl-accord-item" id="tpl-3">
+      <div class="tpl-accord-header" onclick="toggleTemplate('tpl-3')" role="button" tabindex="0" aria-expanded="false" aria-controls="tpl-3-body">
+        <div class="tpl-accord-num" aria-hidden="true">03</div>
+        <div class="tpl-accord-info"><div class="tpl-accord-name">Bold &amp; Warm</div><div class="tpl-accord-cat">Retail &amp; Shop</div></div>
+        <div class="tpl-accord-tags" aria-hidden="true"><span class="tpl-tag-sm">5 Pages</span><span class="tpl-tag-sm">Services Grid</span></div>
+        <div class="tpl-accord-toggle" aria-hidden="true">+</div>
+      </div>
+      <div class="tpl-accord-body" id="tpl-3-body">
+        <div class="tpl-accord-body-inner">
+          <div class="tpl-mini-browser" aria-hidden="true">
+            <div class="tpl-mini-chrome"><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-url">template-3.tricountywebdesign.com</div></div>
+            <div class="tpl-mini-screen style-bold">
+              <div class="tpl-screen-fill" style="padding:0; gap:0;">
+                <div style="background:rgba(184,92,56,0.8); height:14px; display:flex; align-items:center; padding:0 8px;"><div style="width:16px; height:6px; background:rgba(245,240,232,0.7); border-radius:1px;"></div></div>
+                <div style="padding:10px 12px; display:flex; flex-direction:column; gap:5px; flex:1;">
+                  <div style="height:18px; background:linear-gradient(90deg,rgba(245,240,232,0.9),rgba(245,240,232,0.5)); border-radius:2px; width:80%;"></div>
+                  <div style="height:5px; background:rgba(245,240,232,0.2); border-radius:1px; width:65%;"></div>
+                  <div style="height:18px; width:55px; background:var(--rust); border-radius:2px; margin-top:4px;"></div>
+                  <div style="display:flex; gap:4px; margin-top:6px; flex:1;"><div style="flex:1; background:rgba(184,92,56,0.12); border:1px solid rgba(184,92,56,0.2); border-radius:3px;"></div><div style="flex:1; background:rgba(184,92,56,0.12); border:1px solid rgba(184,92,56,0.2); border-radius:3px;"></div><div style="flex:1; background:rgba(184,92,56,0.12); border:1px solid rgba(184,92,56,0.2); border-radius:3px;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tpl-accord-detail">
+            <div class="tpl-accord-desc">High-contrast layout with warm rust tones. Ideal for retail shops, food businesses, or anyone who wants strong visual impact and a welcoming feel.</div>
+            <div class="tpl-accord-tags-full"><span class="tpl-tag">5 Pages</span><span class="tpl-tag">Services Grid</span><span class="tpl-tag">Mobile Ready</span><span class="tpl-tag">Warm Theme</span></div>
+            <a href="/bold-warm" target="_blank" rel="noopener" class="btn-tpl-link">Preview Template ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpl-accord-item" id="tpl-4">
+      <div class="tpl-accord-header" onclick="toggleTemplate('tpl-4')" role="button" tabindex="0" aria-expanded="false" aria-controls="tpl-4-body">
+        <div class="tpl-accord-num" aria-hidden="true">04</div>
+        <div class="tpl-accord-info"><div class="tpl-accord-name">Light &amp; Airy</div><div class="tpl-accord-cat">Professional Services</div></div>
+        <div class="tpl-accord-tags" aria-hidden="true"><span class="tpl-tag-sm">4 Pages</span><span class="tpl-tag-sm">Photo Gallery</span></div>
+        <div class="tpl-accord-toggle" aria-hidden="true">+</div>
+      </div>
+      <div class="tpl-accord-body" id="tpl-4-body">
+        <div class="tpl-accord-body-inner">
+          <div class="tpl-mini-browser" aria-hidden="true">
+            <div class="tpl-mini-chrome"><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-url">template-4.tricountywebdesign.com</div></div>
+            <div class="tpl-mini-screen style-clean">
+              <div class="tpl-screen-fill" style="align-items:center;">
+                <div style="width:30px; height:8px; background:rgba(26,46,26,0.25); border-radius:2px; align-self:flex-start;"></div>
+                <div style="width:100%; height:55px; background:linear-gradient(135deg,rgba(61,90,62,0.15),rgba(26,46,26,0.08)); border-radius:4px; margin:4px 0;"></div>
+                <div style="display:flex; gap:5px; width:100%;"><div style="flex:1; padding:5px; background:white; border-radius:3px; box-shadow:0 1px 4px rgba(0,0,0,0.08);"><div style="height:4px; background:rgba(200,169,110,0.5); border-radius:1px; width:60%; margin-bottom:3px;"></div><div style="height:3px; background:rgba(26,46,26,0.12); border-radius:1px;"></div></div><div style="flex:1; padding:5px; background:white; border-radius:3px; box-shadow:0 1px 4px rgba(0,0,0,0.08);"><div style="height:4px; background:rgba(200,169,110,0.5); border-radius:1px; width:60%; margin-bottom:3px;"></div><div style="height:3px; background:rgba(26,46,26,0.12); border-radius:1px;"></div></div><div style="flex:1; padding:5px; background:white; border-radius:3px; box-shadow:0 1px 4px rgba(0,0,0,0.08);"><div style="height:4px; background:rgba(200,169,110,0.5); border-radius:1px; width:60%; margin-bottom:3px;"></div><div style="height:3px; background:rgba(26,46,26,0.12); border-radius:1px;"></div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tpl-accord-detail">
+            <div class="tpl-accord-desc">Bright, open layout with a modern card-based services section. Perfect for salons, wellness businesses, professional offices, or anyone who wants a friendly, approachable look.</div>
+            <div class="tpl-accord-tags-full"><span class="tpl-tag">4 Pages</span><span class="tpl-tag">Services Cards</span><span class="tpl-tag">Photo Gallery</span><span class="tpl-tag">Light Theme</span></div>
+            <a href="/light-airy" target="_blank" rel="noopener" class="btn-tpl-link">Preview Template ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpl-accord-item" id="tpl-5">
+      <div class="tpl-accord-header" onclick="toggleTemplate('tpl-5')" role="button" tabindex="0" aria-expanded="false" aria-controls="tpl-5-body">
+        <div class="tpl-accord-num" aria-hidden="true">05</div>
+        <div class="tpl-accord-info"><div class="tpl-accord-name">Earthy &amp; Rugged</div><div class="tpl-accord-cat">Outdoor &amp; Trade</div></div>
+        <div class="tpl-accord-tags" aria-hidden="true"><span class="tpl-tag-sm">5 Pages</span><span class="tpl-tag-sm">Quote Form</span></div>
+        <div class="tpl-accord-toggle" aria-hidden="true">+</div>
+      </div>
+      <div class="tpl-accord-body" id="tpl-5-body">
+        <div class="tpl-accord-body-inner">
+          <div class="tpl-mini-browser" aria-hidden="true">
+            <div class="tpl-mini-chrome"><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-url">template-5.tricountywebdesign.com</div></div>
+            <div class="tpl-mini-screen style-nature">
+              <div class="tpl-screen-fill">
+                <div style="height:8px; width:50px; background:rgba(107,143,113,0.5); border-radius:10px;"></div>
+                <div style="height:14px; width:80%; background:rgba(245,240,232,0.12); border-radius:2px; margin-top:2px;"></div>
+                <div style="height:14px; width:60%; background:rgba(200,169,110,0.25); border-radius:2px;"></div>
+                <div style="height:4px; background:rgba(245,240,232,0.06); border-radius:1px; width:70%; margin-top:2px;"></div>
+                <div style="display:flex; gap:4px; margin-top:8px; flex:1;"><div style="flex:1; background:rgba(61,90,62,0.25); border:1px solid rgba(107,143,113,0.15); border-radius:3px;"></div><div style="flex:1; background:rgba(61,90,62,0.25); border:1px solid rgba(107,143,113,0.15); border-radius:3px;"></div><div style="flex:1; background:rgba(61,90,62,0.25); border:1px solid rgba(107,143,113,0.15); border-radius:3px;"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tpl-accord-detail">
+            <div class="tpl-accord-desc">Deep greens and natural tones built for landscapers, contractors, farms, and outdoor businesses rooted in the land. Includes a project gallery and quote request form.</div>
+            <div class="tpl-accord-tags-full"><span class="tpl-tag">5 Pages</span><span class="tpl-tag">Project Gallery</span><span class="tpl-tag">Quote Form</span><span class="tpl-tag">Dark Theme</span></div>
+            <a href="/earthy-rugged" target="_blank" rel="noopener" class="btn-tpl-link">Preview Template ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpl-accord-item" id="tpl-6">
+      <div class="tpl-accord-header" onclick="toggleTemplate('tpl-6')" role="button" tabindex="0" aria-expanded="false" aria-controls="tpl-6-body">
+        <div class="tpl-accord-num" aria-hidden="true">06</div>
+        <div class="tpl-accord-info"><div class="tpl-accord-name">Gold &amp; Refined</div><div class="tpl-accord-cat">Premium &amp; Luxury</div></div>
+        <div class="tpl-accord-tags" aria-hidden="true"><span class="tpl-tag-sm">7 Pages</span><span class="tpl-tag-sm">Booking</span><span class="tpl-tag-sm">Full SEO</span></div>
+        <span class="tpl-accord-badge premium" aria-label="Premium template">Premium</span>
+        <div class="tpl-accord-toggle" aria-hidden="true">+</div>
+      </div>
+      <div class="tpl-accord-body" id="tpl-6-body">
+        <div class="tpl-accord-body-inner">
+          <div class="tpl-mini-browser" aria-hidden="true">
+            <div class="tpl-mini-chrome"><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-url">template-6.tricountywebdesign.com</div></div>
+            <div class="tpl-mini-screen style-luxury">
+              <div class="tpl-screen-fill" style="align-items:center;">
+                <div style="width:30px; height:1px; background:rgba(200,169,110,0.6); margin:4px auto;"></div>
+                <div style="height:11px; width:70%; background:rgba(200,169,110,0.2); border-radius:1px;"></div>
+                <div style="height:6px; width:45%; background:rgba(200,169,110,0.1); border-radius:1px; margin-top:3px;"></div>
+                <div style="height:13px; width:60px; border:1px solid rgba(200,169,110,0.4); border-radius:1px; margin-top:6px;"></div>
+                <div style="display:flex; gap:4px; width:100%; margin-top:8px; flex:1;"><div style="flex:1; background:rgba(200,169,110,0.05); border:1px solid rgba(200,169,110,0.08); border-radius:2px;"></div><div style="flex:1; background:rgba(200,169,110,0.05); border:1px solid rgba(200,169,110,0.08); border-radius:2px;"></div><div style="flex:1; background:rgba(200,169,110,0.05); border:1px solid rgba(200,169,110,0.08); border-radius:2px;"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tpl-accord-detail">
+            <div class="tpl-accord-desc">An elegant, upscale design with gold accents and refined typography. Built for high-end brands, realtors, event venues, or boutique businesses that demand premium presentation.</div>
+            <div class="tpl-accord-tags-full"><span class="tpl-tag">7 Pages</span><span class="tpl-tag">Booking</span><span class="tpl-tag">Full SEO</span><span class="tpl-tag">Premium</span><span class="tpl-tag">Dark Theme</span></div>
+            <a href="/gold-refined" target="_blank" rel="noopener" class="btn-tpl-link">Preview Template ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpl-accord-item" id="tpl-7">
+      <div class="tpl-accord-header" onclick="toggleTemplate('tpl-7')" role="button" tabindex="0" aria-expanded="false" aria-controls="tpl-7-body">
+        <div class="tpl-accord-num" aria-hidden="true">07</div>
+        <div class="tpl-accord-info"><div class="tpl-accord-name">Photography Portfolio</div><div class="tpl-accord-cat">Creative &amp; Portfolio</div></div>
+        <div class="tpl-accord-tags" aria-hidden="true"><span class="tpl-tag-sm">5 Pages</span><span class="tpl-tag-sm">Full Gallery</span></div>
+        <div class="tpl-accord-toggle" aria-hidden="true">+</div>
+      </div>
+      <div class="tpl-accord-body" id="tpl-7-body">
+        <div class="tpl-accord-body-inner">
+          <div class="tpl-mini-browser" aria-hidden="true">
+            <div class="tpl-mini-chrome"><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-url">template-7.tricountywebdesign.com</div></div>
+            <div class="tpl-mini-screen style-photo">
+              <div class="tpl-screen-fill">
+                <div style="display:flex; justify-content:space-between; align-items:center; height:10px;"><div style="height:6px; width:35px; background:rgba(245,240,232,0.15); border-radius:1px;"></div><div style="display:flex; gap:4px;"><div style="height:4px; width:14px; background:rgba(245,240,232,0.1); border-radius:1px;"></div><div style="height:4px; width:14px; background:rgba(245,240,232,0.1); border-radius:1px;"></div><div style="height:4px; width:14px; background:rgba(245,240,232,0.1); border-radius:1px;"></div></div></div>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:3px; flex:1; margin-top:6px;"><div style="background:rgba(245,240,232,0.07); border-radius:2px; grid-row:span 2;"></div><div style="background:rgba(245,240,232,0.05); border-radius:2px;"></div><div style="background:rgba(245,240,232,0.09); border-radius:2px;"></div><div style="background:rgba(245,240,232,0.06); border-radius:2px;"></div><div style="background:rgba(245,240,232,0.08); border-radius:2px;"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tpl-accord-detail">
+            <div class="tpl-accord-desc">A stunning masonry gallery layout built for photographers, artists, and creatives. Showcase your work beautifully with a full-screen portfolio grid, about page, and booking inquiry form.</div>
+            <div class="tpl-accord-tags-full"><span class="tpl-tag">5 Pages</span><span class="tpl-tag">Masonry Gallery</span><span class="tpl-tag">Booking Form</span><span class="tpl-tag">Dark Theme</span></div>
+            <a href="/photography-portfolio" target="_blank" rel="noopener" class="btn-tpl-link">Preview Template ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpl-accord-item" id="tpl-8">
+      <div class="tpl-accord-header" onclick="toggleTemplate('tpl-8')" role="button" tabindex="0" aria-expanded="false" aria-controls="tpl-8-body">
+        <div class="tpl-accord-num" aria-hidden="true">08</div>
+        <div class="tpl-accord-info"><div class="tpl-accord-name">Auto &amp; Mechanic</div><div class="tpl-accord-cat">Automotive &amp; Trade</div></div>
+        <div class="tpl-accord-tags" aria-hidden="true"><span class="tpl-tag-sm">5 Pages</span><span class="tpl-tag-sm">Services List</span></div>
+        <div class="tpl-accord-toggle" aria-hidden="true">+</div>
+      </div>
+      <div class="tpl-accord-body" id="tpl-8-body">
+        <div class="tpl-accord-body-inner">
+          <div class="tpl-mini-browser" aria-hidden="true">
+            <div class="tpl-mini-chrome"><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-url">template-8.tricountywebdesign.com</div></div>
+            <div class="tpl-mini-screen style-auto">
+              <div class="tpl-screen-fill">
+                <div style="height:10px; background:rgba(80,80,140,0.25); display:flex; align-items:center; padding:0 6px;"><div style="height:5px; width:25px; background:rgba(245,240,232,0.2); border-radius:1px;"></div></div>
+                <div style="display:flex; flex-direction:column; gap:4px; padding:6px 0; flex:1;"><div style="height:14px; width:85%; background:rgba(245,240,232,0.12); border-radius:2px;"></div><div style="height:6px; width:60%; background:rgba(100,120,200,0.3); border-radius:1px;"></div><div style="height:13px; width:50px; background:rgba(100,120,200,0.6); border-radius:2px; margin-top:3px;"></div></div>
+                <div style="display:flex; gap:4px;"><div style="flex:1; height:28px; background:rgba(245,240,232,0.04); border:1px solid rgba(100,120,200,0.12); border-radius:3px;"></div><div style="flex:1; height:28px; background:rgba(245,240,232,0.04); border:1px solid rgba(100,120,200,0.12); border-radius:3px;"></div><div style="flex:1; height:28px; background:rgba(245,240,232,0.04); border:1px solid rgba(100,120,200,0.12); border-radius:3px;"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tpl-accord-detail">
+            <div class="tpl-accord-desc">A sharp, no-nonsense design built for auto shops, mechanics, detailers, and tire stores. Includes a services list, hours, a map section, and a call-to-action for estimates.</div>
+            <div class="tpl-accord-tags-full"><span class="tpl-tag">5 Pages</span><span class="tpl-tag">Services List</span><span class="tpl-tag">Map Section</span><span class="tpl-tag">Dark Theme</span></div>
+            <a href="/auto-mechanic" target="_blank" rel="noopener" class="btn-tpl-link">Preview Template ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpl-accord-item" id="tpl-9">
+      <div class="tpl-accord-header" onclick="toggleTemplate('tpl-9')" role="button" tabindex="0" aria-expanded="false" aria-controls="tpl-9-body">
+        <div class="tpl-accord-num" aria-hidden="true">09</div>
+        <div class="tpl-accord-info"><div class="tpl-accord-name">Real Estate</div><div class="tpl-accord-cat">Property &amp; Realty</div></div>
+        <div class="tpl-accord-tags" aria-hidden="true"><span class="tpl-tag-sm">6 Pages</span><span class="tpl-tag-sm">Listings</span></div>
+        <div class="tpl-accord-toggle" aria-hidden="true">+</div>
+      </div>
+      <div class="tpl-accord-body" id="tpl-9-body">
+        <div class="tpl-accord-body-inner">
+          <div class="tpl-mini-browser" aria-hidden="true">
+            <div class="tpl-mini-chrome"><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-url">template-9.tricountywebdesign.com</div></div>
+            <div class="tpl-mini-screen style-realestate">
+              <div class="tpl-screen-fill">
+                <div style="height:10px; background:rgba(245,240,232,0.06); display:flex; align-items:center; padding:0 6px; justify-content:space-between;"><div style="height:5px; width:20px; background:rgba(245,240,232,0.2); border-radius:1px;"></div></div>
+                <div style="height:40px; background:rgba(245,240,232,0.04); border-radius:2px; margin:4px 0; display:flex; align-items:center; padding:0 8px;"><div style="height:8px; width:70%; background:rgba(245,240,232,0.08); border-radius:1px;"></div><div style="height:12px; width:24px; background:rgba(100,160,180,0.5); border-radius:2px; margin-left:auto;"></div></div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; flex:1;"><div style="background:rgba(245,240,232,0.04); border-radius:3px; border:1px solid rgba(100,160,180,0.1); padding:4px;"><div style="height:24px; background:rgba(100,160,180,0.1); border-radius:2px; margin-bottom:3px;"></div><div style="height:4px; background:rgba(245,240,232,0.1); border-radius:1px; width:80%;"></div></div><div style="background:rgba(245,240,232,0.04); border-radius:3px; border:1px solid rgba(100,160,180,0.1); padding:4px;"><div style="height:24px; background:rgba(100,160,180,0.1); border-radius:2px; margin-bottom:3px;"></div><div style="height:4px; background:rgba(245,240,232,0.1); border-radius:1px; width:80%;"></div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tpl-accord-detail">
+            <div class="tpl-accord-desc">A professional real estate presence for agents, brokers, or property managers. Features a listings grid, agent bio, search bar, and contact form for inquiries.</div>
+            <div class="tpl-accord-tags-full"><span class="tpl-tag">6 Pages</span><span class="tpl-tag">Listings Grid</span><span class="tpl-tag">Search Bar</span><span class="tpl-tag">Contact Form</span></div>
+            <a href="/real-estate" target="_blank" rel="noopener" class="btn-tpl-link">Preview Template ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpl-accord-item" id="tpl-10">
+      <div class="tpl-accord-header" onclick="toggleTemplate('tpl-10')" role="button" tabindex="0" aria-expanded="false" aria-controls="tpl-10-body">
+        <div class="tpl-accord-num" aria-hidden="true">10</div>
+        <div class="tpl-accord-info"><div class="tpl-accord-name">Restaurant &amp; Food</div><div class="tpl-accord-cat">Food &amp; Hospitality</div></div>
+        <div class="tpl-accord-tags" aria-hidden="true"><span class="tpl-tag-sm">5 Pages</span><span class="tpl-tag-sm">Menu Section</span></div>
+        <div class="tpl-accord-toggle" aria-hidden="true">+</div>
+      </div>
+      <div class="tpl-accord-body" id="tpl-10-body">
+        <div class="tpl-accord-body-inner">
+          <div class="tpl-mini-browser" aria-hidden="true">
+            <div class="tpl-mini-chrome"><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-url">template-10.tricountywebdesign.com</div></div>
+            <div class="tpl-mini-screen style-food">
+              <div class="tpl-screen-fill">
+                <div style="height:10px; background:rgba(184,92,56,0.2); display:flex; align-items:center; padding:0 6px;"><div style="height:5px; width:20px; background:rgba(245,240,232,0.3); border-radius:1px;"></div></div>
+                <div style="flex:1; display:flex; gap:6px; padding:6px 0;"><div style="display:flex; flex-direction:column; gap:4px; flex:1; justify-content:center;"><div style="height:11px; width:90%; background:rgba(245,240,232,0.15); border-radius:2px;"></div><div style="height:8px; width:70%; background:rgba(200,169,110,0.3); border-radius:2px;"></div><div style="height:13px; width:45px; background:rgba(184,92,56,0.7); border-radius:2px; margin-top:3px;"></div></div><div style="width:55px; background:rgba(184,92,56,0.12); border-radius:3px; border:1px solid rgba(184,92,56,0.2);"></div></div>
+                <div style="display:flex; gap:3px;"><div style="flex:1; height:22px; background:rgba(184,92,56,0.08); border:1px solid rgba(184,92,56,0.15); border-radius:3px;"></div><div style="flex:1; height:22px; background:rgba(184,92,56,0.08); border:1px solid rgba(184,92,56,0.15); border-radius:3px;"></div><div style="flex:1; height:22px; background:rgba(184,92,56,0.08); border:1px solid rgba(184,92,56,0.15); border-radius:3px;"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tpl-accord-detail">
+            <div class="tpl-accord-desc">Rich, appetizing design for restaurants, cafes, food trucks, and catering businesses. Features a menu section, hours, location, and online ordering or reservation link.</div>
+            <div class="tpl-accord-tags-full"><span class="tpl-tag">5 Pages</span><span class="tpl-tag">Menu Section</span><span class="tpl-tag">Hours &amp; Map</span><span class="tpl-tag">Reservation Link</span></div>
+            <a href="/restaurant-food" target="_blank" rel="noopener" class="btn-tpl-link">Preview Template ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpl-accord-item" id="tpl-11">
+      <div class="tpl-accord-header" onclick="toggleTemplate('tpl-11')" role="button" tabindex="0" aria-expanded="false" aria-controls="tpl-11-body">
+        <div class="tpl-accord-num" aria-hidden="true">11</div>
+        <div class="tpl-accord-info"><div class="tpl-accord-name">Healthcare &amp; Wellness</div><div class="tpl-accord-cat">Medical &amp; Health</div></div>
+        <div class="tpl-accord-tags" aria-hidden="true"><span class="tpl-tag-sm">6 Pages</span><span class="tpl-tag-sm">Appointment Form</span></div>
+        <div class="tpl-accord-toggle" aria-hidden="true">+</div>
+      </div>
+      <div class="tpl-accord-body" id="tpl-11-body">
+        <div class="tpl-accord-body-inner">
+          <div class="tpl-mini-browser" aria-hidden="true">
+            <div class="tpl-mini-chrome"><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-url">template-11.tricountywebdesign.com</div></div>
+            <div class="tpl-mini-screen style-medical">
+              <div class="tpl-screen-fill">
+                <div style="height:10px; background:rgba(50,120,180,0.2); display:flex; align-items:center; padding:0 6px;"><div style="height:5px; width:22px; background:rgba(245,240,232,0.25); border-radius:1px;"></div></div>
+                <div style="flex:1; display:flex; gap:6px; padding:4px 0;"><div style="display:flex; flex-direction:column; gap:4px; flex:1; justify-content:center;"><div style="height:9px; width:80%; background:rgba(245,240,232,0.15); border-radius:2px;"></div><div style="height:6px; width:65%; background:rgba(50,160,200,0.35); border-radius:1px;"></div><div style="height:13px; width:55px; background:rgba(50,120,180,0.7); border-radius:2px; margin-top:4px;"></div></div><div style="width:50px; background:rgba(50,120,180,0.08); border-radius:3px; border:1px solid rgba(50,160,200,0.1);"></div></div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px;"><div style="height:20px; background:rgba(50,120,180,0.06); border:1px solid rgba(50,160,200,0.1); border-radius:3px;"></div><div style="height:20px; background:rgba(50,120,180,0.06); border:1px solid rgba(50,160,200,0.1); border-radius:3px;"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tpl-accord-detail">
+            <div class="tpl-accord-desc">A clean, trustworthy design for doctors, dentists, chiropractors, therapists, and wellness businesses. Features service pages, staff bios, patient resources, and an appointment request form.</div>
+            <div class="tpl-accord-tags-full"><span class="tpl-tag">6 Pages</span><span class="tpl-tag">Appointment Form</span><span class="tpl-tag">Staff Bios</span><span class="tpl-tag">Clean Theme</span></div>
+            <a href="/healthcare-wellness" target="_blank" rel="noopener" class="btn-tpl-link">Preview Template ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpl-accord-item" id="tpl-12">
+      <div class="tpl-accord-header" onclick="toggleTemplate('tpl-12')" role="button" tabindex="0" aria-expanded="false" aria-controls="tpl-12-body">
+        <div class="tpl-accord-num" aria-hidden="true">12</div>
+        <div class="tpl-accord-info"><div class="tpl-accord-name">Construction &amp; Trades</div><div class="tpl-accord-cat">Building &amp; Contractors</div></div>
+        <div class="tpl-accord-tags" aria-hidden="true"><span class="tpl-tag-sm">5 Pages</span><span class="tpl-tag-sm">Project Portfolio</span></div>
+        <div class="tpl-accord-toggle" aria-hidden="true">+</div>
+      </div>
+      <div class="tpl-accord-body" id="tpl-12-body">
+        <div class="tpl-accord-body-inner">
+          <div class="tpl-mini-browser" aria-hidden="true">
+            <div class="tpl-mini-chrome"><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-dot"></div><div class="tmb-url">template-12.tricountywebdesign.com</div></div>
+            <div class="tpl-mini-screen style-construction">
+              <div class="tpl-screen-fill">
+                <div style="height:10px; background:rgba(200,160,50,0.18); display:flex; align-items:center; padding:0 6px;"><div style="height:5px; width:22px; background:rgba(245,240,232,0.25); border-radius:1px;"></div></div>
+                <div style="flex:1; display:flex; gap:6px; padding:5px 0;"><div style="display:flex; flex-direction:column; gap:4px; flex:1; justify-content:center;"><div style="height:11px; width:85%; background:rgba(245,240,232,0.14); border-radius:2px;"></div><div style="height:7px; width:65%; background:rgba(200,160,50,0.35); border-radius:1px;"></div><div style="height:14px; width:50px; background:rgba(200,160,50,0.6); border-radius:2px; margin-top:4px;"></div></div><div style="width:52px; background:rgba(200,160,50,0.06); border-radius:3px; border:1px solid rgba(200,160,50,0.1);"></div></div>
+                <div style="display:flex; gap:3px;"><div style="flex:1; height:24px; background:rgba(200,160,50,0.05); border:1px solid rgba(200,160,50,0.1); border-radius:3px;"></div><div style="flex:1; height:24px; background:rgba(200,160,50,0.05); border:1px solid rgba(200,160,50,0.1); border-radius:3px;"></div><div style="flex:1; height:24px; background:rgba(200,160,50,0.05); border:1px solid rgba(200,160,50,0.1); border-radius:3px;"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tpl-accord-detail">
+            <div class="tpl-accord-desc">A rugged, professional design for general contractors, builders, electricians, plumbers, and roofers. Showcases past projects, lists services, and drives calls and estimate requests.</div>
+            <div class="tpl-accord-tags-full"><span class="tpl-tag">5 Pages</span><span class="tpl-tag">Project Portfolio</span><span class="tpl-tag">Estimate Form</span><span class="tpl-tag">Dark Theme</span></div>
+            <a href="/construction-trades" target="_blank" rel="noopener" class="btn-tpl-link">Preview Template ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.templates-accordion -->
+
+  <div class="templates-note reveal">
+    All templates are mobile-optimized and fully customized to your brand before launch.
+    Don't see what you're looking for? <a href="#contact" data-scroll="contact">Reach out</a> — we build fully custom designs too.
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"></div>
+
+<!-- ── PROCESS ── -->
+<section id="process" aria-labelledby="process-heading">
+  <div class="process-wrapper">
+    <div class="reveal-left">
+      <p class="section-eyebrow">How It Works</p>
+      <h2 class="section-title" id="process-heading">From First Call to Live Site</h2>
+      <p class="section-sub">We keep it simple, clear, and stress-free — no tech jargon, no surprises, just great results.</p>
+    </div>
+    <div class="process-steps">
+      <div class="step reveal" style="transition-delay:0.05s">
+        <div class="step-num" aria-hidden="true">01</div>
+        <div class="step-content"><h3>Free Consultation</h3><p>We talk through your goals, your brand, and what you need. No pressure — just a friendly conversation about what's right for your business.</p></div>
+      </div>
+      <div class="step reveal" style="transition-delay:0.1s">
+        <div class="step-num" aria-hidden="true">02</div>
+        <div class="step-content"><h3>Choose Your Package</h3><p>Pick the plan that fits your budget and needs. We'll walk you through every option and help you decide with confidence.</p></div>
+      </div>
+      <div class="step reveal" style="transition-delay:0.15s">
+        <div class="step-num" aria-hidden="true">03</div>
+        <div class="step-content"><h3>Design &amp; Build</h3><p>We get to work crafting your site. You'll see previews along the way, and we'll incorporate your feedback before anything goes live.</p></div>
+      </div>
+      <div class="step reveal" style="transition-delay:0.2s">
+        <div class="step-num" aria-hidden="true">04</div>
+        <div class="step-content"><h3>Review &amp; Revise</h3><p>We fine-tune every detail based on your review. Revisions are included so you get exactly what you envisioned.</p></div>
+      </div>
+      <div class="step reveal" style="transition-delay:0.25s">
+        <div class="step-num" aria-hidden="true">05</div>
+        <div class="step-content"><h3>Launch <span aria-hidden="true">🚀</span></h3><p>Your site goes live and we're there to make sure everything is running perfectly. Then we're just a message away for any future needs.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"></div>
+
+<!-- ── CONTACT ── -->
+<section id="contact" aria-labelledby="contact-heading">
+  <div class="contact-grid">
+    <div class="contact-info reveal-left">
+      <p class="section-eyebrow">Contact Us</p>
+      <h2 class="section-title" id="contact-heading">Let's Build Something Together</h2>
+      <p>Ready to take your business online — or level up your current website? Reach out for a free consultation. There's no commitment, just an honest conversation about what's possible.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">📍</div>
+          <div class="contact-item-text">
+            <span class="contact-item-label">Location</span>
+            <span class="contact-item-val">Southeastern Ohio — Tri-County Region</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">📧</div>
+          <div class="contact-item-text">
+            <span class="contact-item-label">Email</span>
+            <span class="contact-item-val"><a href="mailto:supporttcwd@gmail.com">supporttcwd@gmail.com</a></span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">📞</div>
+          <div class="contact-item-text">
+            <span class="contact-item-label">Phone / Text</span>
+            <span class="contact-item-val"><a href="tel:+17402161697">(740) 216-1697</a></span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">🕐</div>
+          <div class="contact-item-text">
+            <span class="contact-item-label">Response Time</span>
+            <span class="contact-item-val">Within 24 hours</span>
+          </div>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="https://www.facebook.com/people/Tri-County-Web-Design/61590182408773/" class="social-btn" aria-label="Tri County Web Design on Facebook" target="_blank" rel="noopener noreferrer">fb</a>
+        <a href="https://www.instagram.com/tricountywebdesign/" class="social-btn" aria-label="Tri County Web Design on Instagram" target="_blank" rel="noopener noreferrer">ig</a>
+        <a href="mailto:supporttcwd@gmail.com" class="social-btn" aria-label="Email Tri County Web Design">@</a>
+      </div>
+    </div>
+
+    <div class="contact-form reveal-right">
+      <div id="contact-form-wrap">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="fname" name="fname" placeholder="Jane" autocomplete="given-name" required aria-required="true" />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="lname" placeholder="Smith" autocomplete="family-name" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address <span aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" placeholder="jane@yourbusiness.com" autocomplete="email" required aria-required="true" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number (Optional)</label>
+          <input type="tel" id="phone" name="phone" placeholder="(740) 000-0000" autocomplete="tel" />
+        </div>
+        <div class="form-group">
+          <label for="business">Business Name</label>
+          <input type="text" id="business" name="business" placeholder="Your Business Name" autocomplete="organization" />
+        </div>
+        <div class="form-group">
+          <label for="package">Package of Interest</label>
+          <select id="package" name="package">
+            <option value="" disabled selected>Select a package…</option>
+            <option value="basic">Basic Package — $199</option>
+            <option value="animated">Animated Presets — $399</option>
+            <option value="growth">Business Growth — $699</option>
+            <option value="custom">Custom Website — $1,200</option>
+            <option value="deluxe">Deluxe Premium — $2,500+</option>
+            <option value="unsure">Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Tell Us About Your Project <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" placeholder="What kind of website are you looking for? Any specific features, pages, or goals?" required aria-required="true"></textarea>
+        </div>
+        <button class="btn-submit" id="submitBtn" type="button" onclick="submitForm()" aria-label="Send your message to Tri County Web Design">
+          <span id="submitText">Send Message ✦</span>
+          <span id="submitLoader" style="display:none" aria-live="polite">Sending…</span>
+        </button>
+        <p class="form-note">We respond within 24 hours · Free consultation · No commitment required</p>
+      </div>
+      <div id="form-success" role="alert">
+        <div style="font-size:2rem; margin-bottom:0.8rem;" aria-hidden="true">✦</div>
+        <h3>Message Received!</h3>
+        <p>Thanks for reaching out. We'll be in touch within 24 hours to discuss your project.</p>
+        <p style="margin-top:0.5rem; color:var(--sage); font-family:'DM Mono',monospace; font-size:0.75rem;">— Tri County Web Design Team</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main><!-- /#main-content -->
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="/" aria-label="Tri County Web Design — Back to top" style="margin-bottom:0.8rem; display:inline-flex;">
+        <span>Tri County <span>Web Design</span></span>
+      </a>
+      <p>Your one-stop website solution for businesses in Southeastern Ohio and beyond. Affordable. Professional. Personal.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Navigation</h3>
+      <ul role="list">
+        <li><a href="#about" data-scroll="about">About Us</a></li>
+        <li><a href="#packages" data-scroll="packages">Packages</a></li>
+        <li><a href="#templates" data-scroll="templates">Templates</a></li>
+        <li><a href="#process" data-scroll="process">Our Process</a></li>
+        <li><a href="#contact" data-scroll="contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Packages</h3>
+      <ul role="list">
+        <li><a href="#packages" data-scroll="packages">Basic — $199</a></li>
+        <li><a href="#packages" data-scroll="packages">Animated — $399</a></li>
+        <li><a href="#packages" data-scroll="packages">Growth — $699</a></li>
+        <li><a href="#packages" data-scroll="packages">Custom — $1,200</a></li>
+        <li><a href="#packages" data-scroll="packages">Deluxe — $2,500+</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Tri County Web Design · Southeastern Ohio</div>
+    <div class="footer-made">Built with ♥ in Ohio</div>
+  </div>
+</footer>
+
+<a href="#hero" data-scroll="hero" id="back-top" aria-label="Back to top">↑</a>
+
+<script>
+  /* ─── Smooth scroll utility ─── */
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ─── data-scroll links ─── */
+  document.querySelectorAll('[data-scroll]').forEach(el => {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = this.getAttribute('data-scroll');
+      scrollToSection(target);
+      closeMobileMenu();
+    });
+  });
+
+  /* ─── Custom cursor ─── */
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursor-ring');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    if (cursor) { cursor.style.left = mouseX + 'px'; cursor.style.top = mouseY + 'px'; }
+  });
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    if (cursorRing) { cursorRing.style.left = ringX + 'px'; cursorRing.style.top = ringY + 'px'; }
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  /* ─── Animated cursor inside hero browser ─── */
+  const bsCursor = document.getElementById('bsCursor');
+  const cursorPaths = [
+    {top:'60px',left:'80px'}, {top:'90px',left:'160px'}, {top:'140px',left:'200px'},
+    {top:'200px',left:'100px'}, {top:'160px',left:'50px'}, {top:'60px',left:'80px'}
+  ];
+  let cpIdx = 0;
+  function moveBsCursor() {
+    if (!bsCursor) return;
+    cpIdx = (cpIdx + 1) % cursorPaths.length;
+    bsCursor.style.top = cursorPaths[cpIdx].top;
+    bsCursor.style.left = cursorPaths[cpIdx].left;
+    setTimeout(moveBsCursor, 1200);
+  }
+  setTimeout(moveBsCursor, 800);
+
+  /* ─── Scroll events (combined) ─── */
+  const scrollProg = document.getElementById('scrollProgress');
+  const navbar = document.getElementById('navbar');
+  const backTop = document.getElementById('back-top');
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const scrollable = document.body.scrollHeight - window.innerHeight;
+
+    // Progress bar
+    if (scrollProg) {
+      const pct = (scrollY / scrollable) * 100;
+      scrollProg.style.width = pct + '%';
+      scrollProg.setAttribute('aria-valuenow', Math.round(pct));
+    }
+    // Navbar
+    if (navbar) navbar.classList.toggle('scrolled', scrollY > 60);
+    // Back to top
+    if (backTop) backTop.classList.toggle('show', scrollY > 400);
+  }, { passive: true });
+
+  /* ─── Mobile menu ─── */
+  const hamburger = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileOverlay = document.getElementById('mobileOverlay');
+  const mobileClose = document.getElementById('mobileClose');
+
+  function openMobileMenu() {
+    mobileMenu.classList.add('open');
+    mobileOverlay.classList.add('open');
+    hamburger.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    hamburger.setAttribute('aria-expanded', 'true');
+    hamburger.setAttribute('aria-label', 'Close navigation menu');
+    mobileMenu.setAttribute('aria-hidden', 'false');
+    mobileOverlay.setAttribute('aria-hidden', 'false');
+    // Move focus to first link inside menu
+    const firstLink = mobileMenu.querySelector('a, button');
+    if (firstLink) firstLink.focus();
+  }
+
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+    mobileOverlay.classList.remove('open');
+    hamburger.classList.remove('active');
+    document.body.style.overflow = '';
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Open navigation menu');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    mobileOverlay.setAttribute('aria-hidden', 'true');
+  }
+
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
+  });
+  mobileClose.addEventListener('click', closeMobileMenu);
+  mobileOverlay.addEventListener('click', closeMobileMenu);
+
+  // Close menu on Escape key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) closeMobileMenu();
+  });
+
+  /* ─── Scroll reveal ─── */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  /* ─── Template accordion ─── */
+  function toggleTemplate(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    // Close all open items
+    document.querySelectorAll('.tpl-accord-item.open').forEach(el => {
+      el.classList.remove('open');
+      const h = el.querySelector('.tpl-accord-header');
+      if (h) h.setAttribute('aria-expanded', 'false');
+    });
+    // Open the clicked item if it was closed
+    if (!isOpen) {
+      item.classList.add('open');
+      const h = item.querySelector('.tpl-accord-header');
+      if (h) h.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  // Keyboard support for accordion headers
+  document.querySelectorAll('.tpl-accord-header').forEach(header => {
+    header.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const item = this.closest('.tpl-accord-item');
+        if (item) toggleTemplate(item.id);
+      }
+    });
+  });
+
+  /* ─── Formspree Integration ─── */
+  const FORMSPREE_ID = 'xlgvwazz';
+
+  function submitForm() {
+    const fname    = document.getElementById('fname').value.trim();
+    const lname    = document.getElementById('lname').value.trim();
+    const email    = document.getElementById('email').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+    const business = document.getElementById('business').value.trim();
+    const pkg      = document.getElementById('package').value;
+    const message  = document.getElementById('message').value.trim();
+
+    const required = ['fname', 'email', 'message'];
+    let valid = true;
+    required.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) {
+        valid = false;
+        el.style.borderColor = 'var(--rust)';
+        el.style.animation = 'shake 0.3s ease';
+        setTimeout(() => { el.style.animation = ''; el.style.borderColor = ''; }, 600);
+      }
+    });
+    if (!valid) return;
+
+    if (FORMSPREE_ID === 'YOUR_FORM_ID') {
+      alert('⚠️ Form not connected yet.\n\nGo to formspree.io, create a free form, and paste your Form ID into the FORMSPREE_ID variable in the site code.');
+      return;
+    }
+
+    const btn    = document.getElementById('submitBtn');
+    const loader = document.getElementById('submitLoader');
+    const text   = document.getElementById('submitText');
+    btn.disabled = true;
+    text.style.display = 'none';
+    loader.style.display = 'inline';
+
+    const payload = {
+      'First Name':  fname,
+      'Last Name':   lname,
+      'Email':       email,
+      'Phone':       phone || 'Not provided',
+      'Business':    business || 'Not provided',
+      'Package':     pkg || 'Not selected',
+      'Message':     message,
+      '_replyto':    email,
+      '_subject':    `New inquiry from ${fname} ${lname} — Tri County Web Design`
+    };
+
+    fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.ok || data.next) {
+        document.getElementById('contact-form-wrap').style.display = 'none';
+        document.getElementById('form-success').classList.add('show');
+      } else {
+        throw new Error(data.error || 'Submission failed');
+      }
+    })
+    .catch(err => {
+      btn.disabled = false;
+      text.style.display = 'inline';
+      loader.style.display = 'none';
+      alert('Something went wrong sending your message. Please try emailing us directly at supporttcwd@gmail.com');
+      console.error('Formspree error:', err);
+    });
+  }
+
+  /* ─── Shake animation ─── */
+  const shakeStyle = document.createElement('style');
+  shakeStyle.textContent = `@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }`;
+  document.head.appendChild(shakeStyle);
+</script>
+</body>
+</html>

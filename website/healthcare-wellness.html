@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Tri County Web Design">
+<meta property="og:url" content="https://tricountywebdesign.com/healthcare-wellness">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Preview the Healthcare & Wellness website template by Tri County Web Design. Clean, trustworthy design for medical practices and wellness providers in Ohio.">
+<meta property="og:title" content="Healthcare & Wellness Website Template | Tri County Web Design">
+<meta name="description" content="Preview the Healthcare & Wellness website template by Tri County Web Design. Clean, trustworthy design for medical practices and wellness providers in Ohio.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthcare & Wellness Website Template | Tri County Web Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=DM+Mono:ital,wght@0,300;0,400;0,500&display=swap" rel="stylesheet">
+<style>
+/* ==============================
+   CUSTOM PROPERTIES
+============================== */
+:root {
+  --white:      #ffffff;
+  --off-white:  #f8fafc;
+  --gray-50:    #f1f5f9;
+  --gray-100:   #e2e8f0;
+  --gray-200:   #cbd5e1;
+  --gray-400:   #94a3b8;
+  --gray-500:   #64748b;
+  --gray-600:   #475569;
+  --blue:       #2d6a9f;
+  --blue-dark:  #1e4d7a;
+  --teal:       #38a3a5;
+  --teal-dark:  #2a8082;
+  --slate:      #1a2533;
+  --font-body:  'Nunito', sans-serif;
+  --font-mono:  'DM Mono', monospace;
+  --shadow-sm:  0 1px 4px rgba(0,0,0,.07);
+  --shadow-md:  0 4px 18px rgba(0,0,0,.09);
+  --shadow-lg:  0 12px 42px rgba(0,0,0,.11);
+  --shadow-xl:  0 24px 64px rgba(0,0,0,.13);
+  --r-sm: 8px; --r-md: 14px; --r-lg: 24px; --r-xl: 36px; --r-full: 9999px;
+  --ease: 0.3s cubic-bezier(.4,0,.2,1);
+  --nav-h: 70px;
+}
+
+/* ==============================
+   RESET
+============================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:auto}
+body{font-family:var(--font-body);background:var(--white);color:var(--slate);line-height:1.6;overflow-x:hidden}
+body.no-scroll{overflow:hidden}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{font-family:inherit;border:none;background:none;cursor:pointer}
+input,select,textarea{font-family:inherit;cursor:auto}
+img{display:block;max-width:100%}
+
+/* ==============================
+   NOISE OVERLAY
+============================== */
+body::before{
+  content:'';position:fixed;inset:0;z-index:9000;pointer-events:none;opacity:.022;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+}
+
+/* ==============================
+   SCROLL PROGRESS BAR
+============================== */
+#progress-bar{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+  z-index:9001;transition:width .1s linear;
+  border-radius:0 var(--r-full) var(--r-full) 0;
+}
+
+/* ==============================
+   CUSTOM CURSOR  (desktop only)
+============================== */
+@media(pointer:fine){
+  body,body *{cursor:none!important}
+  #cur-dot,#cur-ring{
+    position:fixed;border-radius:50%;pointer-events:none;z-index:9002;
+  }
+  #cur-dot{
+    width:6px;height:6px;background:var(--blue);
+    transform:translate(-50%,-50%);transition:transform .08s;
+  }
+  #cur-ring{
+    width:30px;height:30px;border:1.5px solid var(--teal);opacity:.55;
+    transform:translate(-50%,-50%);
+    transition:width .18s,height .18s,opacity .18s,border-color .18s;
+  }
+  #cur-ring.big{width:46px;height:46px;opacity:.35;border-color:var(--blue)}
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 26px;border-radius:var(--r-full);
+  font-size:.875rem;font-weight:700;
+  border:2px solid transparent;white-space:nowrap;
+  transition:all var(--ease);
+}
+.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 14px rgba(45,106,159,.28)}
+.btn-primary:hover{background:var(--blue-dark);border-color:var(--blue-dark);transform:translateY(-1px);box-shadow:0 6px 22px rgba(45,106,159,.36)}
+.btn-outline{background:transparent;color:var(--blue);border-color:var(--blue)}
+.btn-outline:hover{background:var(--blue);color:#fff;transform:translateY(-1px)}
+.btn-teal{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 4px 14px rgba(56,163,165,.26)}
+.btn-teal:hover{background:var(--teal-dark);border-color:var(--teal-dark);transform:translateY(-1px)}
+
+/* ==============================
+   SECTION SHARED
+============================== */
+.eyebrow{font-family:var(--font-mono);font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.sec-title{font-size:clamp(1.7rem,3.5vw,2.5rem);font-weight:900;color:var(--slate);line-height:1.15;letter-spacing:-.02em;margin-bottom:14px}
+.sec-sub{font-size:.975rem;color:var(--gray-500);line-height:1.75;max-width:560px}
+
+/* Reveal animations */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.d4{transition-delay:.32s}.d5{transition-delay:.40s}.d6{transition-delay:.48s}
+
+/* ==============================
+   NAV
+============================== */
+#nav{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:800;
+  transition:background var(--ease),box-shadow var(--ease),backdrop-filter var(--ease);
+}
+#nav.scrolled{
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(20px) saturate(1.4);
+  -webkit-backdrop-filter:blur(20px) saturate(1.4);
+  box-shadow:0 1px 0 rgba(0,0,0,.07),var(--shadow-md);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;padding:0 24px;height:100%;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo-icon{
+  width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--teal));
+  border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.nav-logo-text{font-size:.875rem;font-weight:800;color:var(--slate);line-height:1.2}
+.nav-logo-text small{display:block;font-size:.65rem;font-weight:500;color:var(--teal);font-family:var(--font-mono);letter-spacing:.05em}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{
+  font-size:.85rem;font-weight:600;color:var(--gray-600);
+  padding:7px 13px;border-radius:var(--r-sm);
+  transition:color var(--ease),background var(--ease);
+}
+.nav-links a:hover{color:var(--blue);background:var(--gray-50)}
+.nav-cta-btn{
+  background:var(--blue)!important;color:#fff!important;
+  padding:8px 18px!important;border-radius:var(--r-full)!important;
+  box-shadow:0 3px 12px rgba(45,106,159,.25);
+}
+.nav-cta-btn:hover{background:var(--blue-dark)!important;transform:translateY(-1px);}
+
+/* Hamburger */
+.hbg{display:none;flex-direction:column;gap:5px;padding:8px;border-radius:var(--r-sm);background:transparent;transition:background var(--ease);z-index:810}
+.hbg:hover{background:var(--gray-50)}
+.hbg span{display:block;width:22px;height:2px;background:var(--slate);border-radius:2px;transition:transform var(--ease),opacity var(--ease)}
+.hbg.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hbg.open span:nth-child(2){opacity:0}
+.hbg.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Mobile menu overlay */
+.mob-menu{
+  display:none;position:fixed;inset:0;z-index:790;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;gap:6px;
+}
+.mob-menu.open{display:flex}
+.mob-menu a{
+  font-size:1.4rem;font-weight:700;color:var(--slate);
+  padding:12px 40px;border-radius:var(--r-md);
+  transition:background var(--ease),color var(--ease);
+}
+.mob-menu a:hover{background:var(--gray-50);color:var(--blue)}
+.mob-cta{margin-top:10px;background:var(--blue)!important;color:#fff!important;border-radius:var(--r-full)!important}
+
+/* ==============================
+   1. HERO
+============================== */
+#hero{
+  min-height:100vh;padding:calc(var(--nav-h) + 56px) 24px 80px;
+  background:linear-gradient(145deg,#fff 0%,var(--off-white) 55%,#edf5fb 100%);
+  position:relative;overflow:hidden;
+}
+#hero::before{
+  content:'';position:absolute;top:-100px;right:-100px;width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle,rgba(56,163,165,.07) 0%,transparent 70%);pointer-events:none;
+}
+#hero::after{
+  content:'';position:absolute;bottom:-80px;left:-80px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(45,106,159,.07) 0%,transparent 70%);pointer-events:none;
+}
+.hero-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:56px;position:relative;z-index:1}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(56,163,165,.11);border:1px solid rgba(56,163,165,.25);
+  color:var(--teal-dark);font-size:.75rem;font-weight:700;
+  font-family:var(--font-mono);letter-spacing:.06em;
+  padding:6px 14px;border-radius:var(--r-full);margin-bottom:22px;width:fit-content;
+}
+.badge-dot{
+  width:7px;height:7px;background:var(--teal);border-radius:50%;
+  animation:pulse-badge 2.2s ease-in-out infinite;
+}
+@keyframes pulse-badge{
+  0%,100%{box-shadow:0 0 0 0 rgba(56,163,165,.55)}
+  50%{box-shadow:0 0 0 6px rgba(56,163,165,0)}
+}
+.hero-h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:900;line-height:1.1;color:var(--slate);letter-spacing:-.02em;margin-bottom:18px}
+.hero-h1 .accent{color:var(--blue)}
+.hero-p{font-size:1rem;color:var(--gray-500);max-width:470px;line-height:1.75;margin-bottom:32px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:28px;margin-top:44px;padding-top:28px;border-top:1px solid var(--gray-100)}
+.stat-num{font-size:1.65rem;font-weight:900;color:var(--slate);line-height:1}
+.stat-lbl{font-size:.7rem;color:var(--gray-400);font-family:var(--font-mono);letter-spacing:.06em;margin-top:3px}
+
+/* Hero image column */
+.hero-img-wrap{position:relative}
+.hero-img-card{border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-xl);position:relative}
+.hero-img-ph{
+  width:100%;aspect-ratio:4/5;
+  background:linear-gradient(145deg,#bedaee,#90c0d8,#6aaed0);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  color:rgba(255,255,255,.65);font-family:var(--font-mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;
+}
+.chip-a{
+  position:absolute;bottom:-16px;left:-20px;background:#fff;border-radius:var(--r-md);
+  padding:13px 18px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:12px;
+}
+.chip-a-icon{
+  width:38px;height:38px;background:linear-gradient(135deg,var(--blue),var(--teal));
+  border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.chip-a strong{display:block;font-size:.82rem;font-weight:800;color:var(--slate)}
+.chip-a span{font-size:.68rem;color:var(--gray-400);font-family:var(--font-mono)}
+.chip-b{
+  position:absolute;top:22px;right:-18px;background:#fff;border-radius:var(--r-md);
+  padding:9px 14px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:7px;
+  font-size:.78rem;
+}
+.stars{color:#f59e0b;letter-spacing:1px}
+
+/* ==============================
+   2. SERVICES
+============================== */
+#services{padding:96px 24px;background:var(--white)}
+.services-inner{max-width:1200px;margin:0 auto}
+.services-hdr{max-width:540px;margin-bottom:52px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc-card{
+  background:var(--white);border:1.5px solid var(--gray-100);border-radius:var(--r-lg);
+  padding:30px 26px;position:relative;overflow:hidden;
+  transition:box-shadow var(--ease),transform var(--ease),border-color var(--ease);
+}
+.svc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--blue));
+  transform:scaleX(0);transform-origin:left;transition:transform .32s ease;
+}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-card:hover{box-shadow:var(--shadow-lg);border-color:transparent;transform:translateY(-3px)}
+.svc-icon{
+  width:50px;height:50px;background:linear-gradient(135deg,rgba(45,106,159,.09),rgba(56,163,165,.09));
+  border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+  transition:background var(--ease);
+}
+.svc-card:hover .svc-icon{background:linear-gradient(135deg,rgba(45,106,159,.16),rgba(56,163,165,.16))}
+.svc-name{font-size:1rem;font-weight:800;color:var(--slate);margin-bottom:7px}
+.svc-desc{font-size:.84rem;color:var(--gray-500);line-height:1.65}
+.svc-lnk{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:.77rem;font-weight:700;color:var(--blue);margin-top:12px;
+  font-family:var(--font-mono);letter-spacing:.03em;transition:gap var(--ease);
+}
+.svc-lnk:hover{gap:9px}
+
+/* ==============================
+   3. TEAM
+============================== */
+#team{padding:96px 24px;background:var(--off-white)}
+.team-inner{max-width:1200px;margin:0 auto}
+.team-hdr{text-align:center;margin-bottom:56px}
+.team-hdr .sec-sub{margin:0 auto}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.team-card{
+  background:var(--white);border:1.5px solid var(--gray-100);border-radius:var(--r-lg);
+  padding:34px 26px;text-align:center;box-shadow:var(--shadow-sm);
+  transition:box-shadow var(--ease),transform var(--ease);
+}
+.team-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.avatar{
+  width:96px;height:96px;border-radius:50%;margin:0 auto 18px;
+  background:linear-gradient(135deg,#c6deee,#94c3d6);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:rgba(45,106,159,.55);overflow:hidden;
+  border:3px solid #fff;box-shadow:0 0 0 2px var(--gray-100),var(--shadow-md);
+  font-family:var(--font-mono);font-size:.5rem;letter-spacing:.05em;
+}
+.prov-name{font-size:1rem;font-weight:800;color:var(--slate);margin-bottom:4px}
+.prov-cred{font-family:var(--font-mono);font-size:.68rem;color:var(--teal-dark);letter-spacing:.06em;font-weight:500;margin-bottom:7px}
+.prov-spec{font-size:.83rem;color:var(--gray-500);margin-bottom:18px;line-height:1.5}
+.team-div{width:36px;height:2px;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:2px;margin:0 auto 18px}
+
+/* ==============================
+   4. RESOURCES
+============================== */
+#resources{padding:96px 24px;background:var(--gray-50)}
+.res-inner{max-width:1200px;margin:0 auto}
+.res-hdr{text-align:center;margin-bottom:56px}
+.res-hdr .sec-sub{margin:0 auto}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.faq-ttl{font-size:1.1rem;font-weight:800;color:var(--slate);margin-bottom:20px}
+.faq-item{border:1.5px solid var(--gray-100);border-radius:var(--r-md);margin-bottom:9px;background:#fff;overflow:hidden;transition:box-shadow var(--ease)}
+.faq-item:hover{box-shadow:var(--shadow-sm)}
+.faq-q{
+  width:100%;text-align:left;padding:17px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:.875rem;font-weight:700;color:var(--slate);
+  background:transparent;transition:background var(--ease),color var(--ease);
+}
+.faq-q:hover{background:var(--gray-50);color:var(--blue)}
+.faq-q.active{color:var(--blue);background:rgba(45,106,159,.03)}
+.faq-chevron{flex-shrink:0;color:var(--gray-400);transition:transform .3s ease,color .2s}
+.faq-q.active .faq-chevron{transform:rotate(180deg);color:var(--blue)}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .38s cubic-bezier(.4,0,.2,1),padding .28s;
+  padding:0 18px;font-size:.85rem;color:var(--gray-500);line-height:1.7;
+}
+.faq-a.open{max-height:260px;padding:0 18px 16px}
+.ql-ttl{font-size:1.1rem;font-weight:800;color:var(--slate);margin-bottom:20px}
+.ql-card{
+  display:flex;align-items:center;gap:14px;background:#fff;
+  border:1.5px solid var(--gray-100);border-radius:var(--r-md);
+  padding:16px 18px;margin-bottom:11px;
+  transition:all var(--ease);
+}
+.ql-card:hover{border-color:var(--blue);box-shadow:var(--shadow-md);transform:translateX(4px)}
+.ql-icon{
+  width:42px;height:42px;border-radius:var(--r-sm);flex-shrink:0;
+  background:linear-gradient(135deg,rgba(45,106,159,.09),rgba(56,163,165,.09));
+  display:flex;align-items:center;justify-content:center;
+  transition:background var(--ease);
+}
+.ql-card:hover .ql-icon{background:linear-gradient(135deg,var(--blue),var(--teal))}
+.ql-card:hover .ql-icon svg{stroke:#fff}
+.ql-text strong{display:block;font-size:.875rem;font-weight:700;color:var(--slate)}
+.ql-text span{font-size:.75rem;color:var(--gray-400)}
+.ql-arr{margin-left:auto;color:var(--gray-300);transition:color var(--ease),transform var(--ease)}
+.ql-card:hover .ql-arr{color:var(--blue);transform:translateX(3px)}
+
+/* ==============================
+   5. TESTIMONIALS
+============================== */
+#testimonials{padding:96px 24px;background:var(--white)}
+.test-inner{max-width:1200px;margin:0 auto}
+.test-hdr{text-align:center;margin-bottom:56px}
+.test-hdr .sec-sub{margin:0 auto}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.test-card{
+  background:#fff;border:1.5px solid var(--gray-100);border-radius:var(--r-lg);
+  padding:30px;position:relative;
+  transition:box-shadow var(--ease),transform var(--ease);
+}
+.test-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+.test-card::before{
+  content:'\201C';position:absolute;top:14px;right:22px;
+  font-size:3.8rem;color:var(--gray-100);font-family:Georgia,serif;line-height:1;pointer-events:none;
+}
+.test-stars{display:flex;gap:3px;margin-bottom:14px}
+.test-stars svg{color:#f59e0b}
+.test-quote{font-size:.875rem;color:var(--gray-600);line-height:1.75;margin-bottom:18px;font-style:italic}
+.test-author{display:flex;align-items:center;gap:11px;padding-top:14px;border-top:1px solid var(--gray-100)}
+.auth-av{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,#c6deee,#94c3d6);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:.82rem;color:var(--blue);
+}
+.auth-name{font-size:.85rem;font-weight:700;color:var(--slate)}
+.auth-det{font-size:.72rem;color:var(--gray-400);font-family:var(--font-mono)}
+
+/* ==============================
+   6. APPOINTMENT
+============================== */
+#appointment{padding:96px 24px;background:var(--off-white)}
+.appt-inner{max-width:1200px;margin:0 auto}
+.appt-hdr{text-align:center;margin-bottom:52px}
+.appt-hdr .sec-sub{margin:0 auto}
+.appt-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:44px;align-items:start}
+.office-card{background:#fff;border-radius:var(--r-lg);padding:34px 30px;box-shadow:var(--shadow-md);border:1.5px solid var(--gray-100)}
+.office-ttl{font-size:1.1rem;font-weight:800;color:var(--slate);margin-bottom:22px}
+.o-detail{display:flex;align-items:flex-start;gap:13px;margin-bottom:18px}
+.o-icon{
+  width:34px;height:34px;background:linear-gradient(135deg,rgba(45,106,159,.1),rgba(56,163,165,.1));
+  border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+}
+.o-label{font-family:var(--font-mono);font-size:.65rem;font-weight:500;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.o-val{font-size:.86rem;color:var(--gray-600);line-height:1.5;font-weight:600}
+.o-divider{border:none;border-top:1px solid var(--gray-100);margin:20px 0}
+.ins-lbl{font-family:var(--font-mono);font-size:.65rem;font-weight:500;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.ins-tags{display:flex;flex-wrap:wrap;gap:7px}
+.ins-tag{background:var(--gray-50);border:1px solid var(--gray-100);border-radius:var(--r-full);padding:4px 11px;font-size:.73rem;font-weight:600;color:var(--gray-600)}
+.form-card{background:#fff;border-radius:var(--r-lg);padding:38px 34px;box-shadow:var(--shadow-md);border:1.5px solid var(--gray-100)}
+.form-ttl{font-size:1.1rem;font-weight:800;color:var(--slate);margin-bottom:26px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:.76rem;font-weight:700;color:var(--gray-600);margin-bottom:5px;font-family:var(--font-mono);letter-spacing:.04em}
+.fg label .req{color:var(--teal);margin-left:2px}
+.fc{
+  width:100%;padding:10px 13px;border:1.5px solid var(--gray-200);border-radius:var(--r-sm);
+  font-size:.875rem;color:var(--slate);background:#fff;
+  transition:border-color var(--ease),box-shadow var(--ease);outline:none;-webkit-appearance:none;
+}
+.fc:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,106,159,.11)}
+.fc::placeholder{color:var(--gray-400);font-size:.82rem}
+textarea.fc{resize:vertical;min-height:88px}
+.form-note{font-size:.75rem;color:var(--gray-400);margin-bottom:18px;line-height:1.5}
+.submit-btn{
+  width:100%;padding:14px;background:linear-gradient(135deg,var(--blue),var(--teal));
+  color:#fff;border-radius:var(--r-full);font-size:.9rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 4px 18px rgba(45,106,159,.26);
+  transition:box-shadow var(--ease),transform var(--ease);
+}
+.submit-btn:hover{box-shadow:0 6px 26px rgba(45,106,159,.36);transform:translateY(-1px)}
+/* Success */
+.form-success{display:none;text-align:center;padding:44px 20px}
+.form-success.show{display:block}
+.succ-icon{
+  width:68px;height:68px;background:linear-gradient(135deg,var(--teal),var(--blue));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  margin:0 auto 18px;animation:popIn .4s cubic-bezier(.18,.89,.32,1.28);
+}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.succ-ttl{font-size:1.25rem;font-weight:800;color:var(--slate);margin-bottom:7px}
+.succ-txt{font-size:.875rem;color:var(--gray-500);max-width:320px;margin:0 auto}
+
+/* ==============================
+   FOOTER
+============================== */
+#footer{background:var(--slate);color:rgba(255,255,255,.7);padding:56px 24px 30px}
+.foot-inner{max-width:1200px;margin:0 auto}
+.foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:44px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.foot-brand{font-size:.95rem;font-weight:800;color:#fff;margin-bottom:3px}
+.foot-sub{font-family:var(--font-mono);font-size:.67rem;color:var(--teal);letter-spacing:.06em;margin-bottom:12px}
+.foot-desc{font-size:.81rem;line-height:1.7;max-width:230px;margin-bottom:18px}
+.socials{display:flex;gap:8px}
+.soc-btn{
+  width:34px;height:34px;background:rgba(255,255,255,.07);border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.55);transition:background var(--ease),transform var(--ease),color var(--ease);
+}
+.soc-btn:hover{background:var(--teal);transform:translateY(-2px);color:#fff}
+.foot-col-ttl{font-size:.72rem;font-weight:700;font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.foot-col-lnks{display:flex;flex-direction:column;gap:9px}
+.foot-col-lnks a{font-size:.83rem;color:rgba(255,255,255,.5);transition:color var(--ease)}
+.foot-col-lnks a:hover{color:var(--teal)}
+.foot-bot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.75rem;color:rgba(255,255,255,.32)}
+.foot-credit a{color:var(--teal);font-weight:700;transition:color var(--ease)}
+.foot-credit a:hover{color:#4dbdbe}
+
+/* Back to top */
+#btt{
+  position:fixed;bottom:28px;right:28px;width:44px;height:44px;
+  background:var(--blue);color:#fff;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-lg);opacity:0;transform:translateY(14px);
+  transition:opacity var(--ease),transform var(--ease),background var(--ease);
+  pointer-events:none;z-index:700;
+}
+#btt.show{opacity:1;transform:none;pointer-events:auto}
+#btt:hover{background:var(--blue-dark)}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+@media(max-width:1024px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-top{grid-template-columns:1fr 1fr;gap:30px}
+}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-img-ph{aspect-ratio:16/9}
+  .hero-img-wrap{max-width:440px;margin:0 auto}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .test-grid{grid-template-columns:1fr 1fr}
+  .appt-grid{grid-template-columns:1fr}
+  .res-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  :root{--nav-h:64px}
+  .nav-links{display:none}
+  .hbg{display:flex}
+  .svc-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .test-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr;gap:26px}
+  .foot-bot{flex-direction:column;align-items:flex-start}
+  #btt{bottom:18px;right:18px}
+  .chip-a{left:0}
+  .chip-b{right:0}
+}
+@media(max-width:480px){
+  #hero{padding:calc(var(--nav-h) + 28px) 16px 56px}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{justify-content:center}
+  .form-card{padding:26px 18px}
+}
+</style>
+<link rel="canonical" href="https://tricountywebdesign.com/healthcare-wellness">
+<style>
+
+/* ═══════════════════════════════════════════════════════════════════
+   TCWD PREVIEW BANNER — added by Tri County Web Design build script
+   This thin bar sits above every template so visitors can navigate
+   back to the main site.
+═══════════════════════════════════════════════════════════════════ */
+#tcwd-preview-banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 2147483647;
+  height: 40px;
+  background: #1a2e1a;
+  border-bottom: 1px solid rgba(200,169,110,0.35);
+  display: flex;
+  align-items: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+}
+.tcwd-banner-inner {
+  width: 100%; max-width: 1400px; margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem;
+}
+.tcwd-back-link {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em;
+  color: rgba(245,240,232,0.8);
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  transition: color 0.2s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-back-link:hover { color: #c8a96e; }
+.tcwd-back-link svg { flex-shrink: 0; }
+.tcwd-banner-badge {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(200,169,110,0.75);
+  border: 1px solid rgba(200,169,110,0.3);
+  border-radius: 2px;
+  padding: 0.12rem 0.55rem;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-get-btn {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+  color: #1a2e1a !important;
+  background: #c8a96e;
+  padding: 0.25rem 0.9rem;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-get-btn:hover { background: #dfc089 !important; color: #1a2e1a !important; }
+/* Push the template's own nav below the banner */
+#navbar  { top: 40px !important; }
+#nav     { top: 40px !important; }
+nav#navbar { top: 40px !important; }
+/* Mobile: hide badge label, keep back+CTA */
+@media (max-width: 540px) { .tcwd-banner-badge { display: none; } }
+@media (max-width: 380px) { .tcwd-get-btn { display: none; } }
+
+</style>
+</head>
+<body>
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║  Tri County Web Design — Template Preview Banner    ║
+     ╚══════════════════════════════════════════════════════╝ -->
+<div id="tcwd-preview-banner" role="banner" aria-label="Tri County Web Design navigation">
+  <div class="tcwd-banner-inner">
+    <a href="/" class="tcwd-back-link" aria-label="Back to Tri County Web Design homepage">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M5 12l7-7M5 12l7 7"/>
+      </svg>
+      Tri County Web Design
+    </a>
+    <span class="tcwd-banner-badge">Template Preview</span>
+    <a href="/#contact" class="tcwd-get-btn">Get This Template</a>
+  </div>
+</div>
+
+
+<div id="progress-bar"></div>
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+
+<!-- ===== NAV ===== -->
+<nav id="nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero" data-scroll="hero" aria-label="[CLIENT BUSINESS NAME] Home">
+      <div class="nav-logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <div class="nav-logo-text">[CLIENT BUSINESS NAME]<small>Healthcare &amp; Wellness</small></div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#services" data-scroll="services">Services</a></li>
+      <li><a href="#team" data-scroll="team">Our Team</a></li>
+      <li><a href="#resources" data-scroll="resources">Resources</a></li>
+      <li><a href="#testimonials" data-scroll="testimonials">Reviews</a></li>
+      <li><a href="#appointment" data-scroll="appointment" class="nav-cta-btn">Book Appointment</a></li>
+    </ul>
+    <button class="hbg" id="hbg" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mob-menu" id="mob-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <a href="#services" data-scroll="services" class="mob-lnk">Services</a>
+  <a href="#team" data-scroll="team" class="mob-lnk">Our Team</a>
+  <a href="#resources" data-scroll="resources" class="mob-lnk">Resources</a>
+  <a href="#testimonials" data-scroll="testimonials" class="mob-lnk">Reviews</a>
+  <a href="#appointment" data-scroll="appointment" class="mob-lnk mob-cta">Book Appointment</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge reveal"><span class="badge-dot"></span>Accepting New Patients</div>
+      <h1 class="hero-h1 reveal d1">Your Health,<br>Our <span class="accent">Priority</span></h1>
+      <p class="hero-p reveal d2">[CLIENT BUSINESS NAME] provides compassionate, comprehensive care for your entire family — from routine checkups to specialized treatment.</p>
+      <div class="hero-actions reveal d3">
+        <a href="#appointment" data-scroll="appointment" class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Appointment
+        </a>
+        <a href="#services" data-scroll="services" class="btn btn-outline">Learn More</a>
+      </div>
+      <div class="hero-stats reveal d4">
+        <div><div class="stat-num">2,500+</div><div class="stat-lbl">Patients Served</div></div>
+        <div><div class="stat-num">15+</div><div class="stat-lbl">Years of Care</div></div>
+        <div><div class="stat-num">4.9★</div><div class="stat-lbl">Patient Rating</div></div>
+      </div>
+    </div>
+    <div class="hero-img-wrap reveal d2">
+      <div class="hero-img-card">
+        <div class="hero-img-ph">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>Clinic / Doctor Photo</span>
+        </div>
+      </div>
+      <div class="chip-a">
+        <div class="chip-a-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <div><strong>Board Certified</strong><span>Licensed Providers</span></div>
+      </div>
+      <div class="chip-b">
+        <span class="stars">★★★★★</span>
+        <span style="font-weight:700;color:var(--slate)">5-Star Care</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="services-inner">
+    <div class="services-hdr">
+      <p class="eyebrow reveal">What We Offer</p>
+      <h2 class="sec-title reveal d1">Comprehensive Care<br>Under One Roof</h2>
+      <p class="sec-sub reveal d2">From preventive wellness to specialized treatment, our team delivers a full spectrum of healthcare services.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal d1">
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <div class="svc-name">Primary Care</div>
+        <div class="svc-desc">Comprehensive checkups, chronic disease management, and preventive care for the whole family.</div>
+        <a href="#appointment" data-scroll="appointment" class="svc-lnk">Learn More →</a>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="svc-name">Physical Therapy</div>
+        <div class="svc-desc">Personalized rehabilitation programs to restore mobility, reduce pain, and improve function.</div>
+        <a href="#appointment" data-scroll="appointment" class="svc-lnk">Learn More →</a>
+      </div>
+      <div class="svc-card reveal d3">
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div class="svc-name">Mental Wellness</div>
+        <div class="svc-desc">Compassionate counseling and behavioral health support in a safe, judgment-free space.</div>
+        <a href="#appointment" data-scroll="appointment" class="svc-lnk">Learn More →</a>
+      </div>
+      <div class="svc-card reveal d1">
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="svc-name">Chiropractic Care</div>
+        <div class="svc-desc">Spinal adjustments and musculoskeletal treatments to relieve pain and restore alignment.</div>
+        <a href="#appointment" data-scroll="appointment" class="svc-lnk">Learn More →</a>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div class="svc-name">Pediatric Care</div>
+        <div class="svc-desc">Dedicated, gentle care for infants, children, and teenagers with age-appropriate treatment plans.</div>
+        <a href="#appointment" data-scroll="appointment" class="svc-lnk">Learn More →</a>
+      </div>
+      <div class="svc-card reveal d3">
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div class="svc-name">Diagnostic Services</div>
+        <div class="svc-desc">In-house lab work, imaging referrals, and comprehensive screenings for early detection.</div>
+        <a href="#appointment" data-scroll="appointment" class="svc-lnk">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section id="team">
+  <div class="team-inner">
+    <div class="team-hdr">
+      <p class="eyebrow reveal">The People Behind Your Care</p>
+      <h2 class="sec-title reveal d1">Meet Our Providers</h2>
+      <p class="sec-sub reveal d2">Our board-certified team brings decades of combined expertise and a genuine commitment to your wellbeing.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal d1">
+        <div class="avatar">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span style="font-size:.42rem">Provider Photo</span>
+        </div>
+        <div class="prov-name">Dr. Jane Smith</div>
+        <div class="prov-cred">MD — Board Certified</div>
+        <div class="team-div"></div>
+        <div class="prov-spec">Internal Medicine &amp; Primary Care</div>
+        <a href="#appointment" data-scroll="appointment" class="btn btn-teal" style="font-size:.8rem;padding:9px 20px" aria-label="Schedule with Dr. Jane Smith">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Schedule
+        </a>
+      </div>
+      <div class="team-card reveal d2">
+        <div class="avatar">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span style="font-size:.42rem">Provider Photo</span>
+        </div>
+        <div class="prov-name">Dr. Marcus Lee</div>
+        <div class="prov-cred">DC — Doctor of Chiropractic</div>
+        <div class="team-div"></div>
+        <div class="prov-spec">Chiropractic &amp; Sports Medicine</div>
+        <a href="#appointment" data-scroll="appointment" class="btn btn-teal" style="font-size:.8rem;padding:9px 20px" aria-label="Schedule with Dr. Marcus Lee">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Schedule
+        </a>
+      </div>
+      <div class="team-card reveal d3">
+        <div class="avatar">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span style="font-size:.42rem">Provider Photo</span>
+        </div>
+        <div class="prov-name">Sarah Chen, LPC</div>
+        <div class="prov-cred">LPC — Licensed Counselor</div>
+        <div class="team-div"></div>
+        <div class="prov-spec">Mental Health &amp; Behavioral Wellness</div>
+        <a href="#appointment" data-scroll="appointment" class="btn btn-teal" style="font-size:.8rem;padding:9px 20px" aria-label="Schedule with Sarah Chen">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Schedule
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESOURCES ===== -->
+<section id="resources">
+  <div class="res-inner">
+    <div class="res-hdr">
+      <p class="eyebrow reveal">Here to Help</p>
+      <h2 class="sec-title reveal d1">Patient Resources</h2>
+      <p class="sec-sub reveal d2">Everything you need to prepare for your visit, understand your care, and stay connected to your health.</p>
+    </div>
+    <div class="res-grid">
+      <!-- FAQ -->
+      <div class="reveal d1">
+        <div class="faq-ttl">Frequently Asked Questions</div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            How do I become a new patient?
+            <svg class="faq-chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">You can request an appointment online or call our office. We'll gather your insurance information and send paperwork before your first visit. Most new patients are seen within 1–2 weeks.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            What insurance plans do you accept?
+            <svg class="faq-chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">We accept most major plans including Medicare, Medicaid, BlueCross BlueShield, Aetna, Anthem, UnitedHealthcare, and Humana. Contact our office with questions about your specific plan.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            What should I bring to my first appointment?
+            <svg class="faq-chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">Bring a valid photo ID, insurance card(s), a list of current medications, any relevant medical records or referrals, and completed new patient forms. Please arrive 10 minutes early.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            Do you offer telehealth appointments?
+            <svg class="faq-chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">Yes! We offer secure video telehealth for many appointment types including follow-ups, mental health sessions, and minor illness consultations. Ask about telehealth when scheduling.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            How do I request a prescription refill?
+            <svg class="faq-chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">Refills can be requested through the patient portal, by calling our office, or via pharmacy electronic request. Allow 48–72 hours for processing. Controlled substances require an in-person visit.</div>
+        </div>
+      </div>
+      <!-- Quick Links -->
+      <div class="reveal d2">
+        <div class="ql-ttl">Quick Access</div>
+        <a href="#" class="ql-card">
+          <div class="ql-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="ql-text"><strong>New Patient Forms</strong><span>Download &amp; complete before your visit</span></div>
+          <svg class="ql-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="#" class="ql-card">
+          <div class="ql-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+          <div class="ql-text"><strong>Insurance Information</strong><span>View accepted plans &amp; coverage details</span></div>
+          <svg class="ql-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="#" class="ql-card">
+          <div class="ql-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <div class="ql-text"><strong>Patient Portal</strong><span>Records, test results &amp; secure messaging</span></div>
+          <svg class="ql-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="#" class="ql-card">
+          <div class="ql-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div class="ql-text"><strong>After-Hours &amp; Urgent Care</strong><span>What to do when we're not open</span></div>
+          <svg class="ql-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="#" class="ql-card">
+          <div class="ql-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div class="ql-text"><strong>Good Faith Estimate</strong><span>Your rights under the No Surprises Act</span></div>
+          <svg class="ql-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="test-inner">
+    <div class="test-hdr">
+      <p class="eyebrow reveal">What Patients Say</p>
+      <h2 class="sec-title reveal d1">Real Stories, Real Results</h2>
+      <p class="sec-sub reveal d2">We measure our success by yours. Here's what patients say about their care experience.</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal d1">
+        <div class="test-stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="test-quote">"The whole team made me feel completely at ease. Dr. Smith took the time to listen and explain everything. I've finally found a doctor I truly trust with my family's health."</p>
+        <div class="test-author"><div class="auth-av">M</div><div><div class="auth-name">Michelle R.</div><div class="auth-det">Patient since 2021</div></div></div>
+      </div>
+      <div class="test-card reveal d2">
+        <div class="test-stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="test-quote">"After two months of chiropractic treatment with Dr. Lee, I'm virtually pain-free. I came in barely able to walk and now I'm back to hiking every weekend. Life-changing."</p>
+        <div class="test-author"><div class="auth-av">T</div><div><div class="auth-name">Thomas K.</div><div class="auth-det">Chiropractic Patient</div></div></div>
+      </div>
+      <div class="test-card reveal d3">
+        <div class="test-stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="test-quote">"Seeing Sarah for counseling has been one of the best decisions I've ever made. She's warm, professional, and genuinely invested in helping you grow. Highly recommend."</p>
+        <div class="test-author"><div class="auth-av">A</div><div><div class="auth-name">Amanda S.</div><div class="auth-det">Wellness Patient</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APPOINTMENT ===== -->
+<section id="appointment">
+  <div class="appt-inner">
+    <div class="appt-hdr">
+      <p class="eyebrow reveal">Ready to Get Started?</p>
+      <h2 class="sec-title reveal d1">Request an Appointment</h2>
+      <p class="sec-sub reveal d2">Fill out the form and our team will contact you within one business day to confirm your visit.</p>
+    </div>
+    <div class="appt-grid">
+      <!-- Office Info -->
+      <div class="office-card reveal d1">
+        <div class="office-ttl">Office Information</div>
+        <div class="o-detail">
+          <div class="o-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="o-label">Address</div><div class="o-val">123 Wellness Drive<br>Your City, Ohio 45678</div></div>
+        </div>
+        <div class="o-detail">
+          <div class="o-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><div class="o-label">Phone</div><div class="o-val">(000) 000-0000</div></div>
+        </div>
+        <div class="o-detail">
+          <div class="o-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><div class="o-label">Hours</div><div class="o-val">Mon–Fri: 8:00 AM – 5:30 PM<br>Saturday: 9:00 AM – 1:00 PM<br>Sunday: Closed</div></div>
+        </div>
+        <div class="o-detail">
+          <div class="o-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="o-label">Email</div><div class="o-val">email@yourbusiness.com</div></div>
+        </div>
+        <hr class="o-divider">
+        <div class="ins-lbl">Insurance Accepted</div>
+        <div class="ins-tags">
+          <span class="ins-tag">Medicare</span><span class="ins-tag">Medicaid</span>
+          <span class="ins-tag">BlueCross</span><span class="ins-tag">Aetna</span>
+          <span class="ins-tag">Anthem</span><span class="ins-tag">United</span>
+          <span class="ins-tag">Humana</span><span class="ins-tag">+ More</span>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="form-card reveal d2">
+        <div class="form-ttl">Request Form</div>
+        <div id="form-wrap">
+          <form id="appt-form" novalidate>
+            <div class="form-row">
+              <div class="fg">
+                <label for="f-name">Full Name <span class="req">*</span></label>
+                <input type="text" id="f-name" name="name" class="fc" placeholder="Jane Doe" required autocomplete="name">
+              </div>
+              <div class="fg">
+                <label for="f-dob">Date of Birth <span class="req">*</span></label>
+                <input type="date" id="f-dob" name="dob" class="fc" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="fg">
+                <label for="f-phone">Phone <span class="req">*</span></label>
+                <input type="tel" id="f-phone" name="phone" class="fc" placeholder="(000) 000-0000" required autocomplete="tel">
+              </div>
+              <div class="fg">
+                <label for="f-email">Email <span class="req">*</span></label>
+                <input type="email" id="f-email" name="email" class="fc" placeholder="you@email.com" required autocomplete="email">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="fg">
+                <label for="f-date">Preferred Date</label>
+                <input type="date" id="f-date" name="pref-date" class="fc">
+              </div>
+              <div class="fg">
+                <label for="f-prov">Preferred Provider</label>
+                <select id="f-prov" name="provider" class="fc">
+                  <option value="">No preference</option>
+                  <option>Dr. Jane Smith, MD</option>
+                  <option>Dr. Marcus Lee, DC</option>
+                  <option>Sarah Chen, LPC</option>
+                </select>
+              </div>
+            </div>
+            <div class="fg">
+              <label for="f-reason">Reason for Visit <span class="req">*</span></label>
+              <textarea id="f-reason" name="reason" class="fc" placeholder="Briefly describe your symptoms or reason for visit..." required></textarea>
+            </div>
+            <p class="form-note">By submitting, you agree to be contacted by our office. This is a request — not a confirmed booking.</p>
+            <button type="submit" class="submit-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Send Appointment Request
+            </button>
+          </form>
+        </div>
+        <div class="form-success" id="form-success" role="alert">
+          <div class="succ-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="succ-ttl">Request Received!</div>
+          <p class="succ-txt">Thank you! A member of our team will reach out within one business day to confirm your appointment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">[CLIENT BUSINESS NAME]</div>
+        <div class="foot-sub">Healthcare &amp; Wellness · Your City, Ohio</div>
+        <div class="foot-desc">Compassionate, comprehensive care for your entire family. Accepting new patients throughout Southeastern Ohio.</div>
+        <div class="socials">
+          <a href="https://www.facebook.com/tricountywebdesign" class="soc-btn" aria-label="Facebook" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/tricountywebdesign/" class="soc-btn" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://tricountywebdesign.com" class="soc-btn" aria-label="Website" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </a>
+          <a href="mailto:supporttcwd@gmail.com" class="soc-btn" aria-label="Email" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-col-ttl">Services</div>
+        <ul class="foot-col-lnks">
+          <li><a href="#services" data-scroll="services">Primary Care</a></li>
+          <li><a href="#services" data-scroll="services">Physical Therapy</a></li>
+          <li><a href="#services" data-scroll="services">Mental Wellness</a></li>
+          <li><a href="#services" data-scroll="services">Chiropractic</a></li>
+          <li><a href="#services" data-scroll="services">Pediatric Care</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-col-ttl">Patients</div>
+        <ul class="foot-col-lnks">
+          <li><a href="#">New Patients</a></li>
+          <li><a href="#">Patient Portal</a></li>
+          <li><a href="#">Insurance</a></li>
+          <li><a href="#">Forms</a></li>
+          <li><a href="#appointment" data-scroll="appointment">Book Appointment</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-col-ttl">Contact</div>
+        <ul class="foot-col-lnks">
+          <li><a href="tel:0000000000">(000) 000-0000</a></li>
+          <li><a href="mailto:email@yourbusiness.com">email@yourbusiness.com</a></li>
+          <li><a href="#">123 Wellness Drive</a></li>
+          <li><a href="#">Your City, Ohio</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2025 Tri County Web Design · Southeastern Ohio</span>
+      <span class="foot-credit">Built by <a href="https://tricountywebdesign.com" target="_blank" rel="noopener">Tri County Web Design</a></span>
+    </div>
+  </div>
+</footer>
+
+<button id="btt" aria-label="Back to top">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+(function(){
+  /* --- Cursor (only on pointer:fine devices) --- */
+  var dot  = document.getElementById('cur-dot');
+  var ring = document.getElementById('cur-ring');
+  if(dot && ring && window.matchMedia('(pointer:fine)').matches){
+    var mx=window.innerWidth/2, my=window.innerHeight/2, rx=mx, ry=my;
+    document.addEventListener('mousemove', function(e){ mx=e.clientX; my=e.clientY; });
+    document.addEventListener('mouseover', function(e){
+      var t = e.target;
+      if(t && (t.tagName==='A'||t.tagName==='BUTTON'||t.closest('a')||t.closest('button'))){
+        ring.classList.add('big');
+      } else {
+        ring.classList.remove('big');
+      }
+    });
+    (function anim(){
+      dot.style.left=mx+'px'; dot.style.top=my+'px';
+      rx+=(mx-rx)*0.15; ry+=(my-ry)*0.15;
+      ring.style.left=rx+'px'; ring.style.top=ry+'px';
+      requestAnimationFrame(anim);
+    })();
+  }
+
+  /* --- Scroll Progress --- */
+  var bar = document.getElementById('progress-bar');
+  /* --- Navbar --- */
+  var nav = document.getElementById('nav');
+  /* --- Back to top --- */
+  var btt = document.getElementById('btt');
+
+  function onScroll(){
+    var st = window.scrollY;
+    var dh = document.documentElement.scrollHeight - window.innerHeight;
+    if(bar) bar.style.width = (dh>0 ? (st/dh)*100 : 0)+'%';
+    if(nav) nav.classList.toggle('scrolled', st>20);
+    if(btt) btt.classList.toggle('show', st>400);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* --- Smooth scroll helper --- */
+  function goTo(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 70;
+    var top = el.getBoundingClientRect().top + window.scrollY - navH;
+    window.scrollTo({top:top, behavior:'smooth'});
+  }
+
+  /* --- Scroll links --- */
+  document.querySelectorAll('[data-scroll]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('data-scroll');
+      if(id){
+        e.preventDefault();
+        goTo(id);
+        // close mobile menu
+        document.getElementById('mob-menu').classList.remove('open');
+        document.getElementById('hbg').classList.remove('open');
+        document.getElementById('hbg').setAttribute('aria-expanded','false');
+        document.body.classList.remove('no-scroll');
+      }
+    });
+  });
+
+  /* --- Back to top --- */
+  if(btt) btt.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+
+  /* --- Hamburger --- */
+  var hbg   = document.getElementById('hbg');
+  var mmenu = document.getElementById('mob-menu');
+  if(hbg && mmenu){
+    hbg.addEventListener('click', function(){
+      var open = hbg.classList.toggle('open');
+      hbg.setAttribute('aria-expanded', open);
+      mmenu.classList.toggle('open', open);
+      document.body.classList.toggle('no-scroll', open);
+    });
+  }
+
+  /* --- Scroll Reveal --- */
+  var reveals = document.querySelectorAll('.reveal');
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        obs.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.1,rootMargin:'0px 0px -30px 0px'});
+  reveals.forEach(function(el){ obs.observe(el); });
+
+  /* --- FAQ Accordion --- */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var ans   = btn.nextElementSibling;
+      var isOpen = btn.classList.contains('active');
+      // close all
+      document.querySelectorAll('.faq-q').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-expanded','false');
+        b.nextElementSibling.classList.remove('open');
+      });
+      if(!isOpen){
+        btn.classList.add('active');
+        btn.setAttribute('aria-expanded','true');
+        ans.classList.add('open');
+      }
+    });
+  });
+
+  /* --- Appointment Form --- */
+  var form    = document.getElementById('appt-form');
+  var formWrap= document.getElementById('form-wrap');
+  var success = document.getElementById('form-success');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var valid = true;
+      form.querySelectorAll('[required]').forEach(function(f){
+        if(!f.value.trim()){
+          valid=false;
+          f.style.borderColor='#e53e3e';
+          f.addEventListener('input',function(){ f.style.borderColor=''; },{once:true});
+        }
+      });
+      if(!valid) return;
+      formWrap.style.display='none';
+      success.classList.add('show');
+      goTo('appointment');
+    });
+  }
+
+})();
+</script>
+</body>
+</html>

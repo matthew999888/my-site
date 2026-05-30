@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Tri County Web Design">
+<meta property="og:url" content="https://tricountywebdesign.com/photography-portfolio">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Preview the Photography Portfolio website template by Tri County Web Design. Elegant, gallery-driven design for professional photographers in Southeastern Ohio.">
+<meta property="og:title" content="Photography Portfolio Website Template | Tri County Web Design">
+<meta name="description" content="Preview the Photography Portfolio website template by Tri County Web Design. Elegant, gallery-driven design for professional photographers in Southeastern Ohio.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photography Portfolio Website Template | Tri County Web Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ─── CSS CUSTOM PROPERTIES ─────────────────────────────────── */
+:root {
+  --c-bg:        #0a0a0a;
+  --c-bg2:       #111111;
+  --c-surface:   #1a1a1a;
+  --c-border:    #2a2a2a;
+  --c-white:     #ffffff;
+  --c-white-dim: rgba(255,255,255,0.65);
+  --c-white-faint:rgba(255,255,255,0.08);
+  --c-gold:      #c8a96e;
+  --c-gold-light:#dfc089;
+  --c-gold-dim:  rgba(200,169,110,0.18);
+  --c-overlay:   rgba(10,10,10,0.72);
+
+  --f-display: 'Italiana', serif;
+  --f-body:    'Jost', sans-serif;
+
+  --nav-h: 72px;
+  --radius: 2px;
+  --trans-fast: 0.22s ease;
+  --trans-med:  0.42s cubic-bezier(0.4,0,0.2,1);
+  --trans-slow: 0.72s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ─── RESET & BASE ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: auto; font-size: 16px; }
+body {
+  background: var(--c-bg);
+  color: var(--c-white);
+  font-family: var(--f-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  cursor: none;
+}
+body.loaded { opacity: 1; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { cursor: none; border: none; background: none; font-family: inherit; }
+input, textarea, select { font-family: var(--f-body); font-size: 1rem; color: var(--c-white); }
+
+/* ─── NOISE TEXTURE ──────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* ─── CUSTOM CURSOR ──────────────────────────────────────────── */
+#cursor-dot, #cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+}
+#cursor-dot  { width: 6px; height: 6px; background: var(--c-gold); }
+#cursor-ring {
+  width: 34px; height: 34px;
+  border: 1.5px solid rgba(200,169,110,0.55);
+  transition: transform 0.12s ease, width 0.2s ease, height 0.2s ease, opacity 0.3s;
+}
+body.cursor-hover #cursor-ring { width: 52px; height: 52px; border-color: var(--c-gold); }
+@media (pointer: coarse) {
+  #cursor-dot, #cursor-ring { display: none; }
+  body { cursor: auto; }
+  button, a { cursor: pointer; }
+}
+
+/* ─── SCROLL PROGRESS BAR ────────────────────────────────────── */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c-gold), var(--c-gold-light));
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* ─── NAVBAR ─────────────────────────────────────────────────── */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(1.5rem, 5vw, 3.5rem);
+  transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
+  border-bottom: 1px solid transparent;
+}
+#navbar.scrolled {
+  background: rgba(10,10,10,0.82);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-color: var(--c-border);
+}
+.nav-logo { font-family: var(--f-display); font-size: 1.45rem; letter-spacing: 0.04em; color: var(--c-white); z-index: 10; white-space: nowrap; }
+.nav-logo span { color: var(--c-gold); }
+.nav-links { display: flex; gap: 2.4rem; align-items: center; }
+.nav-links a {
+  font-size: 0.78rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--c-white-dim); transition: color var(--trans-fast); position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1px; background: var(--c-gold); transition: width var(--trans-med);
+}
+.nav-links a:hover { color: var(--c-white); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  font-size: 0.76rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--c-bg) !important; background: var(--c-gold); padding: 0.55rem 1.4rem;
+  border-radius: var(--radius); transition: background var(--trans-fast), transform var(--trans-fast) !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--c-gold-light) !important; transform: translateY(-1px); }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; z-index: 10; padding: 4px; }
+.hamburger span {
+  display: block; width: 26px; height: 1.5px; background: var(--c-white);
+  transition: transform 0.3s ease, opacity 0.3s ease; transform-origin: center;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+#mobile-menu {
+  position: fixed; inset: 0; background: rgba(10,10,10,0.97); z-index: 999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.8rem;
+  opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+}
+#mobile-menu.open { opacity: 1; pointer-events: all; }
+#mobile-menu a { font-family: var(--f-display); font-size: clamp(2rem,7vw,3.2rem); letter-spacing: 0.04em; color: var(--c-white-dim); transition: color var(--trans-fast); }
+#mobile-menu a:hover { color: var(--c-gold); }
+
+@media (max-width: 860px) { .nav-links { display: none; } .hamburger { display: flex; } }
+
+/* ─── IMAGE PLACEHOLDERS ─────────────────────────────────────── */
+.img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem;
+  color: rgba(255,255,255,0.35); font-size: 0.72rem; font-weight: 400;
+  letter-spacing: 0.12em; text-transform: uppercase; font-family: var(--f-body);
+  position: relative; overflow: hidden;
+}
+.img-placeholder svg { opacity: 0.3; }
+.img-placeholder span { opacity: 0.5; }
+
+/* ─── HERO ───────────────────────────────────────────────────── */
+#hero {
+  position: relative; width: 100%; height: 100dvh; min-height: 600px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-bg .img-placeholder { background: linear-gradient(160deg, #1c1610 0%, #0a0a0a 55%, #0d0d12 100%); }
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.2) 40%, rgba(10,10,10,0.7) 80%, rgba(10,10,10,1) 100%);
+  z-index: 1;
+}
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 0 1.5rem; max-width: 860px; }
+.hero-eyebrow {
+  font-size: 0.72rem; font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--c-gold); margin-bottom: 1.4rem;
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+}
+.hero-eyebrow::before, .hero-eyebrow::after { content: ''; display: block; width: 40px; height: 1px; background: var(--c-gold); opacity: 0.55; }
+.hero-title { font-family: var(--f-display); font-size: clamp(3.6rem,9vw,9rem); line-height: 0.95; letter-spacing: 0.01em; color: var(--c-white); margin-bottom: 1.4rem; }
+.hero-title em { font-style: italic; color: var(--c-gold); }
+.hero-subtitle { font-size: clamp(0.85rem,1.8vw,1rem); font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-white-dim); margin-bottom: 3rem; }
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--c-bg); background: var(--c-gold); padding: 1rem 2.4rem; border-radius: var(--radius);
+  transition: background var(--trans-fast), transform var(--trans-fast), box-shadow var(--trans-fast);
+  box-shadow: 0 0 0 0 rgba(200,169,110,0);
+}
+.hero-cta:hover { background: var(--c-gold-light); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(200,169,110,0.22); }
+.hero-cta svg { transition: transform var(--trans-fast); }
+.hero-cta:hover svg { transform: translateX(4px); }
+.hero-scroll-hint { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; color: var(--c-white-dim); font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; }
+.scroll-line { width: 1px; height: 44px; background: linear-gradient(to bottom, transparent, var(--c-gold)); animation: scrollDrop 2s ease infinite; }
+@keyframes scrollDrop { 0%{opacity:0;transform:scaleY(0);transform-origin:top} 40%{opacity:1;transform:scaleY(1);transform-origin:top} 100%{opacity:0;transform:scaleY(1);transform-origin:bottom} }
+
+/* ─── SECTION COMMON ─────────────────────────────────────────── */
+section { position: relative; z-index: 1; }
+.section-inner { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 3.5rem); }
+.section-label {
+  font-size: 0.68rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--c-gold); margin-bottom: 0.9rem; display: flex; align-items: center; gap: 1rem;
+}
+.section-label::before { content: ''; display: block; width: 28px; height: 1px; background: var(--c-gold); }
+.section-title { font-family: var(--f-display); font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.05; letter-spacing: 0.01em; }
+
+/* ─── PORTFOLIO / GALLERY ────────────────────────────────────── */
+#portfolio {
+  padding: 7rem 0 6rem;
+  background: var(--c-bg);
+}
+.portfolio-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+.portfolio-header .section-label { justify-content: center; }
+.portfolio-header .section-label::before { display: none; }
+.portfolio-header .section-label::after { content: ''; display: block; width: 28px; height: 1px; background: var(--c-gold); }
+.gal-desc {
+  font-size: 0.85rem; font-weight: 300; letter-spacing: 0.08em; color: var(--c-white-dim);
+  margin-top: 0.8rem;
+}
+
+/* ── Category controls (tabs on desktop, accordions on mobile) ── */
+.gal-controls {
+  margin-bottom: 2.5rem;
+}
+.gal-cats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.gal-cat-btn {
+  font-family: var(--f-body);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-white-dim);
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--c-border);
+  border-radius: 100px;
+  cursor: none;
+  background: none;
+  transition: all var(--trans-fast);
+}
+.gal-cat-btn:hover, .gal-cat-btn.active {
+  color: var(--c-bg);
+  background: var(--c-gold);
+  border-color: var(--c-gold);
+}
+
+/* ── Desktop shared grid ── */
+.gal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+  padding: 0 clamp(1.5rem, 5vw, 3.5rem);
+}
+
+/* ── Grid item ── */
+.gal-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  cursor: none;
+  border: 1px solid var(--c-border);
+  transition: border-color var(--trans-fast);
+  opacity: 0;
+  transform: scale(0.95) translateY(14px);
+  transition: opacity 0.55s ease, transform 0.55s ease, border-color var(--trans-fast);
+}
+.gal-item.gal-revealed { opacity: 1; transform: scale(1) translateY(0); }
+.gal-item:hover { border-color: rgba(200,169,110,0.3); }
+
+.gal-item img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.55s cubic-bezier(0.4,0,0.2,1), opacity 0.4s ease;
+  opacity: 0;
+}
+.gal-item img.img-loaded { opacity: 1; }
+.gal-item:hover img { transform: scale(1.06); }
+
+.gal-item .img-placeholder {
+  position: absolute; inset: 0;
+  transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+}
+.gal-item:hover .img-placeholder { transform: scale(1.04); }
+
+/* ── Hover overlay ── */
+.gal-item-ov {
+  position: absolute; inset: 0;
+  background: rgba(200,169,110,0.88);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem;
+  opacity: 0;
+  transition: opacity var(--trans-med);
+  pointer-events: none;
+}
+.gal-item:hover .gal-item-ov { opacity: 1; pointer-events: all; }
+
+.gal-ov-cat {
+  font-size: 0.68rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--c-bg);
+}
+.gal-ov-title {
+  font-family: var(--f-display); font-size: 1.4rem; color: var(--c-bg); letter-spacing: 0.02em;
+}
+.gal-ov-icon {
+  width: 34px; height: 34px;
+  border: 1.5px solid rgba(10,10,10,0.45);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 0.2rem;
+}
+
+/* ── See More / See Less button ── */
+.gal-more-wrap { text-align: center; margin-top: 1.8rem; }
+.gal-more-btn {
+  font-family: var(--f-body);
+  font-size: 0.72rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--c-white-dim);
+  background: none;
+  border: 1px solid var(--c-border);
+  padding: 0.65rem 2rem;
+  border-radius: 100px;
+  cursor: none;
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  transition: color var(--trans-fast), border-color var(--trans-fast);
+}
+.gal-more-btn:hover { color: var(--c-gold); border-color: var(--c-gold); }
+.gal-more-chevron { font-size: 0.58rem; transition: transform 0.3s; display: inline-block; }
+.gal-more-btn.expanded .gal-more-chevron { transform: rotate(180deg); }
+
+/* ── Gallery CTA ── */
+.gal-cta {
+  margin-top: 4rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  padding: clamp(2rem,4vw,3rem) clamp(1.5rem,4vw,3rem);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.gal-cta::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(200,169,110,0.07), transparent 70%);
+  pointer-events: none;
+}
+.gal-cta-label {
+  font-size: 0.68rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--c-gold); margin-bottom: 0.8rem;
+  display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+}
+.gal-cta-label::before, .gal-cta-label::after {
+  content: ''; display: block; width: 24px; height: 1px; background: var(--c-gold); opacity: 0.5;
+}
+.gal-cta-h { font-family: var(--f-display); font-size: clamp(2rem,4vw,3rem); line-height: 1.05; margin-bottom: 0.8rem; }
+.gal-cta-h em { font-style: italic; color: var(--c-gold); }
+.gal-cta-p { font-size: 0.93rem; font-weight: 300; color: var(--c-white-dim); line-height: 1.85; max-width: 520px; margin: 0 auto 1.8rem; }
+.gal-cta-btn {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--c-bg); background: var(--c-gold);
+  padding: 1rem 2.4rem; border-radius: var(--radius); border: none; cursor: none;
+  font-family: var(--f-body); transition: background var(--trans-fast), transform var(--trans-fast);
+}
+.gal-cta-btn:hover { background: var(--c-gold-light); transform: translateY(-2px); }
+.gal-cta-btn svg { transition: transform var(--trans-fast); }
+.gal-cta-btn:hover svg { transform: translateX(4px); }
+
+/* ── Mobile accordion (≤640px) ── */
+@media (max-width: 640px) {
+  #galSharedWrap { display: none !important; }
+
+  .dt-cat-btn { display: none !important; }
+
+  .gal-cats { flex-direction: column; gap: 0; justify-content: flex-start; }
+
+  .mob-acc { display: block; margin-bottom: 0.35rem; }
+  .mob-acc-btn {
+    width: 100%; font-family: var(--f-body);
+    font-size: 0.78rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--c-white-dim); background: none; border: 1px solid var(--c-border);
+    padding: 0.9rem 1.2rem; border-radius: var(--radius); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all var(--trans-fast);
+  }
+  .mob-acc-btn.open { color: var(--c-gold); border-color: rgba(200,169,110,0.4); background: rgba(200,169,110,0.04); }
+  .mob-acc-chevron { font-size: 0.58rem; transition: transform 0.3s; color: var(--c-white-dim); flex-shrink: 0; }
+  .mob-acc-btn.open .mob-acc-chevron { transform: rotate(180deg); color: var(--c-gold); }
+
+  .mob-acc-panel { overflow: hidden; max-height: 0; transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1); }
+  .mob-acc-panel.open { max-height: 9999px; }
+
+  .mob-inner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0.5rem 0 0.8rem; }
+  .mob-inner-grid .gal-item { border-radius: var(--radius); }
+
+  .portfolio-header { text-align: left; }
+  .portfolio-header .section-label { justify-content: flex-start; }
+  .portfolio-header .section-label::before { display: block; }
+  .portfolio-header .section-label::after { display: none; }
+  .gal-desc { display: none; }
+}
+
+/* ── Desktop: hide accordion elements ── */
+@media (min-width: 641px) {
+  .mob-acc { display: none !important; }
+}
+
+/* ─── LIGHTBOX (Enhanced) ────────────────────────────────────── */
+#lightbox {
+  position: fixed; inset: 0; z-index: 9000;
+  background: rgba(0,0,0,0.96);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+#lightbox.open { opacity: 1; pointer-events: all; }
+.lightbox-inner { position: relative; max-width: 88vw; max-height: 88vh; width: 760px; }
+.lightbox-img-wrap { width: 100%; height: 60vh; min-height: 320px; border-radius: var(--radius); overflow: hidden; }
+.lightbox-img-wrap .img-placeholder { height: 100%; }
+.lightbox-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; opacity: 0; transition: opacity 0.3s ease; }
+.lightbox-img-wrap img.lb-img-loaded { opacity: 1; }
+
+.lightbox-caption {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 0.2rem 0; color: var(--c-white-dim);
+}
+.lightbox-caption-left {}
+.lightbox-caption-text { font-family: var(--f-display); font-size: 1.2rem; color: var(--c-white); }
+.lightbox-caption-sub { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-gold); margin-top: 0.1rem; }
+.lightbox-caption-right { display: flex; align-items: center; gap: 1rem; }
+.lb-counter { font-size: 0.75rem; font-weight: 300; letter-spacing: 0.1em; color: var(--c-white-dim); }
+.lb-dl {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.63rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--c-white-dim);
+  border: 1px solid rgba(255,255,255,0.18);
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  cursor: none;
+  transition: color var(--trans-fast), border-color var(--trans-fast);
+  text-decoration: none;
+}
+.lb-dl.active { display: inline-flex; }
+.lb-dl:hover { color: var(--c-gold); border-color: var(--c-gold); }
+
+.lb-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px;
+  border: 1px solid rgba(255,255,255,0.15); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--c-white); background: rgba(26,26,26,0.8);
+  transition: background var(--trans-fast), border-color var(--trans-fast);
+}
+.lb-btn:hover { background: var(--c-gold); border-color: var(--c-gold); color: var(--c-bg); }
+.lb-prev { left: -68px; }
+.lb-next { right: -68px; }
+.lb-close {
+  position: absolute; top: -52px; right: 0;
+  width: 40px; height: 40px;
+  border: 1px solid rgba(255,255,255,0.18); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--c-white); background: rgba(26,26,26,0.8);
+  transition: background var(--trans-fast); font-size: 1.1rem;
+}
+.lb-close:hover { background: rgba(255,255,255,0.1); }
+
+@media (max-width: 700px) {
+  .lb-prev { left: -10px; z-index: 2; }
+  .lb-next { right: -10px; z-index: 2; }
+  .lb-close { top: -46px; }
+}
+
+/* ─── ABOUT ──────────────────────────────────────────────────── */
+#about { padding: 8rem 0; background: var(--c-bg2); overflow: hidden; }
+.about-grid { display: grid; grid-template-columns: 0.85fr 1fr; gap: clamp(3rem,6vw,6rem); align-items: center; }
+.about-portrait { position: relative; }
+.about-portrait-wrap { width: 100%; height: clamp(420px,60vw,640px); border-radius: var(--radius); overflow: hidden; position: relative; }
+.about-portrait-wrap .img-placeholder { background: linear-gradient(145deg,#1c1810 0%,#0f0f0f 60%,#0d0d0d 100%); }
+.about-portrait::before { content: ''; position: absolute; top: 18px; left: 18px; right: -18px; bottom: -18px; border: 1px solid var(--c-gold); opacity: 0.25; border-radius: var(--radius); z-index: 0; }
+.about-portrait-wrap { position: relative; z-index: 1; }
+.about-portrait-tag { position: absolute; bottom: -16px; right: -16px; background: var(--c-gold); color: var(--c-bg); padding: 0.9rem 1.4rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; z-index: 2; border-radius: var(--radius); }
+.about-name { font-family: var(--f-display); font-size: clamp(2.2rem,4vw,3.4rem); line-height: 1.1; margin: 0.6rem 0 0.6rem; }
+.about-tagline { font-size: 1rem; font-style: italic; font-weight: 300; color: var(--c-gold); margin-bottom: 1.8rem; }
+.about-bio p { font-size: 0.96rem; font-weight: 300; color: var(--c-white-dim); line-height: 1.85; margin-bottom: 1rem; }
+.about-divider { width: 48px; height: 1px; background: var(--c-gold); opacity: 0.45; margin: 1.8rem 0; }
+.about-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+.stat-number { font-family: var(--f-display); font-size: 2.4rem; line-height: 1; color: var(--c-gold); }
+.stat-label { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-white-dim); margin-top: 0.3rem; }
+@media (max-width: 800px) { .about-grid{grid-template-columns:1fr} .about-portrait::before{display:none} .about-portrait-tag{right:0;bottom:0} }
+
+/* ─── SERVICES ───────────────────────────────────────────────── */
+#services { padding: 8rem 0; background: var(--c-bg); }
+.services-header { max-width: 560px; margin-bottom: 4rem; }
+.services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5px; background: var(--c-border); border-radius: var(--radius); overflow: hidden; }
+.service-card { background: var(--c-surface); padding: clamp(2rem,4vw,3rem); display: flex; flex-direction: column; gap: 0; transition: background var(--trans-med); position: relative; overflow: hidden; }
+.service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--c-gold); transform: scaleX(0); transform-origin: left; transition: transform var(--trans-med); }
+.service-card:hover { background: #1f1f1f; }
+.service-card:hover::before { transform: scaleX(1); }
+.service-card.featured { background: var(--c-gold-dim); }
+.service-card.featured::before { transform: scaleX(1); }
+.service-badge { display: inline-flex; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-bg); background: var(--c-gold); padding: 0.25rem 0.65rem; border-radius: 100px; align-self: flex-start; margin-bottom: 1.6rem; }
+.service-name { font-family: var(--f-display); font-size: 1.8rem; line-height: 1.1; margin-bottom: 0.35rem; }
+.service-session { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-gold); margin-bottom: 1.6rem; }
+.service-price { font-family: var(--f-display); font-size: 3rem; line-height: 1; color: var(--c-white); margin-bottom: 0.2rem; }
+.service-price sup { font-family: var(--f-body); font-size: 1.1rem; font-weight: 300; vertical-align: top; margin-top: 0.6rem; display: inline-block; }
+.service-divider { width: 100%; height: 1px; background: var(--c-border); margin: 1.6rem 0; }
+.service-features { display: flex; flex-direction: column; gap: 0.75rem; flex: 1; margin-bottom: 2rem; }
+.service-features li { font-size: 0.88rem; font-weight: 300; color: var(--c-white-dim); display: flex; align-items: flex-start; gap: 0.65rem; line-height: 1.55; }
+.service-features li::before { content: ''; display: block; flex-shrink: 0; width: 14px; height: 1px; background: var(--c-gold); margin-top: 0.72rem; }
+.service-btn { display: block; text-align: center; font-size: 0.76rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.9rem; border: 1px solid var(--c-gold); border-radius: var(--radius); color: var(--c-gold); transition: all var(--trans-fast); }
+.service-btn:hover, .service-card.featured .service-btn { background: var(--c-gold); color: var(--c-bg); }
+@media (max-width: 900px) { .services-grid{grid-template-columns:1fr;gap:1px} }
+
+/* ─── BOOKING ────────────────────────────────────────────────── */
+#booking { padding: 8rem 0; background: var(--c-bg2); }
+.booking-grid { display: grid; grid-template-columns: 0.85fr 1fr; gap: clamp(3rem,6vw,6rem); align-items: start; }
+.booking-left .section-title { margin-top: 0.6rem; margin-bottom: 1.4rem; }
+.booking-left p { font-size: 0.95rem; font-weight: 300; color: var(--c-white-dim); line-height: 1.85; margin-bottom: 2.2rem; }
+.booking-contact-list { display: flex; flex-direction: column; gap: 1.1rem; margin-bottom: 2.4rem; }
+.booking-contact-item { display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; font-weight: 300; color: var(--c-white-dim); transition: color var(--trans-fast); }
+.booking-contact-item:hover { color: var(--c-white); }
+.bc-icon { width: 38px; height: 38px; border: 1px solid var(--c-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--c-gold); transition: background var(--trans-fast), border-color var(--trans-fast); }
+.booking-contact-item:hover .bc-icon { background: var(--c-gold-dim); border-color: var(--c-gold); }
+.social-row { display: flex; gap: 0.8rem; }
+.social-btn { width: 40px; height: 40px; border: 1px solid var(--c-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--c-white-dim); transition: all var(--trans-fast); }
+.social-btn:hover { background: var(--c-gold-dim); border-color: var(--c-gold); color: var(--c-gold); }
+.booking-form { background: var(--c-surface); padding: clamp(2rem,4vw,2.8rem); border-radius: var(--radius); border: 1px solid var(--c-border); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-white-dim); margin-bottom: 0.5rem; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid var(--c-border); border-radius: var(--radius); padding: 0.75rem 1rem; font-size: 0.92rem; font-weight: 300; outline: none; transition: border-color var(--trans-fast), background var(--trans-fast); -webkit-appearance: none; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--c-gold); background: rgba(200,169,110,0.04); }
+.form-group select option { background: #1a1a1a; color: #fff; }
+.form-group textarea { resize: vertical; min-height: 110px; }
+.form-submit { width: 100%; padding: 1rem; background: var(--c-gold); color: var(--c-bg); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; border-radius: var(--radius); transition: background var(--trans-fast), transform var(--trans-fast); margin-top: 0.4rem; }
+.form-submit:hover { background: var(--c-gold-light); transform: translateY(-1px); }
+.form-success { display: none; text-align: center; padding: 2.4rem 1rem; }
+.form-success-icon { width: 56px; height: 56px; border: 1.5px solid var(--c-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; color: var(--c-gold); }
+.form-success h3 { font-family: var(--f-display); font-size: 1.8rem; margin-bottom: 0.5rem; }
+.form-success p { font-size: 0.9rem; font-weight: 300; color: var(--c-white-dim); }
+@media (max-width: 800px) { .booking-grid{grid-template-columns:1fr} .form-row{grid-template-columns:1fr} }
+
+/* ─── FOOTER ─────────────────────────────────────────────────── */
+footer { background: #060606; border-top: 1px solid var(--c-border); padding: 3rem clamp(1.5rem,5vw,3.5rem); }
+.footer-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.8rem; }
+.footer-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.2rem; }
+.footer-logo { font-family: var(--f-display); font-size: 1.6rem; letter-spacing: 0.03em; }
+.footer-logo span { color: var(--c-gold); }
+.footer-nav { display: flex; gap: 1.8rem; flex-wrap: wrap; }
+.footer-nav a { font-size: 0.75rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-white-dim); transition: color var(--trans-fast); }
+.footer-nav a:hover { color: var(--c-gold); }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; padding-top: 1.4rem; border-top: 1px solid var(--c-border); }
+.footer-copy { font-size: 0.78rem; font-weight: 300; color: rgba(255,255,255,0.3); }
+.footer-credit { font-size: 0.72rem; font-weight: 300; color: rgba(255,255,255,0.25); }
+.footer-credit a { color: var(--c-gold); opacity: 0.7; transition: opacity var(--trans-fast); }
+.footer-credit a:hover { opacity: 1; }
+
+/* ─── BACK TO TOP ────────────────────────────────────────────── */
+#back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 46px; height: 46px; background: var(--c-gold); color: var(--c-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 800; opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity var(--trans-med), transform var(--trans-med), background var(--trans-fast); box-shadow: 0 4px 20px rgba(200,169,110,0.28); }
+#back-to-top.visible { opacity: 1; pointer-events: all; transform: translateY(0); }
+#back-to-top:hover { background: var(--c-gold-light); }
+
+/* ─── SCROLL REVEAL ──────────────────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.revealed { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+.reveal-left { opacity: 0; transform: translateX(-36px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-left.revealed { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(36px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-right.revealed { opacity: 1; transform: translateX(0); }
+
+/* ─── UTILITIES ──────────────────────────────────────────────── */
+.gold { color: var(--c-gold); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+</style>
+<link rel="canonical" href="https://tricountywebdesign.com/photography-portfolio">
+<style>
+
+/* ═══════════════════════════════════════════════════════════════════
+   TCWD PREVIEW BANNER — added by Tri County Web Design build script
+   This thin bar sits above every template so visitors can navigate
+   back to the main site.
+═══════════════════════════════════════════════════════════════════ */
+#tcwd-preview-banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 2147483647;
+  height: 40px;
+  background: #1a2e1a;
+  border-bottom: 1px solid rgba(200,169,110,0.35);
+  display: flex;
+  align-items: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+}
+.tcwd-banner-inner {
+  width: 100%; max-width: 1400px; margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem;
+}
+.tcwd-back-link {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em;
+  color: rgba(245,240,232,0.8);
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  transition: color 0.2s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-back-link:hover { color: #c8a96e; }
+.tcwd-back-link svg { flex-shrink: 0; }
+.tcwd-banner-badge {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(200,169,110,0.75);
+  border: 1px solid rgba(200,169,110,0.3);
+  border-radius: 2px;
+  padding: 0.12rem 0.55rem;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-get-btn {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+  color: #1a2e1a !important;
+  background: #c8a96e;
+  padding: 0.25rem 0.9rem;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcwd-get-btn:hover { background: #dfc089 !important; color: #1a2e1a !important; }
+/* Push the template's own nav below the banner */
+#navbar  { top: 40px !important; }
+#nav     { top: 40px !important; }
+nav#navbar { top: 40px !important; }
+/* Mobile: hide badge label, keep back+CTA */
+@media (max-width: 540px) { .tcwd-banner-badge { display: none; } }
+@media (max-width: 380px) { .tcwd-get-btn { display: none; } }
+
+</style>
+</head>
+<body>
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║  Tri County Web Design — Template Preview Banner    ║
+     ╚══════════════════════════════════════════════════════╝ -->
+<div id="tcwd-preview-banner" role="banner" aria-label="Tri County Web Design navigation">
+  <div class="tcwd-banner-inner">
+    <a href="/" class="tcwd-back-link" aria-label="Back to Tri County Web Design homepage">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M5 12l7-7M5 12l7 7"/>
+      </svg>
+      Tri County Web Design
+    </a>
+    <span class="tcwd-banner-badge">Template Preview</span>
+    <a href="/#contact" class="tcwd-get-btn">Get This Template</a>
+  </div>
+</div>
+
+
+<!-- ─── CUSTOM CURSOR ─────────────────────────────────────────── -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- ─── SCROLL PROGRESS ───────────────────────────────────────── -->
+<div id="scroll-progress" role="progressbar" aria-hidden="true"></div>
+
+<!-- ─── NAVBAR ────────────────────────────────────────────────── -->
+<nav id="navbar" aria-label="Main navigation">
+  <a class="nav-logo" href="#" onclick="scrollToSection('hero');return false;">
+    [CLIENT<span>&nbsp;NAME</span>]
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#" onclick="scrollToSection('portfolio');return false;">Work</a></li>
+    <li><a href="#" onclick="scrollToSection('about');return false;">About</a></li>
+    <li><a href="#" onclick="scrollToSection('services');return false;">Services</a></li>
+    <li><a href="#" onclick="scrollToSection('booking')" class="nav-cta">Book Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ─── MOBILE MENU ───────────────────────────────────────────── -->
+<div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <a href="#" onclick="closeMobileMenu();scrollToSection('portfolio');return false;">Work</a>
+  <a href="#" onclick="closeMobileMenu();scrollToSection('about');return false;">About</a>
+  <a href="#" onclick="closeMobileMenu();scrollToSection('services');return false;">Services</a>
+  <a href="#" onclick="closeMobileMenu();scrollToSection('booking');return false;" style="color:var(--c-gold)">Book Now</a>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SECTION 1 · HERO
+     ════════════════════════════════════════════════════════════ -->
+<section id="hero" aria-label="Hero">
+  <div class="hero-bg">
+    <div class="img-placeholder">
+      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.2"/><path d="M8 6V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v1"/></svg>
+      <span>Hero Photo</span>
+    </div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Photography &amp; Film</p>
+    <h1 class="hero-title">[CLIENT<br><em>Business</em><br>Name]</h1>
+    <p class="hero-subtitle">Wedding · Portrait · Event Photography</p>
+    <a href="#" class="hero-cta" onclick="scrollToSection('portfolio');return false;">
+      View the Work
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SECTION 2 · GALLERY (MLM-style engine)
+     ════════════════════════════════════════════════════════════ -->
+<section id="portfolio" aria-label="Portfolio Gallery">
+
+  <!-- Header -->
+  <div class="portfolio-header section-inner">
+    <p class="section-label reveal">The Work</p>
+    <h2 class="section-title reveal reveal-delay-1">A Life in Frames</h2>
+    <p class="gal-desc reveal reveal-delay-2">Browse by category — click any image to explore in full.</p>
+  </div>
+
+  <!-- Category controls: desktop tabs or mobile accordions -->
+  <div class="gal-controls section-inner">
+    <div class="gal-cats" id="galCats"><!-- populated by JS --></div>
+  </div>
+
+  <!-- Desktop shared grid + See More -->
+  <div id="galSharedWrap">
+    <div class="gal-grid" id="galGrid"><!-- populated by JS --></div>
+    <div class="gal-more-wrap" id="galMoreWrap" style="display:none">
+      <button class="gal-more-btn" id="galMoreBtn">
+        <span id="galMoreText">See More</span>
+        <span class="gal-more-chevron">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Gallery Call-to-Action -->
+  <div class="section-inner">
+    <div class="gal-cta reveal">
+      <p class="gal-cta-label">Let's Create Together</p>
+      <h3 class="gal-cta-h">Ready to Make<br><em>Something Lasting?</em></h3>
+      <p class="gal-cta-p">Every frame tells a story. Whether it's your wedding day, a portrait session, or a corporate event — let's create images that endure for a lifetime.</p>
+      <button class="gal-cta-btn" onclick="scrollToSection('booking')">
+        Book a Session
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+</section>
+
+<!-- ─── LIGHTBOX (Enhanced) ───────────────────────────────────── -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox">
+  <div class="lightbox-inner">
+    <button class="lb-close" id="lbClose" aria-label="Close lightbox">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="lightbox-img-wrap" id="lbImgWrap"></div>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+    <div class="lightbox-caption">
+      <div class="lightbox-caption-left">
+        <div class="lightbox-caption-text" id="lbTitle"></div>
+        <div class="lightbox-caption-sub"  id="lbSub"></div>
+      </div>
+      <div class="lightbox-caption-right">
+        <span class="lb-counter" id="lbCounter"></span>
+        <a class="lb-dl" id="lbDownload" target="_blank" rel="noopener">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Save
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SECTION 3 · ABOUT
+     ════════════════════════════════════════════════════════════ -->
+<section id="about" aria-label="About">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-portrait reveal-left">
+        <div class="about-portrait-wrap">
+          <div class="img-placeholder" style="background:linear-gradient(145deg,#1c1810 0%,#0f0f0f 60%,#0d0d0d 100%)">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+            <span>Photographer Portrait</span>
+          </div>
+        </div>
+        <div class="about-portrait-tag">Southeastern Ohio</div>
+      </div>
+      <div class="about-content reveal-right">
+        <p class="section-label">The Photographer</p>
+        <h2 class="about-name">[Photographer<br>Full Name]</h2>
+        <p class="about-tagline">"Light is everything. Timing is the rest."</p>
+        <div class="about-bio">
+          <p>Based in Southeastern Ohio, [Photographer Name] is a storytelling photographer with a passion for capturing the unscripted, the fleeting, and the deeply personal. Every frame is a collaboration between light, moment, and intention.</p>
+          <p>With a background spanning fine-art portraiture, documentary wedding photography, and commercial event coverage, [he/she/they] brings both technical mastery and quiet artistic intuition to every session.</p>
+        </div>
+        <div class="about-divider"></div>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-number">8,400<span class="gold" style="font-size:1.4rem">+</span></div>
+            <div class="stat-label">Photos Taken</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">120<span class="gold" style="font-size:1.4rem">+</span></div>
+            <div class="stat-label">Weddings Shot</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">9</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SECTION 4 · SERVICES & PRICING
+     ════════════════════════════════════════════════════════════ -->
+<section id="services" aria-label="Services and Pricing">
+  <div class="section-inner">
+    <div class="services-header reveal">
+      <p class="section-label">Packages</p>
+      <h2 class="section-title">Services &amp;<br>Pricing</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-badge">Essential</span>
+        <div class="service-name">The Session</div>
+        <div class="service-session">2-Hour Session</div>
+        <div class="service-price"><sup>$</sup>395</div>
+        <div class="service-divider"></div>
+        <ul class="service-features">
+          <li>2-hour on-location session</li>
+          <li>1 curated location</li>
+          <li>40+ professionally edited images</li>
+          <li>Online gallery delivery (14 days)</li>
+          <li>Full personal print license</li>
+        </ul>
+        <a href="#" class="service-btn" onclick="scrollToSection('booking');return false;">Book Now</a>
+      </div>
+      <div class="service-card featured reveal reveal-delay-1">
+        <span class="service-badge">Most Popular</span>
+        <div class="service-name">The Signature</div>
+        <div class="service-session">Full-Day Coverage</div>
+        <div class="service-price"><sup>$</sup>1,850</div>
+        <div class="service-divider"></div>
+        <ul class="service-features">
+          <li>Up to 8 hours of coverage</li>
+          <li>2 photographers</li>
+          <li>300+ professionally edited images</li>
+          <li>Custom online gallery (30 days)</li>
+          <li>10×10 premium album included</li>
+          <li>Engagement session add-on available</li>
+        </ul>
+        <a href="#" class="service-btn" onclick="scrollToSection('booking');return false;">Book Now</a>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <span class="service-badge">Premium</span>
+        <div class="service-name">The Legacy</div>
+        <div class="service-session">Multi-Day / Commercial</div>
+        <div class="service-price"><sup>$</sup>3,400</div>
+        <div class="service-divider"></div>
+        <ul class="service-features">
+          <li>Up to 2 full days of coverage</li>
+          <li>Lead photographer + videographer</li>
+          <li>500+ edited images + highlight reel</li>
+          <li>Permanent online gallery</li>
+          <li>12×12 lay-flat luxury album</li>
+          <li>Commercial usage rights included</li>
+          <li>Priority scheduling &amp; dedicated support</li>
+        </ul>
+        <a href="#" class="service-btn" onclick="scrollToSection('booking');return false;">Book Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SECTION 5 · BOOKING
+     ════════════════════════════════════════════════════════════ -->
+<section id="booking" aria-label="Booking inquiry">
+  <div class="section-inner">
+    <div class="booking-grid">
+      <div class="booking-left reveal-left">
+        <p class="section-label">Contact</p>
+        <h2 class="section-title">Let's Work<br>Together</h2>
+        <p>Ready to capture something unforgettable? Fill out the inquiry form and [Photographer Name] will be in touch within 24 hours to discuss your vision, timeline, and availability.</p>
+        <ul class="booking-contact-list">
+          <li class="booking-contact-item">
+            <span class="bc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+            email@yourbusiness.com
+          </li>
+          <li class="booking-contact-item">
+            <span class="bc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.4 2 2 0 0 1 3.55 1.22h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.82-.82a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            (000) 000-0000
+          </li>
+          <li class="booking-contact-item">
+            <span class="bc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            Your City, Ohio
+          </li>
+          <li class="booking-contact-item">
+            <span class="bc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>
+            @yourbusiness
+          </li>
+        </ul>
+        <div class="social-row">
+          <a href="#" class="social-btn" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" class="social-btn" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="social-btn" aria-label="Pinterest"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.853 0 1.267.641 1.267 1.408 0 .858-.546 2.141-.828 3.33-.236.995.499 1.806 1.476 1.806 1.771 0 3.135-1.867 3.135-4.56 0-2.384-1.714-4.05-4.161-4.05-2.833 0-4.495 2.124-4.495 4.32 0 .855.329 1.771.741 2.271.081.099.093.185.069.286-.076.31-.244.995-.277 1.134-.044.183-.146.222-.337.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.445 2.962.445 5.522 0 10-4.477 10-10S17.522 2 12 2z"/></svg></a>
+        </div>
+      </div>
+      <div class="booking-form reveal-right">
+        <form id="bookingForm" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label for="bName">Full Name</label><input type="text" id="bName" placeholder="Jane Smith" required></div>
+            <div class="form-group"><label for="bEmail">Email Address</label><input type="email" id="bEmail" placeholder="jane@example.com" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="bDate">Preferred Date</label><input type="date" id="bDate"></div>
+            <div class="form-group">
+              <label for="bType">Session Type</label>
+              <select id="bType">
+                <option value="">Select a type…</option>
+                <option>Wedding</option><option>Portrait</option>
+                <option>Event / Corporate</option><option>Engagement</option>
+                <option>Commercial</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label for="bMessage">Tell Me About Your Vision</label><textarea id="bMessage" placeholder="Describe your event, location ideas, style preferences…"></textarea></div>
+          <button type="submit" class="form-submit">Send Inquiry</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h3>Inquiry Received</h3>
+          <p>Thank you for reaching out. Expect a reply within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">[CLIENT <span>NAME</span>]</div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#" onclick="scrollToSection('portfolio');return false;">Work</a>
+        <a href="#" onclick="scrollToSection('about');return false;">About</a>
+        <a href="#" onclick="scrollToSection('services');return false;">Packages</a>
+        <a href="#" onclick="scrollToSection('booking');return false;">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Tri County Web Design · Southeastern Ohio</p>
+      <p class="footer-credit">Built by <a href="#">Tri County Web Design</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── BACK TO TOP ────────────────────────────────────────────── -->
+<button id="back-to-top" aria-label="Back to top" onclick="scrollToSection('hero')">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<!-- ════════════════════════════════════════════════════════════
+     JAVASCRIPT
+     ════════════════════════════════════════════════════════════ -->
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   GALLERY DATA
+   ─────────────────────────────────────────────────────────────
+   To add real photos: replace null with a Google Drive file ID.
+   Example: id: "18FSapZsACiELp7q25iPArwtlQ_xCRX-e"
+   ═══════════════════════════════════════════════════════════════ */
+const GALLERY_DATA = {
+  "Wedding": [
+    { id: null, label: "Golden Hour Wedding",   bg: "linear-gradient(135deg,#1c1610 0%,#0d0d0d 100%)" },
+    { id: null, label: "First Dance",           bg: "linear-gradient(135deg,#0f0f0f 0%,#1a1208 100%)" },
+    { id: null, label: "Ceremony Vows",         bg: "linear-gradient(135deg,#0a0a0a 0%,#121210 100%)" },
+    { id: null, label: "Reception Moments",     bg: "linear-gradient(145deg,#141008 0%,#0e0e0e 100%)" },
+    { id: null, label: "Bridal Portrait",       bg: "linear-gradient(135deg,#1a1410 0%,#0d0d0d 100%)" },
+    { id: null, label: "The Bouquet",           bg: "linear-gradient(145deg,#181210 0%,#0a0a0a 100%)" },
+    { id: null, label: "Sunset Portraits",      bg: "linear-gradient(135deg,#1c1208 0%,#0d0d0d 100%)" },
+    { id: null, label: "Ring Exchange",         bg: "linear-gradient(135deg,#0a0a0a 0%,#181410 100%)" },
+    { id: null, label: "Wedding Party",         bg: "linear-gradient(145deg,#141210 0%,#0a0a0a 100%)" },
+    { id: null, label: "Just Married",          bg: "linear-gradient(135deg,#1a1410 0%,#0e0e0e 100%)" },
+  ],
+  "Portrait": [
+    { id: null, label: "Studio Portrait",  bg: "linear-gradient(135deg,#12100d 0%,#1a1510 100%)" },
+    { id: null, label: "Natural Light",    bg: "linear-gradient(145deg,#0d1210 0%,#0a0a0a 100%)" },
+    { id: null, label: "Outdoor Session",  bg: "linear-gradient(135deg,#0f1208 0%,#0a0a0a 100%)" },
+    { id: null, label: "Editorial Look",   bg: "linear-gradient(145deg,#0c100d 0%,#0a0a0a 100%)" },
+  ],
+  "Event": [
+    { id: null, label: "Live Coverage",    bg: "linear-gradient(135deg,#0d1012 0%,#0a0a0a 100%)" },
+    { id: null, label: "Corporate Gala",   bg: "linear-gradient(135deg,#14100c 0%,#0a0a0a 100%)" },
+    { id: null, label: "Conference Day",   bg: "linear-gradient(145deg,#0d0e12 0%,#0a0a0a 100%)" },
+    { id: null, label: "Concert Night",    bg: "linear-gradient(135deg,#0a0a0a 0%,#100d12 100%)" },
+    { id: null, label: "Charity Event",    bg: "linear-gradient(145deg,#0d0f11 0%,#0a0a0a 100%)" },
+    { id: null, label: "Awards Night",     bg: "linear-gradient(135deg,#0f0d12 0%,#0a0a0a 100%)" },
+  ],
+  "Landscape": [
+    { id: null, label: "Sunrise Vista",   bg: "linear-gradient(145deg,#141008 0%,#0e0e0e 100%)" },
+    { id: null, label: "Mountain Vista",  bg: "linear-gradient(145deg,#10100e 0%,#1a1610 100%)" },
+    { id: null, label: "Forest Light",    bg: "linear-gradient(135deg,#0d1008 0%,#0a0a0a 100%)" },
+  ],
+};
+
+/* ════ GALLERY ENGINE ═════════════════════════════════════════ */
+const PREVIEW_COUNT = 8;
+
+const thumbUrl = id => `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
+const fullUrl  = id => `https://drive.google.com/thumbnail?id=${id}&sz=w2400`;
+const dlUrl    = id => `https://drive.usercontent.google.com/download?id=${id}&export=download&authuser=0`;
+
+const CAM_SVG = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.2"/><path d="M8 6V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v1"/></svg>`;
+const ARR_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+
+// Flatten categories into one array with cat name attached
+const categories  = Object.entries(GALLERY_DATA).map(([name, items]) => ({
+  name,
+  items: items.map(item => ({ ...item, cat: name }))
+}));
+const allItems = categories.flatMap(c => c.items);
+
+// State
+let activeTab = 'all';
+let expanded  = false;
+
+function getTabItems() {
+  if (activeTab === 'all') return allItems;
+  const cat = categories.find(c => c.name === activeTab);
+  return cat ? cat.items : [];
+}
+
+/* ── Build a single gallery item element ── */
+function makeItem(item, lbItems, idxInList) {
+  const el = document.createElement('div');
+  el.className = 'gal-item';
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', '0');
+  el.setAttribute('aria-label', `View ${item.label}`);
+
+  if (item.id) {
+    const img   = document.createElement('img');
+    img.loading = 'lazy';
+    img.alt     = `${item.cat} — ${item.label}`;
+    img.src     = thumbUrl(item.id);
+    img.onload  = () => img.classList.add('img-loaded');
+    img.onerror = () => img.classList.add('img-loaded');
+    el.appendChild(img);
+  } else {
+    const ph = document.createElement('div');
+    ph.className = 'img-placeholder';
+    ph.style.background = item.bg || '#1a1a1a';
+    ph.innerHTML = CAM_SVG + `<span>${item.label}</span>`;
+    el.appendChild(ph);
+  }
+
+  // Hover overlay
+  const ov = document.createElement('div');
+  ov.className = 'gal-item-ov';
+  ov.innerHTML = `
+    <span class="gal-ov-cat">${item.cat}</span>
+    <span class="gal-ov-title">${item.label}</span>
+    <span class="gal-ov-icon">${ARR_SVG}</span>`;
+  el.appendChild(ov);
+
+  // Open lightbox on click / Enter / Space
+  const handler = () => openLb(lbItems, idxInList);
+  el.addEventListener('click', handler);
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(); } });
+
+  // Staggered reveal
+  setTimeout(() => el.classList.add('gal-revealed'), 40 + (idxInList % PREVIEW_COUNT) * 55);
+
+  return el;
+}
+
+/* ── Render desktop grid ── */
+function renderDesktopGrid() {
+  const grid      = document.getElementById('galGrid');
+  const moreWrap  = document.getElementById('galMoreWrap');
+  const moreBtn   = document.getElementById('galMoreBtn');
+  const moreText  = document.getElementById('galMoreText');
+
+  grid.innerHTML = '';
+  const tabItems = getTabItems();
+  const total    = tabItems.length;
+  const shown    = expanded ? total : Math.min(PREVIEW_COUNT, total);
+
+  tabItems.slice(0, shown).forEach((item, i) => {
+    grid.appendChild(makeItem(item, tabItems, i));
+  });
+
+  if (total > PREVIEW_COUNT) {
+    moreWrap.style.display  = 'block';
+    moreText.textContent    = expanded ? 'See Less' : `See More (${total - PREVIEW_COUNT} more)`;
+    moreBtn.classList.toggle('expanded', expanded);
+  } else {
+    moreWrap.style.display = 'none';
+  }
+}
+
+/* ── Render desktop category tabs ── */
+function renderDesktopTabs() {
+  const catsEl = document.getElementById('galCats');
+  catsEl.querySelectorAll('.dt-cat-btn').forEach(b => b.remove());
+
+  const tabs = [
+    { key: 'all', label: `All (${allItems.length})` },
+    ...categories.map(c => ({ key: c.name, label: `${c.name} (${c.items.length})` }))
+  ];
+
+  tabs.forEach(tab => {
+    const b = document.createElement('button');
+    b.className = 'gal-cat-btn dt-cat-btn' + (activeTab === tab.key ? ' active' : '');
+    b.textContent = tab.label;
+    b.setAttribute('aria-pressed', activeTab === tab.key);
+    b.onclick = () => {
+      activeTab = tab.key;
+      expanded  = false;
+      renderDesktopTabs();
+      renderDesktopGrid();
+    };
+    catsEl.appendChild(b);
+  });
+}
+
+/* ── Build mobile accordion panels ── */
+function buildMobileAccordions() {
+  const catsEl = document.getElementById('galCats');
+  catsEl.querySelectorAll('.mob-acc').forEach(el => el.remove());
+
+  categories.forEach(cat => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'mob-acc';
+
+    const btn = document.createElement('button');
+    btn.className = 'mob-acc-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = `<span>${cat.name} <span style="opacity:.55;font-size:.85em">(${cat.items.length})</span></span><span class="mob-acc-chevron">▼</span>`;
+
+    const panel     = document.createElement('div');
+    panel.className = 'mob-acc-panel';
+
+    const innerGrid = document.createElement('div');
+    innerGrid.className = 'mob-inner-grid';
+
+    let mobExpanded = false;
+    let mobMoreBtn  = null;
+
+    function populateMobGrid() {
+      innerGrid.innerHTML = '';
+      if (mobMoreBtn) { mobMoreBtn.remove(); mobMoreBtn = null; }
+
+      const total = cat.items.length;
+      const shown = mobExpanded ? total : Math.min(PREVIEW_COUNT, total);
+
+      cat.items.slice(0, shown).forEach((item, i) => {
+        innerGrid.appendChild(makeItem(item, cat.items, i));
+      });
+
+      if (total > PREVIEW_COUNT) {
+        mobMoreBtn = document.createElement('button');
+        mobMoreBtn.className = 'gal-more-btn';
+        mobMoreBtn.style.cssText = 'width:100%;justify-content:center;margin-top:.5rem;border-radius:2px;';
+        mobMoreBtn.innerHTML = `<span>${mobExpanded ? 'See Less' : `See More (${total - PREVIEW_COUNT} more)`}</span><span class="gal-more-chevron${mobExpanded ? ' expanded' : ''}">▼</span>`;
+        mobMoreBtn.onclick = e => {
+          e.stopPropagation();
+          mobExpanded = !mobExpanded;
+          populateMobGrid();
+        };
+        panel.appendChild(mobMoreBtn);
+      }
+    }
+
+    panel.appendChild(innerGrid);
+    populateMobGrid();
+
+    btn.addEventListener('click', () => {
+      const isOpen = panel.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+      btn.setAttribute('aria-expanded', isOpen);
+    });
+
+    wrapper.appendChild(btn);
+    wrapper.appendChild(panel);
+    catsEl.appendChild(wrapper);
+  });
+}
+
+/* ── Init / re-init on resize ── */
+const isMobile = () => window.innerWidth <= 640;
+
+function initGallery() {
+  const catsEl = document.getElementById('galCats');
+  catsEl.innerHTML = '';
+  if (isMobile()) {
+    document.getElementById('galSharedWrap').style.display = 'none';
+    buildMobileAccordions();
+  } else {
+    document.getElementById('galSharedWrap').style.display = 'block';
+    renderDesktopTabs();
+    renderDesktopGrid();
+  }
+}
+
+document.getElementById('galMoreBtn').addEventListener('click', () => {
+  expanded = !expanded;
+  renderDesktopGrid();
+  if (!expanded) {
+    document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+initGallery();
+
+let wasMobile = isMobile();
+window.addEventListener('resize', () => {
+  const nowMobile = isMobile();
+  if (nowMobile !== wasMobile) { wasMobile = nowMobile; expanded = false; initGallery(); }
+}, { passive: true });
+
+/* ════ LIGHTBOX ═══════════════════════════════════════════════ */
+let lbItems = [];
+let lbIndex = 0;
+
+const lb       = document.getElementById('lightbox');
+const lbWrap   = document.getElementById('lbImgWrap');
+const lbTitle  = document.getElementById('lbTitle');
+const lbSub    = document.getElementById('lbSub');
+const lbCount  = document.getElementById('lbCounter');
+const lbDl     = document.getElementById('lbDownload');
+
+function openLb(items, idx) {
+  lbItems = items;
+  lbIndex = idx;
+  renderLb();
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('lbClose').focus();
+}
+
+function renderLb() {
+  const item = lbItems[lbIndex];
+
+  if (item.id) {
+    lbWrap.innerHTML = '';
+    const img    = document.createElement('img');
+    img.alt      = item.label;
+    img.src      = fullUrl(item.id);
+    img.onload   = () => img.classList.add('lb-img-loaded');
+    lbWrap.appendChild(img);
+    lbDl.href    = dlUrl(item.id);
+    lbDl.download = `photo-${lbIndex + 1}.jpg`;
+    lbDl.classList.add('active');
+  } else {
+    lbWrap.innerHTML = `<div class="img-placeholder" style="background:${item.bg||'#1a1a1a'}">${CAM_SVG}<span>${item.label}</span></div>`;
+    lbDl.classList.remove('active');
+  }
+
+  lbTitle.textContent = item.label;
+  lbSub.textContent   = item.cat;
+  lbCount.textContent = `${lbIndex + 1} / ${lbItems.length}`;
+
+  // Show/hide arrow buttons
+  const hasMult = lbItems.length > 1;
+  document.getElementById('lbPrev').style.visibility = hasMult ? 'visible' : 'hidden';
+  document.getElementById('lbNext').style.visibility = hasMult ? 'visible' : 'hidden';
+}
+
+function closeLb() {
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function lbGo(dir) {
+  lbIndex = (lbIndex + dir + lbItems.length) % lbItems.length;
+  renderLb();
+}
+
+document.getElementById('lbClose').addEventListener('click', closeLb);
+document.getElementById('lbPrev').addEventListener('click', () => lbGo(-1));
+document.getElementById('lbNext').addEventListener('click', () => lbGo(1));
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape')     closeLb();
+  if (e.key === 'ArrowLeft')  lbGo(-1);
+  if (e.key === 'ArrowRight') lbGo(1);
+});
+
+// Touch swipe
+let lbTouchX = null;
+lb.addEventListener('touchstart', e => { lbTouchX = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (lbTouchX === null) return;
+  const dx = e.changedTouches[0].clientX - lbTouchX;
+  if (Math.abs(dx) > 50) lbGo(dx < 0 ? 1 : -1);
+  lbTouchX = null;
+});
+
+/* ════ SITE-WIDE UTILITIES ════════════════════════════════════ */
+
+/* Page load fade-in */
+window.addEventListener('load', () => {
+  setTimeout(() => document.body.classList.add('loaded'), 300);
+});
+
+/* Smooth section scroll */
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h') || '72');
+  const offset = id === 'hero' ? 0 : navH;
+  const top = el.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+
+/* Scroll-driven UI updates */
+const progressBar = document.getElementById('scroll-progress');
+const navbar      = document.getElementById('navbar');
+const bttBtn      = document.getElementById('back-to-top');
+
+window.addEventListener('scroll', () => {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = scrollable > 0 ? (window.scrollY / scrollable * 100) + '%' : '0%';
+  navbar.classList.toggle('scrolled', window.scrollY > 30);
+  bttBtn.classList.toggle('visible', window.scrollY > 400);
+}, { passive: true });
+
+navbar.classList.toggle('scrolled', window.scrollY > 30);
+
+/* Custom cursor */
+const dot  = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let ringX = 0, ringY = 0, dotX = 0, dotY = 0;
+
+document.addEventListener('mousemove', e => {
+  dotX = e.clientX; dotY = e.clientY;
+  dot.style.left = dotX + 'px'; dot.style.top = dotY + 'px';
+});
+(function animRing() {
+  ringX += (dotX - ringX) * 0.12;
+  ringY += (dotY - ringY) * 0.12;
+  ring.style.left = ringX + 'px'; ring.style.top = ringY + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+const hoverSel = 'a, button, .gal-item, .gal-cat-btn, .mob-acc-btn, .service-btn';
+document.addEventListener('mouseover', e => { if (e.target.closest(hoverSel)) document.body.classList.add('cursor-hover'); });
+document.addEventListener('mouseout',  e => { if (e.target.closest(hoverSel)) document.body.classList.remove('cursor-hover'); });
+
+/* Hamburger / mobile menu */
+const ham        = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+
+ham.addEventListener('click', () => {
+  const open = ham.classList.toggle('open');
+  mobileMenu.classList.toggle('open', open);
+  ham.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+
+function closeMobileMenu() {
+  ham.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  ham.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+/* Scroll reveal (IntersectionObserver) */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('revealed'); revealObserver.unobserve(e.target); }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
+
+/* Booking form */
+document.getElementById('bookingForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  form.style.transition = 'opacity 0.3s ease';
+  form.style.opacity = '0';
+  setTimeout(() => {
+    form.style.display = 'none';
+    const success = document.getElementById('formSuccess');
+    success.style.display = 'block';
+    success.style.opacity = '0';
+    success.style.transition = 'opacity 0.4s ease';
+    setTimeout(() => success.style.opacity = '1', 20);
+  }, 320);
+});
+</script>
+</body>
+</html>

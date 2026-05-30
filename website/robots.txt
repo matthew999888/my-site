@@ -1,0 +1,12 @@
+# robots.txt — Tri County Web Design
+# https://tricountywebdesign.com
+
+User-agent: *
+Allow: /
+
+# Disallow any future admin paths
+Disallow: /admin/
+Disallow: /private/
+
+# Point crawlers to the sitemap
+Sitemap: https://tricountywebdesign.com/sitemap.xml
